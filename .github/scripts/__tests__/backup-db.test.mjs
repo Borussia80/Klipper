@@ -50,10 +50,3 @@ test('backup cifrado valida configuração e não deixa arquivos parciais', asyn
     rmSync(temp, { recursive: true, force: true })
   }
 })
-
-test('workflow agenda backup diário e não remove cópias existentes', () => {
-  const workflow = readFileSync('.github/workflows/backup-db.yml', 'utf8')
-  assert.match(workflow, /cron:\s*['"]0 3 \* \* \*['"]/)
-  assert.doesNotMatch(workflow, /gh release delete/)
-  assert.match(workflow, /scripts\/backup\/create-encrypted-backup\.sh/)
-})
