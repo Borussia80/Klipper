@@ -73,6 +73,32 @@ RSpec.describe "Accounts API", type: :request do
     end
   end
 
+  describe "paginated balance history" do
+    it "preserves full-period balances, including movements sharing the same date" do
+      account = create(:account, user: user, opening_balance: 100, opening_balance_on: "2026-10-01")
+      first = create(:transaction, user: user, account: account, amount: 10, transaction_type: "credit", occurred_on: "2026-10-02")
+      second = create(:transaction, user: user, account: account, amount: 30, transaction_type: "debit", occurred_on: "2026-10-02")
+      path = "/api/v1/accounts/#{account.id}/balance-history"
+      params = { from: "2026-10-01", to: "2026-10-03", per_page: 1 }
+
+      get path, params: params, headers: headers
+      expect(response).to have_http_status(:ok)
+      expect(json_response[:entries].map { |entry| entry[:id] }).to eq([ first.id ])
+      expect(json_response[:closing_balance].to_d).to eq(80)
+      cursor = json_response[:next_cursor]
+
+      get path, params: params.merge(cursor: cursor), headers: headers
+      expect(response).to have_http_status(:ok)
+      expect(json_response[:entries].map { |entry| entry[:id] }).to eq([ second.id ])
+      expect(json_response[:entries].first[:balance].to_d).to eq(80)
+      expect(json_response[:opening_balance].to_d).to eq(100)
+      expect(json_response[:next_cursor]).to be_nil
+
+      get path, params: params.merge(cursor: "bad"), headers: headers
+      expect(response).to have_http_status(:bad_request)
+    end
+  end
+
   describe "PATCH /api/v1/accounts/:id" do
     let(:account) { create(:account, user: user, name: "Old Name") }
 

@@ -36,6 +36,25 @@ RSpec.describe "Api::V1::Reports", type: :request do
       expect(json["net"].to_f).to be_within(0.01).of(4729.50)
     end
 
+    it "returns the greatest eligible credit even beyond the first transaction page" do
+      income = create(:category, :income, user: user)
+      member = create(:member, user: user)
+      first = create(:transaction, :credit, user: user, category: income, member: member, amount: 8000, occurred_on: "2026-06-01")
+      Transaction.insert_all!(Array.new(500) do |index|
+        { user_id: user.id, category_id: income.id, member_id: member.id, description: "receita #{index}",
+          amount: 1, transaction_type: "credit", occurred_on: Date.new(2026, 6, 20) }
+      end)
+      create(:transaction, :credit, user: user, category: income, member: member, amount: 20_000, deleted_at: Time.current, occurred_on: "2026-06-21")
+      create(:transaction, :credit, user: user, category: income, amount: 30_000, occurred_on: "2026-06-22")
+      get "/api/v1/reports/monthly", params: { year: 2026, month: 6, member_id: member.id }, headers: auth_headers
+      expect(response).to have_http_status(:ok)
+      highlight = json_response[:income_highlight]
+      expect(highlight[:category_id]).to eq(first.category_id)
+      expect(highlight[:amount].to_d).to eq(8000)
+      expect(highlight[:occurred_on]).to eq("2026-06-01")
+      expect(json_response[:total_credits].to_d).to eq(8500)
+    end
+
     it "groups spending by category" do
       get "/api/v1/reports/monthly?year=2026&month=6", headers: auth_headers
       json = JSON.parse(response.body)

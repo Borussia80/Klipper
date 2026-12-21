@@ -20,7 +20,7 @@ const totalDebits = ref(0)
 const totalCredits = ref(0)
 const latestOccurredOn = ref<string | null>(null)
 
-const mockFetchTransactions = vi.fn(async (_filters?: Record<string, unknown>) => {})
+const mockFetchTransactions = vi.fn(async (_filters?: Record<string, unknown>, _options?: Record<string, unknown>) => {})
 const mockFetchNaturezaSplit = vi.fn()
 const mockFetchMonthly = vi.fn()
 const monthly = ref<MonthlyReport | null>(null)
@@ -35,6 +35,7 @@ mockNuxtImport('useTransactions', () => () => ({
   totalDebits,
   totalCredits,
   fetchTransactions: mockFetchTransactions,
+  mutationVersion: ref(0),
   fetchLatestOccurredOn: vi.fn(async () => latestOccurredOn.value),
   isLoading: ref(false),
   error: ref(null),
@@ -99,6 +100,20 @@ describe('dashboard.vue — hero do resultado do mês', () => {
     await flushPromises()
     expect(wrapper.text()).toContain('Resultado mensal indisponível.')
     expect(wrapper.find('.hero-num').exists()).toBe(false)
+  })
+
+  it('usa o destaque agregado e exibe o hero sem aguardar a série', async () => {
+    monthly.value = { year: 2026, month: 10, total_credits: 5000, total_debits: 100, net: 4900, by_category: [],
+      income_highlight: { category_id: 2, amount: '5000.00', occurred_on: '2026-10-01' } }
+    let resolveSeries!: () => void
+    mockFetchMonthlySeries.mockReturnValueOnce(new Promise<void>(resolve => { resolveSeries = resolve }))
+    wrapper = await mountSuspended(Dashboard)
+    await flushPromises()
+    expect(wrapper.find('.hero-num').text()).toContain('4.900,00')
+    expect(wrapper.text()).toContain('Maior entrada do mês')
+    expect(mockFetchTransactions).toHaveBeenCalledTimes(1)
+    expect(mockFetchTransactions).toHaveBeenCalledWith(expect.anything(), { progressive: true, perPage: 1 })
+    resolveSeries()
   })
 
   it('FIN-004: sem nenhuma entrada no ciclo, mostra ausência de base em vez de barra zerada', async () => {
@@ -249,8 +264,8 @@ describe('dashboard.vue — mês mostrado segue o movimento', () => {
     await flushPromises()
     await flushPromises()
 
-    expect(mockFetchTransactions).toHaveBeenCalledWith(expect.objectContaining({ year: 2026, month: 9 }))
-    expect(mockFetchTransactions).toHaveBeenCalledWith(expect.objectContaining({ year: 2026, month: 6 }))
+    expect(mockFetchTransactions).toHaveBeenCalledWith(expect.objectContaining({ year: 2026, month: 9 }), { progressive: true, perPage: 1 })
+    expect(mockFetchTransactions).toHaveBeenCalledWith(expect.objectContaining({ year: 2026, month: 6 }), { progressive: true, perPage: 1 })
 
     const aviso = wrapper.find('[data-testid="mes-fallback"]')
     expect(aviso.exists()).toBe(true)

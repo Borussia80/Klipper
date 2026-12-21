@@ -12,6 +12,8 @@ import Transacoes from '../transacoes.vue'
 
 const mockOpen = vi.fn()
 const mockFetchTransactions = vi.fn()
+const mockFetchMore = vi.fn()
+const nextCursor = ref<string | undefined>()
 const mockDeleteTransaction = vi.fn()
 const mockAddToast = vi.fn()
 const mockError = ref<string | null>(null)
@@ -51,6 +53,9 @@ mockNuxtImport('useTransactions', () => () => ({
   isLoading: ref(false),
   error: mockError,
   fetchTransactions: mockFetchTransactions,
+  fetchMore: mockFetchMore,
+  nextCursor,
+  isLoadingMore: ref(false),
   deleteTransaction: mockDeleteTransaction,
 }))
 
@@ -69,12 +74,16 @@ function lastConfirmDeleteCallback() {
 describe('transacoes.vue', () => {
   beforeEach(() => {
     vi.clearAllMocks()
+    vi.useFakeTimers({ toFake: ['Date'] })
+    vi.setSystemTime(new Date(2026, 7, 15))
+    nextCursor.value = undefined
     mockTransactions.value = [transaction, transaction2]
     mockError.value = null
     mockDeleteTransaction.mockResolvedValue(undefined)
   })
 
   afterEach(() => {
+    vi.useRealTimers()
     vi.restoreAllMocks()
   })
 
@@ -205,6 +214,18 @@ describe('transacoes.vue', () => {
     const wrapper = await mountSuspended(Transacoes)
     await wrapper.find('button[aria-label="Mês anterior"]').trigger('click')
 
-    expect(mockFetchTransactions).toHaveBeenCalledWith(expect.objectContaining({ year: expect.any(Number), month: expect.any(Number) }))
+    expect(mockFetchTransactions).toHaveBeenCalledWith(expect.objectContaining({ year: expect.any(Number), month: expect.any(Number) }), { progressive: true })
   })
+  it('identifica a seleção como parcial, carrega mais e filtra no servidor', async () => {
+    nextCursor.value = 'page-2'
+    const wrapper = await mountSuspended(Transacoes)
+    expect(wrapper.text()).toContain('2 lançamentos carregados')
+    await wrapper.find('.tx-checkbox').trigger('click')
+    expect(wrapper.text()).toContain('Selecionar carregadas (2)')
+    await wrapper.findAll('button').find(button => button.text().includes('Carregar mais lançamentos'))!.trigger('click')
+    expect(mockFetchMore).toHaveBeenCalledOnce()
+    await wrapper.findAll('button.pill')[1].trigger('click')
+    expect(mockFetchTransactions).toHaveBeenLastCalledWith(expect.objectContaining({ type: 'credit' }), { progressive: true })
+  })
+
 })

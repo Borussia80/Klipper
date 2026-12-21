@@ -18,7 +18,14 @@ module Api
         summary = calculator.call
         @export_record_count = calculator.record_count
 
-        render json: { year: year, month: month, **summary }
+        # Preserva o critério do destaque do painel: maior crédito em categoria
+        # de receita ativa, incluindo os mesmos lançamentos da lista kept.
+        scope = @current_user.transactions.kept.credits.in_month(year, month)
+          .where(category_id: @current_user.categories.active.incomes.select(:id))
+        scope = scope.where(member_id: params[:member_id]) if params[:member_id].present?
+        highlight = scope.order(amount: :desc, occurred_on: :desc, id: :desc).first
+        render json: { year: year, month: month, **summary,
+                       income_highlight: highlight&.as_json(only: %i[category_id amount occurred_on]) }
       end
 
       def monthly_series

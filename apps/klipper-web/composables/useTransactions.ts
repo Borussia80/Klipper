@@ -27,9 +27,8 @@ export interface TransactionFilters {
 }
 
 /**
- * A API recorta `GET /transactions` por cursor. A lista alimenta filtros e
- * somas locais, então buscamos até esgotar os cursores para não exibir um
- * parcial sem erro visível.
+ * A API recorta `GET /transactions` por cursor. A lista carrega sob demanda;
+ * a leitura integral permanece para o fallback de compatibilidade do painel.
  */
 const PER_PAGE = 50
 
@@ -40,9 +39,24 @@ export function useTransactions() {
   const isLoading = useState('transactions.loading', () => false)
   const error = useState<string | null>('transactions.error', () => null)
   const generation = useState('transactions.generation', () => 0)
+  const mutationVersion = useState('transactions.mutationVersion', () => 0)
+  const allLoaded = useState('transactions.allLoaded', () => false)
 
-  async function fetchTransactions(filters: TransactionFilters = {}) {
+  const nextCursor = ref<string | undefined>()
+  const isLoadingMore = ref(false)
+  let pageFilters: TransactionFilters = {}
+  let pageSize = PER_PAGE
+
+  async function fetchTransactions(
+    filters: TransactionFilters = {},
+    options: { progressive?: boolean; perPage?: number } = {},
+  ) {
     const request = ++generation.value
+    pageFilters = { ...filters }
+    pageSize = options.perPage ?? PER_PAGE
+    nextCursor.value = undefined
+    allLoaded.value = false
+    isLoadingMore.value = false
     isLoading.value = true
     error.value = null
     transactions.value = []
@@ -52,20 +66,50 @@ export function useTransactions() {
 
       do {
         const res = await apiFetch.raw<Transaction[]>('/api/v1/transactions', {
-          query: { ...filters, per_page: PER_PAGE, ...(cursor ? { cursor } : {}) },
+          query: { ...filters, per_page: pageSize, ...(cursor ? { cursor } : {}) },
         })
         if (request !== generation.value) return
         const batch = res._data ?? []
         all.push(...batch)
         if (!batch.length) break
         cursor = res.headers.get('X-Next-Cursor') || undefined
+        if (options.progressive) {
+          nextCursor.value = cursor
+          break
+        }
       } while (cursor)
 
       transactions.value = all
+      allLoaded.value = !nextCursor.value
     } catch {
       if (request === generation.value) error.value = 'Erro ao carregar lançamentos.'
     } finally {
       if (request === generation.value) isLoading.value = false
+    }
+  }
+
+  async function fetchMore() {
+    const cursor = nextCursor.value
+    if (!cursor || isLoading.value || isLoadingMore.value) return
+    const request = generation.value
+    const beforeMutation = mutationVersion.value
+    isLoadingMore.value = true
+    error.value = null
+    try {
+      const res = await apiFetch.raw<Transaction[]>('/api/v1/transactions', {
+        query: { ...pageFilters, per_page: pageSize, cursor },
+      })
+      if (request !== generation.value || beforeMutation !== mutationVersion.value) return
+      const batch = res._data ?? []
+      const existing = new Set(transactions.value.map(t => t.id))
+      transactions.value = [...transactions.value, ...batch.filter(t => !existing.has(t.id))]
+      const next = res.headers.get('X-Next-Cursor') || undefined
+      nextCursor.value = batch.length && next !== cursor ? next : undefined
+      allLoaded.value = !nextCursor.value
+    } catch {
+      if (request === generation.value) error.value = 'Erro ao carregar mais lançamentos. Tente novamente.'
+    } finally {
+      if (request === generation.value) isLoadingMore.value = false
     }
   }
 
@@ -77,12 +121,14 @@ export function useTransactions() {
    * basta para responder: `index` já ordena por occurred_on desc.
    */
   async function fetchLatestOccurredOn(filters: TransactionFilters = {}): Promise<string | null> {
+    const request = generation.value
     try {
       const rows = await apiFetch<Transaction[]>('/api/v1/transactions', {
         query: { ...filters, per_page: 1 },
       })
       return rows[0]?.occurred_on ?? null
     } catch {
+      if (request === generation.value) error.value = 'Erro ao localizar o mês mais recente.'
       return null
     }
   }
@@ -92,6 +138,7 @@ export function useTransactions() {
       method: 'POST',
       body: payload,
     })
+    mutationVersion.value++
     transactions.value = [data, ...transactions.value]
     addToast('Lançamento registrado', 'ok')
     return data
@@ -102,6 +149,7 @@ export function useTransactions() {
       method: 'PATCH',
       body: payload,
     })
+    mutationVersion.value++
     transactions.value = transactions.value.map((t) => (t.id === id ? data : t))
     addToast('Lançamento atualizado', 'ok')
     return data
@@ -109,6 +157,7 @@ export function useTransactions() {
 
   async function deleteTransaction(id: number, options: { silent?: boolean } = {}) {
     await apiFetch(`/api/v1/transactions/${id}`, { method: 'DELETE' })
+    mutationVersion.value++
     const removed = transactions.value.filter((t) => t.id === id)
     const pairId = removed[0]?.transfer_pair_id
     const rows = transactions.value.filter((t) => t.id === id || (pairId != null && t.transfer_pair_id === pairId))
@@ -123,6 +172,7 @@ export function useTransactions() {
 
   async function restoreTransaction(id: number, rows?: Transaction[]) {
     const data = await apiFetch<Transaction>(`/api/v1/transactions/${id}/restore`, { method: 'POST' })
+    mutationVersion.value++
     const restoredRows = rows?.length ? rows : [data]
     const existingIds = new Set(transactions.value.map((t) => t.id))
     transactions.value = [...restoredRows.filter((row) => !existingIds.has(row.id)), ...transactions.value]
@@ -141,12 +191,12 @@ export function useTransactions() {
   }
 
   const totalDebits = computed(() =>
-    transactions.value
+    !allLoaded.value ? null : transactions.value
       .filter((t) => t.transaction_type === 'debit')
       .reduce((s, t) => s + parseFloat(t.amount), 0)
   )
   const totalCredits = computed(() =>
-    transactions.value
+    !allLoaded.value ? null : transactions.value
       .filter((t) => t.transaction_type === 'credit')
       .reduce((s, t) => s + parseFloat(t.amount), 0)
   )
@@ -156,6 +206,10 @@ export function useTransactions() {
     isLoading,
     error,
     fetchTransactions,
+    fetchMore,
+    mutationVersion,
+    nextCursor,
+    isLoadingMore,
     fetchLatestOccurredOn,
     createTransaction,
     updateTransaction,
