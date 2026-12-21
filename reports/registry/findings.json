@@ -39,7 +39,7 @@
       "id": "FIN-001",
       "category": "finance",
       "natural_key": "instrument-readout-mislabeled-budget-ratio",
-      "status": "open",
+      "status": "not_seen_last_run",
       "component": null,
       "adr": null,
       "first_seen": {
@@ -395,7 +395,7 @@
       "id": "ARCH-004",
       "category": "architecture",
       "natural_key": "financial-modals-zero-coverage",
-      "status": "open",
+      "status": "not_seen_last_run",
       "component": null,
       "adr": null,
       "first_seen": {
@@ -473,11 +473,11 @@
         "date": "2026-09-16T12:59:00.473Z"
       },
       "last_seen": {
-        "commit": "92b87fef5abd2e1242a68dd5cdc298e17585aad6",
+        "commit": "c157c374690e1e5f720ea15f88108ad2e963e8e7",
         "branch": "main",
-        "date": "2026-11-19T23:34:04.614Z"
+        "date": "2026-12-21T10:44:14.413Z"
       },
-      "occurrences": 8,
+      "occurrences": 9,
       "severity_history": [
         {
           "date": "2026-09-16T12:59:00.473Z",
@@ -518,10 +518,15 @@
           "date": "2026-11-19T23:34:04.614Z",
           "commit": "92b87fef5abd2e1242a68dd5cdc298e17585aad6",
           "severity": "low"
+        },
+        {
+          "date": "2026-12-21T10:44:14.413Z",
+          "commit": "c157c374690e1e5f720ea15f88108ad2e963e8e7",
+          "severity": "low"
         }
       ],
-      "description": "Ambos os frontends (klipper-web e quebec-web) continuam com dependências moderate/low desatualizadas — incluindo o próprio Nuxt, dependência direta de produção — que o gate de CI aceita por design (só bloqueia high/critical), então o portão fica verde sem que a dívida seja corrigida.",
-      "recommendation": "Rodar `npm audit fix`/atualizar `nuxt` e as devDependencies transitivas listadas (seroval, node-forge, esbuild, js-beautify) em ambos apps/klipper-web e apps/quebec-web; revisitar se o apetite de risco justifica baixar `audit-level` para `moderate` no CI agora que a lista de moderate é maior do que quando SEC-003 foi aberto.",
+      "description": "Ambos os frontends (klipper-web e quebec-web) seguem com dependências moderate/low desatualizadas — incluindo o próprio Nuxt — que o gate de CI aceita por design (só bloqueia high/critical), então o portão permanece verde sem que a dívida seja corrigida; o backend Rails está limpo (bundler-audit sem achados).",
+      "recommendation": "Rodar `npm audit fix`/atualizar nuxt e as devDependencies transitivas listadas em apps/klipper-web e apps/quebec-web; revisitar se o apetite de risco justifica baixar audit-level para moderate no CI dado o volume atual de moderates.",
       "impact": 2,
       "frequency": 3,
       "reach": 3,
@@ -533,7 +538,7 @@
       "id": "ARCH-005",
       "category": "architecture",
       "natural_key": "wealth-pages-no-page-tests",
-      "status": "open",
+      "status": "not_seen_last_run",
       "component": null,
       "adr": null,
       "first_seen": {
@@ -713,7 +718,7 @@
       "id": "ARCH-008",
       "category": "architecture",
       "natural_key": "modal-lancamento-template-css-duplicated",
-      "status": "open",
+      "status": "not_seen_last_run",
       "component": null,
       "adr": null,
       "first_seen": {
@@ -835,11 +840,11 @@
         "date": "2026-09-16T23:22:35.676Z"
       },
       "last_seen": {
-        "commit": "92b87fef5abd2e1242a68dd5cdc298e17585aad6",
+        "commit": "c157c374690e1e5f720ea15f88108ad2e963e8e7",
         "branch": "main",
-        "date": "2026-11-19T23:34:04.614Z"
+        "date": "2026-12-21T10:44:14.413Z"
       },
-      "occurrences": 7,
+      "occurrences": 8,
       "severity_history": [
         {
           "date": "2026-09-16T23:22:35.676Z",
@@ -875,10 +880,15 @@
           "date": "2026-11-19T23:34:04.614Z",
           "commit": "92b87fef5abd2e1242a68dd5cdc298e17585aad6",
           "severity": "low"
+        },
+        {
+          "date": "2026-12-21T10:44:14.413Z",
+          "commit": "c157c374690e1e5f720ea15f88108ad2e963e8e7",
+          "severity": "low"
         }
       ],
-      "description": "PATCH /api/v1/password_resets/:token — a redenção do token de reset de senha, única rota de autenticação pública sem exigir token válido previamente — continua sem qualquer rate limiting, ao contrário de sign_in, sign_up e da criação do próprio reset.",
-      "recommendation": "Adicionar uma regra de throttle dedicada no Rack::Attack para `req.patch? && req.path.start_with?(\"/api/v1/password_resets/\")`, por IP, espelhando a regra `auth/ip` existente em rack_attack.rb:3.",
+      "description": "PATCH /api/v1/password_resets/:token — a redenção do token de reset de senha — continua sem qualquer rate limiting, ao contrário de sign_in, sign_up e da criação do próprio reset, permitindo tentativas de força bruta contra o token sem limite de taxa por IP.",
+      "recommendation": "Adicionar uma regra de throttle dedicada no Rack::Attack para `req.patch? && req.path.start_with?(\"/api/v1/password_resets/\")`, por IP, espelhando a regra 'auth/ip' existente em rack_attack.rb:3.",
       "impact": 3,
       "frequency": 2,
       "reach": 2,
@@ -890,7 +900,7 @@
       "id": "FIN-004",
       "category": "finance",
       "natural_key": "dashboard-hero-spent-ratio-conflates-no-income-with-zero",
-      "status": "not_seen_last_run",
+      "status": "resolved",
       "component": null,
       "adr": null,
       "first_seen": {
@@ -949,7 +959,7 @@
       "id": "ARCH-009",
       "category": "architecture",
       "natural_key": "base-modal-focus-trap-untested",
-      "status": "open",
+      "status": "not_seen_last_run",
       "component": null,
       "adr": null,
       "first_seen": {
@@ -1017,11 +1027,11 @@
         "date": "2026-09-17T03:45:43.333Z"
       },
       "last_seen": {
-        "commit": "92b87fef5abd2e1242a68dd5cdc298e17585aad6",
+        "commit": "c157c374690e1e5f720ea15f88108ad2e963e8e7",
         "branch": "main",
-        "date": "2026-11-19T23:34:04.614Z"
+        "date": "2026-12-21T10:44:14.413Z"
       },
-      "occurrences": 7,
+      "occurrences": 8,
       "severity_history": [
         {
           "date": "2026-09-17T03:45:43.333Z",
@@ -1057,10 +1067,15 @@
           "date": "2026-11-19T23:34:04.614Z",
           "commit": "92b87fef5abd2e1242a68dd5cdc298e17585aad6",
           "severity": "critical"
+        },
+        {
+          "date": "2026-12-21T10:44:14.413Z",
+          "commit": "c157c374690e1e5f720ea15f88108ad2e963e8e7",
+          "severity": "medium"
         }
       ],
-      "description": "BtgExtratoAdapter propaga o sinal de 'Movimentação R$' sob uma suposição documentada como não verificada contra nenhum débito real, e nenhum teste trava esse sinal, violando a regra de cálculo financeiro sem cobertura de borda.",
-      "recommendation": "Obter um extrato BTG real com ao menos um débito e travar o sinal esperado em spec; até lá, deixar explícito no código/CI que esse adapter é risco aceito e não usar seu output sem revisão manual em relatórios de patrimônio.",
+      "description": "BtgExtratoAdapter propaga o sinal de 'Movimentação R$' sob uma suposição documentada como não verificada contra nenhum débito real, e nenhum teste trava esse sinal — cálculo financeiro sem cobertura de borda.",
+      "recommendation": "Obter um extrato BTG real com ao menos um débito e travar o sinal esperado em spec; até lá, não usar o output desse adapter sem revisão manual em relatórios de patrimônio.",
       "impact": 7,
       "frequency": 3,
       "reach": 4,
@@ -1120,11 +1135,11 @@
         "date": "2026-09-17T09:59:23.653Z"
       },
       "last_seen": {
-        "commit": "92b87fef5abd2e1242a68dd5cdc298e17585aad6",
+        "commit": "c157c374690e1e5f720ea15f88108ad2e963e8e7",
         "branch": "main",
-        "date": "2026-11-19T23:34:04.614Z"
+        "date": "2026-12-21T10:44:14.413Z"
       },
-      "occurrences": 5,
+      "occurrences": 6,
       "severity_history": [
         {
           "date": "2026-09-17T09:59:23.653Z",
@@ -1150,10 +1165,15 @@
           "date": "2026-11-19T23:34:04.614Z",
           "commit": "92b87fef5abd2e1242a68dd5cdc298e17585aad6",
           "severity": "low"
+        },
+        {
+          "date": "2026-12-21T10:44:14.413Z",
+          "commit": "c157c374690e1e5f720ea15f88108ad2e963e8e7",
+          "severity": "low"
         }
       ],
-      "description": "O access token da SPA permanece exposto a JavaScript via cookie não-httpOnly (em contraste com o refresh token, que é httpOnly — apps/klipper-api/app/controllers/api/v1/auth_controller.rb:60-67), e o ADR-2026-09-17-003 que deveria formalizar essa decisão arquitetural segue em `proposed`, sem resolução.",
-      "recommendation": "Decidir explicitamente o ADR-2026-09-17-003 (aceitar o risco residual, documentando a mitigação via CSP com nonce, ou migrar o access token para cookie HttpOnly + defesa CSRF). Nenhum sink de XSS explorável foi encontrado nesta auditoria em apps/klipper-web (Brakeman não se aplica ao frontend; revisão manual de server/middleware/csp.ts e composables não achou `v-html`/injeção de HTML dinâmico sem sanitização).",
+      "description": "O access token da SPA permanece exposto a JavaScript via cookie não-httpOnly, e o ADR-2026-09-17-003 que deveria formalizar essa decisão arquitetural (aceitar o risco residual ou migrar para httpOnly) continua em 'proposed', sem decisão registrada.",
+      "recommendation": "Decidir explicitamente o ADR-2026-09-17-003: aceitar o risco residual documentando a mitigação via CSP com nonce restringindo script-src, ou migrar o access token para cookie httpOnly com defesa CSRF correspondente.",
       "impact": 4,
       "frequency": 1,
       "reach": 2,
@@ -1213,11 +1233,11 @@
         "date": "2026-09-17T10:49:00.167Z"
       },
       "last_seen": {
-        "commit": "92b87fef5abd2e1242a68dd5cdc298e17585aad6",
+        "commit": "c157c374690e1e5f720ea15f88108ad2e963e8e7",
         "branch": "main",
-        "date": "2026-11-19T23:34:04.614Z"
+        "date": "2026-12-21T10:44:14.413Z"
       },
-      "occurrences": 5,
+      "occurrences": 6,
       "severity_history": [
         {
           "date": "2026-09-17T10:49:00.167Z",
@@ -1243,10 +1263,15 @@
           "date": "2026-11-19T23:34:04.614Z",
           "commit": "92b87fef5abd2e1242a68dd5cdc298e17585aad6",
           "severity": "medium"
+        },
+        {
+          "date": "2026-12-21T10:44:14.413Z",
+          "commit": "c157c374690e1e5f720ea15f88108ad2e963e8e7",
+          "severity": "medium"
         }
       ],
-      "description": "Uma transação importada via CSV/PDF não pode ser rastreada de volta ao seu arquivo/lote de origem em nenhuma tela depois que o import é concluído, quebrando o requisito de rastreabilidade da seção financeira.",
-      "recommendation": "Persistir uma referência de origem (import_batch_id ou nome do arquivo/checksum) na transação no momento do import, e expor essa proveniência em transacoes.vue.",
+      "description": "Uma transação importada via CSV/PDF continua sem nenhuma referência persistida ao arquivo/lote de origem, então não há como rastreá-la de volta à importação depois que o import termina.",
+      "recommendation": "Persistir um import_batch_id (ou nome do arquivo/checksum) na transação no momento do import e expor essa proveniência em transacoes.vue.",
       "impact": 6,
       "frequency": 5,
       "reach": 7,
@@ -1297,7 +1322,7 @@
       "id": "ARCH-011",
       "category": "architecture",
       "natural_key": "global-singleton-composables-untested",
-      "status": "open",
+      "status": "not_seen_last_run",
       "component": null,
       "adr": null,
       "first_seen": {
@@ -1375,7 +1400,7 @@
       "id": "ARCH-013",
       "category": "architecture",
       "natural_key": "investment-signed-cost-triple-implementation",
-      "status": "open",
+      "status": "not_seen_last_run",
       "component": null,
       "adr": null,
       "first_seen": {
@@ -1419,7 +1444,7 @@
       "id": "ARCH-014",
       "category": "architecture",
       "natural_key": "modal-field-css-duplicated-across-entity-modals",
-      "status": "open",
+      "status": "not_seen_last_run",
       "component": null,
       "adr": null,
       "first_seen": {
@@ -1463,7 +1488,7 @@
       "id": "ARCH-015",
       "category": "architecture",
       "natural_key": "occurred-on-validation-duplicated-across-models",
-      "status": "open",
+      "status": "not_seen_last_run",
       "component": null,
       "adr": null,
       "first_seen": {
@@ -1516,11 +1541,11 @@
         "date": "2026-09-18T13:03:39.167Z"
       },
       "last_seen": {
-        "commit": "92b87fef5abd2e1242a68dd5cdc298e17585aad6",
+        "commit": "c157c374690e1e5f720ea15f88108ad2e963e8e7",
         "branch": "main",
-        "date": "2026-11-19T23:34:04.614Z"
+        "date": "2026-12-21T10:44:14.413Z"
       },
-      "occurrences": 2,
+      "occurrences": 3,
       "severity_history": [
         {
           "date": "2026-09-18T13:03:39.167Z",
@@ -1531,10 +1556,15 @@
           "date": "2026-11-19T23:34:04.614Z",
           "commit": "92b87fef5abd2e1242a68dd5cdc298e17585aad6",
           "severity": "medium"
+        },
+        {
+          "date": "2026-12-21T10:44:14.413Z",
+          "commit": "c157c374690e1e5f720ea15f88108ad2e963e8e7",
+          "severity": "low"
         }
       ],
-      "description": "BudgetEngine#summary usa 0.0 para 'sem base de cálculo' em pct_used, divergindo da convenção nil já adotada em outros dois calculators financeiros para a mesma situação de denominador inválido; a validação do model impede amount_limit <= 0 no fluxo normal, mas dado legado ou edição direta na base ainda produziria um card de orçamento mostrando '0% usado' em vez de sinalizar ausência de limite.",
-      "recommendation": "Alinhar BudgetEngine#summary à convenção nil já usada por PortfolioService e ReimbursementCoverageCalculator, e ajustar orcamento.vue/UiBudgetCategoryCard para tratar pct_used nulo como estado distinto de 0%.",
+      "description": "BudgetEngine#summary usa 0.0 para 'sem base de cálculo' em pct_used, divergindo da convenção nil já adotada em PortfolioService e ReimbursementCoverageCalculator para o mesmo caso de denominador inválido.",
+      "recommendation": "Alinhar BudgetEngine#summary à convenção nil, e ajustar orcamento.vue/UiBudgetCategoryCard para tratar pct_used nulo como estado distinto de 0%.",
       "impact": 3,
       "frequency": 1,
       "reach": 3,
@@ -1555,25 +1585,30 @@
         "date": "2026-11-19T23:34:04.614Z"
       },
       "last_seen": {
-        "commit": "92b87fef5abd2e1242a68dd5cdc298e17585aad6",
+        "commit": "c157c374690e1e5f720ea15f88108ad2e963e8e7",
         "branch": "main",
-        "date": "2026-11-19T23:34:04.614Z"
+        "date": "2026-12-21T10:44:14.413Z"
       },
-      "occurrences": 1,
+      "occurrences": 2,
       "severity_history": [
         {
           "date": "2026-11-19T23:34:04.614Z",
           "commit": "92b87fef5abd2e1242a68dd5cdc298e17585aad6",
           "severity": "critical"
+        },
+        {
+          "date": "2026-12-21T10:44:14.413Z",
+          "commit": "c157c374690e1e5f720ea15f88108ad2e963e8e7",
+          "severity": "medium"
         }
       ],
-      "description": "Quando o total do mês é zero ou negativo (ex.: um estorno grande superando os débitos de outras naturezas), NaturezaSplitCalculator zera o pct de TODAS as naturezas mesmo que uma delas tenha gasto real diferente de zero, repetindo sem correção a mesma classe de bug que FIN-007 já corrigiu em PortfolioService#allocation.",
-      "recommendation": "Usar nil (em vez de 0.0) quando total não é positivo, igual à convenção já adotada em PortfolioService#allocation e ReimbursementCoverageCalculator#call, e ajustar o consumidor no front para tratar ausência de base como estado distinto de 0%.",
+      "description": "Quando o total do mês é zero ou negativo (ex.: estorno grande superando os débitos de outras naturezas), NaturezaSplitCalculator zera o pct de TODAS as naturezas mesmo que uma delas tenha gasto real diferente de zero — mesma classe de bug já corrigida em PortfolioService#allocation (pct nil em vez de 0.0 para base inválida).",
+      "recommendation": "Usar nil (em vez de 0.0) quando total não é positivo, igual à convenção já adotada em PortfolioService#allocation e ReimbursementCoverageCalculator#call, e ajustar o front para tratar ausência de base como estado distinto de 0%.",
       "impact": 6,
       "frequency": 3,
       "reach": 5,
       "effort": 3,
-      "priority_score": 18,
+      "priority_score": 30,
       "adr_candidate": false
     },
     {
@@ -1589,25 +1624,30 @@
         "date": "2026-11-19T23:34:04.614Z"
       },
       "last_seen": {
-        "commit": "92b87fef5abd2e1242a68dd5cdc298e17585aad6",
+        "commit": "c157c374690e1e5f720ea15f88108ad2e963e8e7",
         "branch": "main",
-        "date": "2026-11-19T23:34:04.614Z"
+        "date": "2026-12-21T10:44:14.413Z"
       },
-      "occurrences": 1,
+      "occurrences": 2,
       "severity_history": [
         {
           "date": "2026-11-19T23:34:04.614Z",
           "commit": "92b87fef5abd2e1242a68dd5cdc298e17585aad6",
           "severity": "medium"
+        },
+        {
+          "date": "2026-12-21T10:44:14.413Z",
+          "commit": "c157c374690e1e5f720ea15f88108ad2e963e8e7",
+          "severity": "medium"
         }
       ],
-      "description": "spent, remaining e pct_used de BudgetEngine#summary não têm teste de borda para o caso de gasto líquido negativo (estorno maior que despesa na mesma categoria no mês), deixando o comportamento resultante (remaining acima do limite alocado, pct_used negativo) sem documentação nem proteção contra regressão.",
+      "description": "spent, remaining e pct_used de BudgetEngine#summary não têm teste de borda para gasto líquido negativo (estorno maior que despesa na mesma categoria no mês), deixando o comportamento resultante (remaining acima do limite alocado, pct_used negativo) sem documentação nem proteção contra regressão.",
       "recommendation": "Adicionar teste de borda explícito fixando o comportamento esperado de spent/remaining/pct_used quando refund_entries supera expense_entries no período.",
       "impact": 4,
       "frequency": 2,
       "reach": 4,
       "effort": 2,
-      "priority_score": 9.6,
+      "priority_score": 16,
       "adr_candidate": false
     },
     {
@@ -1623,25 +1663,30 @@
         "date": "2026-11-19T23:34:04.614Z"
       },
       "last_seen": {
-        "commit": "92b87fef5abd2e1242a68dd5cdc298e17585aad6",
+        "commit": "c157c374690e1e5f720ea15f88108ad2e963e8e7",
         "branch": "main",
-        "date": "2026-11-19T23:34:04.614Z"
+        "date": "2026-12-21T10:44:14.413Z"
       },
-      "occurrences": 1,
+      "occurrences": 2,
       "severity_history": [
         {
           "date": "2026-11-19T23:34:04.614Z",
           "commit": "92b87fef5abd2e1242a68dd5cdc298e17585aad6",
           "severity": "medium"
+        },
+        {
+          "date": "2026-12-21T10:44:14.413Z",
+          "commit": "c157c374690e1e5f720ea15f88108ad2e963e8e7",
+          "severity": "medium"
         }
       ],
-      "description": "A assinatura de NetWorthSnapshotService promete 'patrimônio em at', mas a implementação sempre calcula com saldos/posições de hoje; o risco é documentado pelo próprio autor e não é acionado pelo único agendamento existente, mas uma chamada futura com data passada sobrescreveria silenciosamente um snapshot histórico com dados atuais.",
-      "recommendation": "Remover o parâmetro at: de #call até que #compute aceite de fato filtrar por data histórica, ou adicionar guarda/teste que rejeite at: != hoje enquanto a limitação existir.",
+      "description": "A assinatura de NetWorthSnapshotService promete 'patrimônio em at', mas a implementação sempre calcula accounts_total/investments_cost com saldos de hoje, nunca filtrados pela data recebida.",
+      "recommendation": "Remover o parâmetro at: de #call até que #compute aceite de fato filtrar saldos por data histórica, ou adicionar guarda/teste que rejeite at: != hoje enquanto a limitação existir.",
       "impact": 6,
       "frequency": 1,
       "reach": 3,
       "effort": 3,
-      "priority_score": 3.6,
+      "priority_score": 6,
       "adr_candidate": true
     }
   ]
