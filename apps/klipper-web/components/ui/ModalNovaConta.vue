@@ -98,7 +98,7 @@ const tipo = ref('corrente')
 // é entrada própria para quem está cadastrando (UR-5/UR-7).
 watch(() => props.open, (aberto: boolean) => {
   if (aberto) tipo.value = props.presetTipo ?? 'corrente'
-})
+}, { immediate: true })
 const identificador = ref('')
 const saldoInicial = ref('')
 const isLoading = ref(false)
