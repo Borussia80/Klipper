@@ -33,21 +33,21 @@
     </template>
 
     <!-- Empty state -->
-    <UiEmptyState v-else-if="!hasData" size="lg" :message="emptyMessage">
+    <UiEmptyState v-else-if="!transactionsError && !hasData" size="lg" :message="emptyMessage">
       <template #actions>
         <NuxtLink v-if="latestOccurredOn" class="btn" to="/relatorios">Ver histórico</NuxtLink>
         <NuxtLink class="btn btn-p" to="/importar">Importar extrato</NuxtLink>
       </template>
     </UiEmptyState>
 
-    <template v-else>
+    <template v-else-if="!transactionsError">
       <div v-if="recuouParaUltimoMes" data-testid="mes-fallback" class="mes-fallback">
         {{ fmtMonthFull() }} ainda não tem lançamentos. Mostrando
         <strong>{{ fmtMonthFull(refDate) }}</strong>, o último mês com movimento.
       </div>
 
       <UiInstrumentReadout
-        v-if="monthly && !reportsError"
+        v-if="monthly"
         style="margin-bottom:20px"
         label="Resultado do mês · operacional"
         :net-value="netResult"
@@ -192,7 +192,9 @@ const {
 } = useReports()
 const { categories, fetchCategories, error: categoriesError } = useCategories()
 
-const dashboardLoading = computed(() => transactionsLoading.value || reportsLoading.value)
+const monthLoading = ref(true)
+let monthVersion = 0
+const dashboardLoading = computed(() => monthLoading.value || transactionsLoading.value || reportsLoading.value)
 const dashboardError = computed(
   () => transactionsError.value || reportsError.value || categoriesError.value || membersError.value
 )
@@ -233,17 +235,20 @@ const dateLabel = computed(() => {
   return `${weekday.charAt(0).toUpperCase() + weekday.slice(1)}, ${full} · ciclo em andamento`
 })
 
-async function loadTransactions() {
+async function loadTransactions(version: number) {
   refDate.value = new Date(now.getFullYear(), now.getMonth(), 1)
   recuouParaUltimoMes.value = false
 
   await fetchTransactions({ year: refYear.value, month: refMonth.value, member_id: activeMemberId.value })
+  if (version !== monthVersion || transactionsError.value) return
   if (hasData.value) {
     latestOccurredOn.value = null
     return
   }
 
-  latestOccurredOn.value = await fetchLatestOccurredOn({ member_id: activeMemberId.value })
+  const latest = await fetchLatestOccurredOn({ member_id: activeMemberId.value })
+  if (version !== monthVersion) return
+  latestOccurredOn.value = latest
   if (!latestOccurredOn.value) return
 
   const [ano, mes] = latestOccurredOn.value.split('-').map(Number)
@@ -256,11 +261,20 @@ async function loadTransactions() {
 
 // Os recortes do mês só podem ser pedidos depois que se sabe qual é o mês.
 async function loadMes() {
-  await loadTransactions()
-  fetchMonthly(refYear.value, refMonth.value, activeMemberId.value)
-  fetchNaturezaSplit(refYear.value, refMonth.value, activeMemberId.value)
-  fetchReimbursementCoverage(refYear.value, refMonth.value)
-  fetchMonthlySeries(refYear.value, refMonth.value, MESES_DA_SERIE, activeMemberId.value)
+  const version = ++monthVersion
+  monthLoading.value = true
+  try {
+    await loadTransactions(version)
+    if (version !== monthVersion || transactionsError.value) return
+    await Promise.all([
+      fetchMonthly(refYear.value, refMonth.value, activeMemberId.value),
+      fetchNaturezaSplit(refYear.value, refMonth.value, activeMemberId.value),
+      fetchReimbursementCoverage(refYear.value, refMonth.value),
+      fetchMonthlySeries(refYear.value, refMonth.value, MESES_DA_SERIE, activeMemberId.value),
+    ])
+  } finally {
+    if (version === monthVersion) monthLoading.value = false
+  }
 }
 
 // Ligar os lançamentos a uma conta muda o saldo e muda a própria faixa.
@@ -276,6 +290,8 @@ onMounted(() => {
   fetchDebtRanking()
   fetchDataHealth()
 })
+
+onUnmounted(() => { monthVersion++ })
 
 watch(activeMemberId, () => {
   loadMes()

@@ -36,6 +36,7 @@
     </div>
 
     <div style="padding:0 20px 32px">
+      <p v-if="error" role="alert" class="page-sub">{{ error }}</p>
 
       <!-- ── TAB MENSAL ──────────────────────────────────────────── -->
       <template v-if="tab === 'mensal'">
@@ -181,7 +182,7 @@ import type { NetWorthHistoryPoint } from '~/composables/useReports'
 
 definePageMeta({ layout: 'app' })
 
-const { monthly, netWorth, netWorthHistory, isLoading, fetchMonthly, fetchNetWorth, fetchNetWorthHistory } = useReports()
+const { monthly, netWorth, netWorthHistory, isLoading, error, fetchMonthly, fetchNetWorth, fetchNetWorthHistory } = useReports()
 const { members, fetchMembers } = useMembers()
 const { formatBRL } = useFormatters()
 

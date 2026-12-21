@@ -496,6 +496,26 @@ describe('useReports', () => {
       return { promise, resolve, reject }
     }
 
+    it('ignores old responses after changing period and preserves unrelated errors', async () => {
+      const old = deferred()
+      const latest = deferred()
+      mockApiFetch.mockReturnValueOnce(old.promise).mockReturnValueOnce(latest.promise)
+      const { useReports } = await import('../useReports')
+      const { monthly, error, fetchMonthly, fetchDebtRanking } = useReports()
+      const a = fetchMonthly(2026, 5)
+      const b = fetchMonthly(2026, 6)
+      latest.resolve(makeMonthly({ month: 6 }))
+      await b
+      old.resolve(makeMonthly({ month: 5 }))
+      await a
+      expect(monthly.value?.month).toBe(6)
+      mockApiFetch.mockRejectedValueOnce(new Error('network'))
+      await fetchDebtRanking()
+      mockApiFetch.mockResolvedValueOnce(makeMonthly({ month: 7 }))
+      await fetchMonthly(2026, 7)
+      expect(error.value).toBe('Erro ao carregar prioridade de quitação.')
+    })
+
     it('stays loading until the last fetch in flight settles', async () => {
       const first = deferred()
       const second = deferred()

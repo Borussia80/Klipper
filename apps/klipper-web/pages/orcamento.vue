@@ -91,6 +91,7 @@ const { formatBRL, fmtMonthFull, daysLeftInMonth } = useFormatters()
 const now = new Date()
 const selectedMonth = ref(new Date(now.getFullYear(), now.getMonth(), 1))
 const summaryReady = ref(false)
+let version = 0
 const periodLabel = computed(() => {
   const current = new Date(now.getFullYear(), now.getMonth(), 1)
   if (selectedMonth.value < current) return 'Período encerrado'
@@ -104,12 +105,13 @@ onMounted(() => {
 })
 
 async function loadMonth() {
+  const request = ++version
   summaryReady.value = false
   const year = selectedMonth.value.getFullYear()
   const month = selectedMonth.value.getMonth() + 1
   fetchReimbursementCoverage(year, month)
   await fetchSummary(year, month)
-  summaryReady.value = true
+  if (request === version) summaryReady.value = true
 }
 
 function changeMonth(amount: number) {
