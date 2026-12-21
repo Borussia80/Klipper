@@ -20,7 +20,9 @@ export function useCategories() {
     isLoading.value = true
     error.value = null
     try {
-      categories.value = await apiFetch<Category[]>('/api/v1/categories')
+      const generation = inFlightGeneration('categories')
+      const data = await singleFlight('categories', () => apiFetch<Category[]>('/api/v1/categories'))
+      if (generation === inFlightGeneration('categories')) categories.value = data
     } catch {
       error.value = 'Erro ao carregar categorias.'
     } finally {
@@ -33,6 +35,7 @@ export function useCategories() {
       method: 'POST',
       body: payload,
     })
+    forgetInFlight('categories')
     categories.value = [...categories.value, data]
     addToast('Categoria criada', 'ok')
     return data
@@ -40,6 +43,7 @@ export function useCategories() {
 
   async function deleteCategory(id: number) {
     await apiFetch(`/api/v1/categories/${id}`, { method: 'DELETE' })
+    forgetInFlight('categories')
     categories.value = categories.value.filter((c) => c.id !== id)
     addToast('Categoria removida', 'ok')
   }
@@ -49,6 +53,7 @@ export function useCategories() {
       method: 'PATCH',
       body: payload,
     })
+    forgetInFlight('categories')
     categories.value = categories.value.map((c) => (c.id === id ? data : c))
     addToast('Categoria atualizada', 'ok')
     return data

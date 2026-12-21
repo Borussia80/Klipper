@@ -22,6 +22,7 @@ mockNuxtImport('navigateTo', () => (...args: unknown[]) => mockNavigateTo(...arg
 describe('useAuth', () => {
   beforeEach(() => {
     mockApiFetch.mockReset()
+    forgetInFlight()
     mockNavigateTo.mockReset()
     mockToken.value = null
     useAuth().user.value = null
@@ -87,6 +88,16 @@ describe('useAuth', () => {
   })
 
   describe('logout', () => {
+    it('esquece buscas em voo para o próximo usuário não receber dados do anterior', async () => {
+      mockApiFetch.mockResolvedValue({ message: 'Sessão encerrada' })
+      singleFlight('accounts', () => new Promise(() => {}))
+
+      await useAuth().logout()
+
+      const fresh = vi.fn().mockResolvedValue('conta do novo usuário')
+      expect(await singleFlight('accounts', fresh)).toBe('conta do novo usuário')
+    })
+
     it('calls the backend logout endpoint, clears token and user, then navigates to /login', async () => {
       mockApiFetch.mockResolvedValue({ message: 'Sessão encerrada' })
       mockToken.value = 'jwt-token'
