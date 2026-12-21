@@ -4,7 +4,7 @@
     <div style="position:sticky;top:0;background:rgba(7,18,30,0.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--bd);padding:12px 20px;display:flex;align-items:center;gap:12px;z-index:10">
       <div>
         <h1 style="font-size:14px;font-weight:600;color:var(--t1);letter-spacing:-.015em">Transações</h1>
-        <div style="font-size:11px;color:var(--t3)">{{ fmtMonthFull(selectedMonth) }} · {{ filteredTransactions.length }} lançamento{{ filteredTransactions.length !== 1 ? 's' : '' }}</div>
+        <div style="font-size:11px;color:var(--t3)">{{ fmtMonthFull(selectedMonth) }} · {{ filteredTransactions.length }} lançamento{{ filteredTransactions.length !== 1 ? 's' : '' }}{{ nextCursor ? ' carregados' : '' }}</div>
       </div>
       <div style="display:flex;align-items:center;gap:4px;margin-left:auto">
         <button type="button" class="btn-i" aria-label="Mês anterior" @click="changeMonth(-1)">‹</button>
@@ -47,7 +47,7 @@
     >
       <div style="display:flex;align-items:center;gap:10px">
         <span class="bulk-count">{{ selectedIds.length }} selecionada{{ selectedIds.length !== 1 ? 's' : '' }}</span>
-        <button class="bulk-link" type="button" @click="selectAll">Selecionar todas ({{ filteredTransactions.length }})</button>
+        <button class="bulk-link" type="button" @click="selectAll">Selecionar carregadas ({{ filteredTransactions.length }})</button>
         <button class="bulk-link" type="button" @click="clearSelection">Limpar</button>
       </div>
       <div style="display:flex;align-items:center;gap:8px">
@@ -64,7 +64,7 @@
 
       <template v-else>
         <div v-if="error" role="alert" style="background:var(--ald);border:1px solid var(--alert);border-radius:8px;padding:10px 14px;font-size:12px;color:var(--alert);margin:16px 0">{{ error }}</div>
-        <UiEmptyState v-if="!filteredTransactions.length" size="lg" message="Nenhum lançamento no período.">
+        <UiEmptyState v-if="!error && !nextCursor && !filteredTransactions.length" size="lg" message="Nenhum lançamento no período.">
           <template #actions>
             <button class="btn btn-p" @click="open('novo-lancamento')">Adicionar lançamento</button>
             <NuxtLink to="/importar" class="btn btn-g">Importar extrato</NuxtLink>
@@ -124,6 +124,9 @@
             </button>
           </div>
         </template>
+        <button v-if="nextCursor" type="button" class="btn btn-g" style="margin:16px auto;display:block;min-height:44px" :disabled="isLoadingMore" @click="fetchMore">
+          {{ isLoadingMore ? 'Carregando…' : 'Carregar mais lançamentos' }}
+        </button>
       </template>
     </div>
   </div>
@@ -134,7 +137,7 @@ import type { Transaction } from '~/composables/useTransactions'
 
 definePageMeta({ layout: 'app' })
 const { open } = useModal()
-const { transactions, isLoading, error, fetchTransactions, deleteTransaction } = useTransactions()
+const { transactions, isLoading, error, fetchTransactions, fetchMore, nextCursor, isLoadingMore, deleteTransaction } = useTransactions()
 const { formatBRL, fmtMonthFull, formatDayMonth } = useFormatters()
 const { addToast } = useToast()
 
@@ -146,7 +149,11 @@ const isCompactView = ref(false)
 const selectedIds = ref<number[]>([])
 
 function fetchSelectedMonth() {
-  fetchTransactions({ year: selectedMonth.value.getFullYear(), month: selectedMonth.value.getMonth() + 1 })
+  fetchTransactions({
+    year: selectedMonth.value.getFullYear(),
+    month: selectedMonth.value.getMonth() + 1,
+    type: activeFilter.value === 'all' ? undefined : activeFilter.value,
+  }, { progressive: true })
 }
 
 function changeMonth(offset: number) {
@@ -159,13 +166,18 @@ function changeMonth(offset: number) {
 // podem continuar marcadas para uma exclusão em lote que o usuário não vê mais.
 watch(activeFilter, () => {
   selectedIds.value = []
+  fetchSelectedMonth()
 })
 
-const filteredTransactions = computed(() =>
-  activeFilter.value === 'all'
-    ? transactions.value
-    : transactions.value.filter((t) => t.transaction_type === activeFilter.value)
-)
+const filteredTransactions = computed(() => {
+  const month = `${selectedMonth.value.getFullYear()}-${String(selectedMonth.value.getMonth() + 1).padStart(2, '0')}`
+  return transactions.value.filter(t =>
+    t.occurred_on.startsWith(month) && (activeFilter.value === 'all' || t.transaction_type === activeFilter.value))
+})
+watch(filteredTransactions, (rows: Transaction[]) => {
+  const visible = new Set(rows.map(t => t.id))
+  selectedIds.value = selectedIds.value.filter((id: number) => visible.has(id))
+})
 
 const groupedTransactions = computed(() => {
   const groups: Record<string, typeof transactions.value> = {}

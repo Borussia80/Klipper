@@ -33,14 +33,14 @@
     </template>
 
     <!-- Empty state -->
-    <UiEmptyState v-else-if="!transactionsError && !hasData" size="lg" :message="emptyMessage">
+    <UiEmptyState v-else-if="!transactionsError && !latestDateError && !hasData" size="lg" :message="emptyMessage">
       <template #actions>
         <NuxtLink v-if="latestOccurredOn" class="btn" to="/relatorios">Ver histórico</NuxtLink>
         <NuxtLink class="btn btn-p" to="/importar">Importar extrato</NuxtLink>
       </template>
     </UiEmptyState>
 
-    <template v-else-if="!transactionsError">
+    <template v-else-if="!transactionsError && !latestDateError">
       <div v-if="recuouParaUltimoMes" data-testid="mes-fallback" class="mes-fallback">
         {{ fmtMonthFull() }} ainda não tem lançamentos. Mostrando
         <strong>{{ fmtMonthFull(refDate) }}</strong>, o último mês com movimento.
@@ -66,6 +66,7 @@
         :row="debtRanking!.cards[0]"
       />
 
+      <UiSkeletonCard v-if="!monthlySeries && reportsLoading" style="margin-bottom:20px" />
       <div v-if="monthlySeries" class="card" style="margin-bottom:20px">
         <div class="card-h">
           <span class="card-title">Entradas × saídas · {{ MESES_DA_SERIE }} meses</span>
@@ -169,7 +170,7 @@ const {
   transactions,
   fetchTransactions,
   fetchLatestOccurredOn,
-  isLoading: transactionsLoading,
+  mutationVersion,
   error: transactionsError,
 } = useTransactions()
 const { members, fetchMembers, error: membersError } = useMembers()
@@ -194,11 +195,13 @@ const { categories, fetchCategories, error: categoriesError } = useCategories()
 
 const monthLoading = ref(true)
 let monthVersion = 0
-const dashboardLoading = computed(() => monthLoading.value || transactionsLoading.value || reportsLoading.value)
+const dashboardLoading = computed(() => monthLoading.value)
+const latestDateError = ref<string | null>(null)
 const dashboardError = computed(
-  () => transactionsError.value || reportsError.value || categoriesError.value || membersError.value
+  () => transactionsError.value || latestDateError.value || reportsError.value || categoriesError.value || membersError.value
 )
-const hasData = computed(() => transactions.value.length > 0)
+const hasData = ref(false)
+const legacyHighlightReady = ref(false)
 
 // Mês corrente vazio não é o mesmo que base vazia: só sabemos a diferença
 // perguntando pela última data registrada (UR-1).
@@ -238,17 +241,26 @@ const dateLabel = computed(() => {
 async function loadTransactions(version: number) {
   refDate.value = new Date(now.getFullYear(), now.getMonth(), 1)
   recuouParaUltimoMes.value = false
-
-  await fetchTransactions({ year: refYear.value, month: refMonth.value, member_id: activeMemberId.value })
+  hasData.value = false
+  latestOccurredOn.value = null
+  latestDateError.value = null
+  legacyHighlightReady.value = false
+  await fetchTransactions({ year: refYear.value, month: refMonth.value, member_id: activeMemberId.value }, { progressive: true, perPage: 1 })
   if (version !== monthVersion || transactionsError.value) return
+  hasData.value = transactions.value.length > 0
   if (hasData.value) {
     latestOccurredOn.value = null
     return
   }
 
-  const latest = await fetchLatestOccurredOn({ member_id: activeMemberId.value })
-  if (version !== monthVersion) return
-  latestOccurredOn.value = latest
+  try {
+    const latest = await fetchLatestOccurredOn({ member_id: activeMemberId.value })
+    if (version !== monthVersion) return
+    latestOccurredOn.value = latest
+  } catch {
+    if (version === monthVersion) latestDateError.value = 'Erro ao localizar o mês mais recente.'
+    return
+  }
   if (!latestOccurredOn.value) return
 
   const [ano, mes] = latestOccurredOn.value.split('-').map(Number)
@@ -256,7 +268,8 @@ async function loadTransactions(version: number) {
 
   refDate.value = new Date(ano, mes - 1, 1)
   recuouParaUltimoMes.value = true
-  await fetchTransactions({ year: refYear.value, month: refMonth.value, member_id: activeMemberId.value })
+  await fetchTransactions({ year: refYear.value, month: refMonth.value, member_id: activeMemberId.value }, { progressive: true, perPage: 1 })
+  if (version === monthVersion && !transactionsError.value) hasData.value = transactions.value.length > 0
 }
 
 // Os recortes do mês só podem ser pedidos depois que se sabe qual é o mês.
@@ -265,13 +278,23 @@ async function loadMes() {
   monthLoading.value = true
   try {
     await loadTransactions(version)
-    if (version !== monthVersion || transactionsError.value) return
-    await Promise.all([
-      fetchMonthly(refYear.value, refMonth.value, activeMemberId.value),
+    if (version !== monthVersion || transactionsError.value || latestDateError.value) return
+    if (!hasData.value) return
+    const secondary = Promise.all([
       fetchNaturezaSplit(refYear.value, refMonth.value, activeMemberId.value),
       fetchReimbursementCoverage(refYear.value, refMonth.value),
       fetchMonthlySeries(refYear.value, refMonth.value, MESES_DA_SERIE, activeMemberId.value),
     ])
+    await fetchMonthly(refYear.value, refMonth.value, activeMemberId.value)
+    if (version !== monthVersion) return
+    monthLoading.value = false
+    // ponytail: compatibilidade durante deploy escalonado da API; remover
+    // quando a versão do resumo com income_highlight estiver em produção.
+    if (monthly.value && monthly.value.income_highlight === undefined) {
+      await fetchTransactions({ year: refYear.value, month: refMonth.value, member_id: activeMemberId.value })
+      if (version === monthVersion && !transactionsError.value) legacyHighlightReady.value = true
+    }
+    await secondary
   } finally {
     if (version === monthVersion) monthLoading.value = false
   }
@@ -293,7 +316,7 @@ onMounted(() => {
 
 onUnmounted(() => { monthVersion++ })
 
-watch(activeMemberId, () => {
+watch([activeMemberId, mutationVersion], () => {
   loadMes()
 })
 
@@ -321,7 +344,9 @@ const heroLegs = computed<ReadoutLeg[] | undefined>(() => {
 
 const showDebtAlarm = computed(() => isDebtAlarmVisible(debtRanking.value))
 
-const incomeHighlight = computed(() => pickIncomeHighlight(transactions.value, categories.value))
+const incomeHighlight = computed(() => monthly.value?.income_highlight ??
+  (monthly.value?.income_highlight === undefined && legacyHighlightReady.value
+    ? pickIncomeHighlight(transactions.value, categories.value) : null))
 const incomeCategory = computed(() => categories.value.find((c) => c.id === incomeHighlight.value?.category_id) ?? null)
 
 const fixoRow = computed(() => naturezaSplit.value?.by_natureza.find((r: NaturezaSplitRow) => r.natureza === 'fixo' && r.total > 0) ?? null)

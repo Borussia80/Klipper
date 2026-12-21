@@ -134,6 +134,16 @@ describe('useTransactions', () => {
       expect(isLoading.value).toBe(false)
     })
 
+    it('reports the latest-date lookup failure without changing the list error', async () => {
+      mockApiFetch.mockResolvedValueOnce([makeTx()])
+      const { transactions, fetchTransactions, fetchLatestOccurredOn, error } = useTransactions()
+      await fetchTransactions()
+      mockApiFetch.mockRejectedValueOnce(new Error('offline'))
+      await expect(fetchLatestOccurredOn()).rejects.toThrow('offline')
+      expect(error.value).toBeNull()
+      expect(transactions.value).toHaveLength(1)
+    })
+
     it('sets error state on API failure', async () => {
       mockApiFetch.mockRejectedValue(new Error('network error'))
       const { error, fetchTransactions } = useTransactions()
@@ -154,6 +164,57 @@ describe('useTransactions', () => {
   // ── paginação ──────────────────────────────────────────────────────────────
 
   describe('paginação por cursor', () => {
+    it.each([50, 500, 2000])('carrega apenas 50 de %i linhas na primeira visita, sem perdas ao avançar', async (size) => {
+      const rows = Array.from({ length: size }, (_, i) => makeTx({ id: size - i }))
+      mockApiFetch.raw.mockImplementation((_path, options) => {
+        const { cursor, per_page } = (options as { query: { cursor?: string; per_page: number } }).query
+        const start = Number(cursor ?? 0)
+        const end = start + per_page
+        return Promise.resolve(pagina(rows.slice(start, end), end < size ? { 'X-Next-Cursor': String(end) } : {}))
+      })
+      const { transactions, fetchTransactions, fetchMore, nextCursor, totalDebits } = useTransactions()
+      await fetchTransactions({ year: 2026, month: 6, type: 'debit' }, { progressive: true })
+      expect(mockApiFetch.raw).toHaveBeenCalledTimes(1)
+      expect(transactions.value).toHaveLength(50)
+      if (size > 50) expect(totalDebits.value).toBeNull()
+      while (nextCursor.value) await fetchMore()
+      expect(transactions.value.map(t => t.id)).toEqual(rows.map(t => t.id))
+      expect(mockApiFetch.raw).toHaveBeenCalledTimes(Math.ceil(size / 50))
+      expect(totalDebits.value).toBe(size * 100)
+    })
+
+    it('preserva a página anterior após falha e permite tentar novamente', async () => {
+      mockApiFetch.raw
+        .mockResolvedValueOnce(pagina([makeTx({ id: 1 })], { 'X-Next-Cursor': 'next' }))
+        .mockRejectedValueOnce(new Error('offline'))
+        .mockResolvedValueOnce(pagina([makeTx({ id: 2 })]))
+      const { transactions, fetchTransactions, fetchMore, nextCursor, error } = useTransactions()
+      await fetchTransactions({}, { progressive: true })
+      await fetchMore()
+      expect(error.value).toContain('Tente novamente')
+      expect(transactions.value.map(t => t.id)).toEqual([1])
+      expect(nextCursor.value).toBe('next')
+      await fetchMore()
+      expect(transactions.value.map(t => t.id)).toEqual([1, 2])
+      expect(error.value).toBeNull()
+      expect(nextCursor.value).toBeUndefined()
+    })
+
+    it('não anexa página de um recorte que já mudou', async () => {
+      let finish!: (value: unknown) => void
+      mockApiFetch.raw
+        .mockResolvedValueOnce(pagina([makeTx({ id: 1 })], { 'X-Next-Cursor': 'old' }))
+        .mockReturnValueOnce(new Promise(resolve => { finish = resolve }))
+        .mockResolvedValueOnce(pagina([makeTx({ id: 3 })]))
+      const { transactions, fetchTransactions, fetchMore } = useTransactions()
+      await fetchTransactions({ month: 5 }, { progressive: true })
+      const delayed = fetchMore()
+      await fetchTransactions({ month: 6 }, { progressive: true })
+      finish(pagina([makeTx({ id: 2 })]))
+      await delayed
+      expect(transactions.value.map(t => t.id)).toEqual([3])
+    })
+
     it('concatena as páginas seguintes até esgotar', async () => {
       mockApiFetch.raw
         .mockResolvedValueOnce(pagina([makeTx({ id: 1 })], { 'X-Next-Cursor': 'cursor-1' }))

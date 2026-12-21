@@ -39,10 +39,15 @@ module Api
         to = parse_date(params[:to]) || Date.current
         return render_error("Período inválido") if from > to
 
-        history = AccountBalanceHistory.new(@account, from: from, to: to).call
+        per_page = params[:per_page].to_i
+        per_page = per_page.positive? ? [ per_page, 200 ].min : 50 if params[:per_page].present? || params[:cursor].present?
+        history = AccountBalanceHistory.new(@account, from: from, to: to,
+          per_page: per_page.nonzero?, cursor: params[:cursor]).call
         render json: history.merge(from: from, to: to, account: account_json(@account))
       rescue Date::Error
         render_error("Data inválida")
+      rescue AccountBalanceHistory::InvalidCursor
+        render_error("Cursor inválido", status: :bad_request)
       end
 
       private

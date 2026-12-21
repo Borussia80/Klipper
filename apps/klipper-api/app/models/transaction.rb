@@ -46,6 +46,11 @@ class Transaction < ApplicationRecord
   scope :expense_entries, -> { countable.where(kind: "regular", transaction_type: "debit") }
   scope :refund_entries,  -> { countable.where(kind: "refund") }
 
+  # A mesma convenção de ledger_delta, agregada no banco sem instanciar linhas.
+  def self.ledger_total
+    sum(Arel.sql("CASE WHEN transaction_type = 'credit' THEN amount ELSE -amount END"))
+  end
+
   def ledger_delta
     transaction_type == "credit" ? amount : -amount
   end

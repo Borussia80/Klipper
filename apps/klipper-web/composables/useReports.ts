@@ -15,6 +15,7 @@ export interface MonthlyReport {
   total_credits: number
   net: number
   by_category: CategorySpending[]
+  income_highlight?: { category_id: number; amount: string; occurred_on: string } | null
 }
 
 export interface NetWorthReport {

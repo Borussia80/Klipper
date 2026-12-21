@@ -31,6 +31,9 @@ export interface BalanceHistory {
   opening_balance: string
   closing_balance: string
   entries: BalanceHistoryEntry[]
+  account?: Account
+  next_cursor?: string | null
+  page_opening_balance?: string
 }
 
 export function useAccounts() {
@@ -83,9 +86,9 @@ export function useAccounts() {
     addToast('Conta removida', 'ok')
   }
 
-  async function fetchBalanceHistory(id: number, from?: string, to?: string) {
+  async function fetchBalanceHistory(id: number, from?: string, to?: string, cursor?: string) {
     return apiFetch<BalanceHistory>(`/api/v1/accounts/${id}/balance-history`, {
-      query: { ...(from ? { from } : {}), ...(to ? { to } : {}) },
+      query: { ...(from ? { from } : {}), ...(to ? { to } : {}), per_page: 50, ...(cursor ? { cursor } : {}) },
     })
   }
 
