@@ -17,7 +17,7 @@
             <template v-if="status === 'alert'">
               Limite excedido em R$ {{ overshoot.toFixed(0).replace('.', ',') }}
             </template>
-            <template v-else>{{ daysLeft }} dias restantes</template>
+            <template v-else>{{ periodLabel }}</template>
           </div>
         </div>
       </div>
@@ -95,7 +95,7 @@ const props = defineProps<{
   pct: number
   spent: number
   limit: number
-  daysLeft: number
+  periodLabel: string
   natureza: 'fixo' | 'cartao_parcelamento' | 'variavel'
   recorrencia: 'rotineiro' | 'ocasional' | 'pontual'
   monthsPresent: number

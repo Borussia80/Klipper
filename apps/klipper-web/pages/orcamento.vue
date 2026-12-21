@@ -4,7 +4,7 @@
     <div style="position:sticky;top:0;background:rgba(7,18,30,0.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--bd);padding:12px 20px;display:flex;align-items:center;gap:12px;z-index:10">
       <div>
         <div style="font-size:14px;font-weight:600;color:var(--t1);letter-spacing:-.015em">Orçamento</div>
-        <div style="font-size:11px;color:var(--t3)">{{ fmtMonthFull(selectedMonth) }} · {{ daysLeftInMonth() }} dias restantes</div>
+        <div style="font-size:11px;color:var(--t3)">{{ fmtMonthFull(selectedMonth) }} · {{ periodLabel }}</div>
       </div>
       <div style="margin-left:auto;display:flex;align-items:center;gap:6px">
         <button class="sel-chip" type="button" aria-label="Mês anterior" @click="changeMonth(-1)">‹</button>
@@ -26,37 +26,40 @@
         {{ error }}
       </div>
 
-      <!-- Hero: livre no ciclo, com barra de estouro -->
-      <UiInstrumentReadout
-        compact
-        label="Livre no ciclo"
-        :net-value="totalFree"
-        :formatted-value="formatBRL(totalFree)"
-        :spent-ratio="spentRatio"
-        style="margin-top:20px"
-      />
+      <template v-if="summaryReady && !isLoading && !error">
+        <!-- Hero: livre no ciclo, com barra de estouro -->
+        <UiInstrumentReadout
+          compact
+          ratio-basis="budget"
+          label="Livre no ciclo"
+          :net-value="totalFree"
+          :formatted-value="formatBRL(totalFree)"
+          :spent-ratio="spentRatio"
+          style="margin-top:20px"
+        />
 
-      <!-- Summary tiles -->
-      <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:10px 0 20px">
-        <div style="background:var(--sf);border:1px solid var(--bd2);border-radius:8px;padding:12px">
-          <div class="plbl" style="margin-bottom:4px">Alocado</div>
-          <div class="mono" style="font-size:18px;font-weight:500;color:var(--t1)">{{ formatBRL(totalAllocated) }}</div>
+        <!-- Summary tiles -->
+        <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:10px 0 20px">
+          <div style="background:var(--sf);border:1px solid var(--bd2);border-radius:8px;padding:12px">
+            <div class="plbl" style="margin-bottom:4px">Alocado</div>
+            <div class="mono" style="font-size:18px;font-weight:500;color:var(--t1)">{{ formatBRL(totalAllocated) }}</div>
+          </div>
+          <div style="background:var(--sf);border:1px solid var(--bd2);border-radius:8px;padding:12px">
+            <div class="plbl" style="margin-bottom:4px">Gasto</div>
+            <div class="mono" style="font-size:18px;font-weight:500;color:var(--warn)">{{ formatBRL(totalSpent) }}</div>
+          </div>
         </div>
-        <div style="background:var(--sf);border:1px solid var(--bd2);border-radius:8px;padding:12px">
-          <div class="plbl" style="margin-bottom:4px">Gasto</div>
-          <div class="mono" style="font-size:18px;font-weight:500;color:var(--warn)">{{ formatBRL(totalSpent) }}</div>
-        </div>
-      </div>
 
-      <template v-if="isLoading">
-        <UiSkeletonCard v-for="n in 4" :key="n" style="margin-bottom:8px" />
-      </template>
-      <template v-else>
         <UiBudgetCategoryCard v-for="cat in categories" :key="cat.name" v-bind="cat" />
         <UiEmptyState v-if="!categories.length" message="Nenhum orçamento para o período." />
       </template>
 
-      <template v-if="reimbursements.length">
+      <template v-else-if="!summaryReady || isLoading">
+        <UiSkeletonCard v-for="n in 4" :key="n" style="margin-bottom:8px" />
+      </template>
+
+      <p v-if="reportsError" role="alert" class="page-sub">{{ reportsError }}</p>
+      <template v-else-if="!reportsLoading && reimbursements.length">
         <div style="font-size:13px;font-weight:600;color:var(--t1);margin:24px 0 10px">Reembolsos</div>
         <UiReimbursementCoverageCard
           v-for="row in reimbursements"
@@ -82,22 +85,31 @@ definePageMeta({ layout: 'app' })
 const { open } = useModal()
 const { summary, isLoading, error, fetchSummary } = useBudgets()
 const { fetchCategories } = useCategories()
-const { reimbursementCoverage, fetchReimbursementCoverage } = useReports()
+const { reimbursementCoverage, fetchReimbursementCoverage, isLoading: reportsLoading, error: reportsError } = useReports()
 const { formatBRL, fmtMonthFull, daysLeftInMonth } = useFormatters()
 
 const now = new Date()
 const selectedMonth = ref(new Date(now.getFullYear(), now.getMonth(), 1))
+const summaryReady = ref(false)
+const periodLabel = computed(() => {
+  const current = new Date(now.getFullYear(), now.getMonth(), 1)
+  if (selectedMonth.value < current) return 'Período encerrado'
+  if (selectedMonth.value > current) return 'Período planejado'
+  return `${daysLeftInMonth()} dias restantes`
+})
 
 onMounted(() => {
   loadMonth()
   fetchCategories()
 })
 
-function loadMonth() {
+async function loadMonth() {
+  summaryReady.value = false
   const year = selectedMonth.value.getFullYear()
   const month = selectedMonth.value.getMonth() + 1
-  fetchSummary(year, month)
   fetchReimbursementCoverage(year, month)
+  await fetchSummary(year, month)
+  summaryReady.value = true
 }
 
 function changeMonth(amount: number) {
@@ -118,7 +130,7 @@ const categories = computed(() =>
     pct: Math.round(row.pct_used),
     spent: row.spent,
     limit: row.amount_limit,
-    daysLeft: daysLeftInMonth(),
+    periodLabel: periodLabel.value,
     natureza: row.natureza,
     recorrencia: row.recorrencia,
     monthsPresent: row.months_present,

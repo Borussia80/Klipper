@@ -94,6 +94,12 @@ describe('dashboard.vue — hero do resultado do mês', () => {
     wrapper = null
   })
 
+  it('não apresenta zero realizado quando o relatório mensal está indisponível', async () => {
+    wrapper = await mountSuspended(Dashboard)
+    expect(wrapper.text()).toContain('Resultado mensal indisponível.')
+    expect(wrapper.find('.hero-num').exists()).toBe(false)
+  })
+
   it('FIN-004: sem nenhuma entrada no ciclo, mostra ausência de base em vez de barra zerada', async () => {
     totalCredits.value = 0
     totalDebits.value = 120
