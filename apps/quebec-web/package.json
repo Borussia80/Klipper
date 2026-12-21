@@ -18,5 +18,8 @@
     "@types/node": "^22.0.0",
     "typescript": "^5.7.0",
     "vue-tsc": "^3.3.11"
+  },
+  "overrides": {
+    "tar": "^8.0.2"
   }
 }
