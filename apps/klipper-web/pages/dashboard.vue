@@ -24,6 +24,7 @@
       {{ dashboardError }}
     </div>
 
+    <p v-if="activeMemberId !== undefined" class="page-sub">Saúde dos dados, dívidas e reembolsos: todos os portadores.</p>
     <UiDataHealthBanner :health="dataHealth" style="margin-bottom:20px" @corrigido="recarregar" />
 
     <!-- Loading skeleton -->
@@ -46,6 +47,7 @@
       </div>
 
       <UiInstrumentReadout
+        v-if="monthly && !reportsError"
         style="margin-bottom:20px"
         label="Resultado do mês · operacional"
         :net-value="netResult"
@@ -53,6 +55,8 @@
         :spent-ratio="spentRatio"
         :legs="heroLegs"
       />
+
+      <p v-else role="status" class="page-sub">Resultado mensal indisponível.</p>
 
       <UiBarraMesDecorrido :year="refYear" :month="refMonth" style="margin:-10px 0 20px" />
 

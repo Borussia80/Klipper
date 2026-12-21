@@ -19,16 +19,20 @@ const props = withDefaults(defineProps<{
   legs?: ReadoutLeg[]
   compact?: boolean
   showBar?: boolean
+  ratioBasis?: 'income' | 'budget'
 }>(), {
   compact: false,
   showBar: true,
+  ratioBasis: 'income',
 })
 
 const hasRatio = computed(() => props.spentRatio !== null)
 const pct = computed(() => Math.round(Math.min(1, Math.max(0, props.spentRatio ?? 0)) * 100))
 const isOver = computed(() => (props.spentRatio ?? 0) > 1)
 const scaleLabel = computed(() =>
-  isOver.value ? 'Saídas já superam entradas do ciclo' : 'Dentro da faixa do ciclo'
+  props.ratioBasis === 'budget'
+    ? (isOver.value ? 'Limite excedido' : 'Dentro do limite')
+    : (isOver.value ? 'Saídas já superam entradas do ciclo' : 'Dentro da faixa do ciclo')
 )
 </script>
 
@@ -46,7 +50,7 @@ const scaleLabel = computed(() =>
     </div>
     <template v-if="showBar">
       <div v-if="!hasRatio" data-testid="readout-no-budget" class="hero-no-budget">
-        Sem orçamento definido
+        {{ ratioBasis === 'budget' ? 'Sem orçamento definido' : 'Sem renda registrada' }}
       </div>
       <template v-else>
         <div class="hero-bar" role="presentation">
@@ -59,7 +63,7 @@ const scaleLabel = computed(() =>
         </div>
         <div class="hero-scale">
           <span>{{ scaleLabel }}</span>
-          <span class="mono">{{ Math.round((spentRatio ?? 0) * 100) }}% da renda</span>
+          <span class="mono">{{ Math.round((spentRatio ?? 0) * 100) }}% {{ ratioBasis === 'budget' ? 'do limite' : 'da renda' }}</span>
         </div>
       </template>
     </template>

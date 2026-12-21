@@ -119,11 +119,20 @@ describe('InstrumentReadout', () => {
   })
 
   it('FIN-3: shows a distinct "sem orçamento definido" state when spentRatio is null, instead of an empty bar', async () => {
-    const wrapper = await mountSuspended(InstrumentReadout, { props: { ...baseProps, spentRatio: null } })
+    const wrapper = await mountSuspended(InstrumentReadout, { props: { ...baseProps, spentRatio: null, ratioBasis: 'budget' } })
     expect(wrapper.find('[data-testid="readout-no-budget"]').exists()).toBe(true)
     expect(wrapper.text()).toContain('Sem orçamento definido')
     expect(wrapper.find('[data-testid="readout-bar"]').exists()).toBe(false)
     expect(wrapper.find('.hero-scale').exists()).toBe(false)
+  })
+
+  it('distinguishes income and budget denominators', async () => {
+    const wrapper = await mountSuspended(InstrumentReadout, {
+      props: { ...baseProps, spentRatio: 0.5, ratioBasis: 'budget' },
+    })
+    expect(wrapper.text()).toContain('50% do limite')
+    await wrapper.setProps({ ratioBasis: 'income', spentRatio: null })
+    expect(wrapper.text()).toContain('Sem renda registrada')
   })
 
   it('FIN-3: renders the bar normally when spentRatio is 0 (real zero spend, distinct from null)', async () => {
