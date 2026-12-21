@@ -12,7 +12,7 @@
         alt="Klipper"
         style="width:40px;height:40px;border-radius:10px;margin:0 auto 14px;display:block"
       >
-      <div style="font-size:28px;font-weight:300;letter-spacing:-.03em;color:var(--t1);line-height:1.15">Recuperar senha</div>
+      <h1 style="font-size:28px;font-weight:300;letter-spacing:-.03em;color:var(--t1);line-height:1.15">Recuperar senha</h1>
       <div style="font-size:13px;color:var(--t3);margin-top:4px;margin-bottom:48px">Informe seu e-mail e enviaremos um link de redefinição.</div>
 
       <!-- Error message -->

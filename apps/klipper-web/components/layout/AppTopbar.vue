@@ -14,11 +14,10 @@ const initials = computed(() => userName.value.split(/\s+/).filter(Boolean).slic
     </div>
 
     <!-- Search -->
-    <div style="flex:1;padding:0 16px">
+    <div role="search" style="flex:1;padding:0 16px">
       <button
-        role="search"
-        aria-label="Buscar transações e comandos (⌘K)"
-        aria-keyshortcuts="Meta+k"
+        aria-label="Buscar comandos, páginas, lançamentos… ⌘K"
+        aria-keyshortcuts="Meta+k Control+k"
         class="tb-search-btn"
         style="display:flex;align-items:center;gap:8px;background:var(--sf);border:1px solid var(--bd2);border-radius:7px;padding:6px 12px;cursor:pointer;width:100%;font-family:inherit;text-align:left"
         @click="useModal().open('command-palette')"
@@ -45,7 +44,7 @@ const initials = computed(() => userName.value.split(/\s+/).filter(Boolean).slic
         </svg>
         <span class="tb-cta-label">Lançamento</span>
       </button>
-      <button class="btn-avatar" :aria-label="`Configurações de ${userName}`" style="width:28px;height:28px;border-radius:50%;background:linear-gradient(135deg,var(--blue),var(--blt));display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;color:#fff;flex-shrink:0;cursor:pointer;border:none" @click="navigateTo('/configuracoes')">
+      <button class="btn-avatar" :aria-label="`${initials} — Configurações de ${userName}`" style="width:28px;height:28px;border-radius:50%;background:linear-gradient(135deg,var(--blue),var(--blt));display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;color:#fff;flex-shrink:0;cursor:pointer;border:none" @click="navigateTo('/configuracoes')">
         <span aria-hidden="true">{{ initials }}</span>
         <span class="sr-only">{{ userName }}</span>
       </button>

@@ -3,7 +3,7 @@
     <!-- Sticky header -->
     <div style="position:sticky;top:0;background:rgba(7,18,30,0.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--bd);padding:12px 20px;display:flex;align-items:center;gap:12px;z-index:10">
       <div>
-        <div style="font-size:14px;font-weight:600;color:var(--t1);letter-spacing:-.015em">Transações</div>
+        <h1 style="font-size:14px;font-weight:600;color:var(--t1);letter-spacing:-.015em">Transações</h1>
         <div style="font-size:11px;color:var(--t3)">{{ fmtMonthFull(selectedMonth) }} · {{ filteredTransactions.length }} lançamento{{ filteredTransactions.length !== 1 ? 's' : '' }}</div>
       </div>
       <div style="display:flex;align-items:center;gap:4px;margin-left:auto">

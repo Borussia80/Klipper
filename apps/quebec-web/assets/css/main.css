@@ -85,7 +85,7 @@ a { color: inherit; }
   align-items: center;
   gap: 6px;
   background: var(--accent);
-  color: #fff;
+  color: #060A12;
   border: 1px solid transparent;
   padding: 11px 22px;
   border-radius: 6px;
@@ -100,6 +100,7 @@ a { color: inherit; }
 
 .btn-accent:hover {
   background: var(--accent-2);
+  color: #fff;
   transform: translateY(-1px);
 }
 

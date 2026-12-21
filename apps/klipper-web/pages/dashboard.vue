@@ -2,7 +2,7 @@
   <div class="dash" style="max-width:1160px">
     <div class="page-head">
       <div>
-        <div class="page-title">Painel</div>
+        <h1 class="page-title">Painel</h1>
         <div class="page-sub">{{ dateLabel }}</div>
       </div>
       <div style="display:flex;gap:10px">

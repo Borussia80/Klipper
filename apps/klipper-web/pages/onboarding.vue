@@ -1,5 +1,5 @@
 <template>
-  <div
+  <main
     style="min-height:100vh;display:flex;align-items:center;justify-content:center;background:var(--bg);padding:24px"
   >
     <div style="width:min(520px, 100% - 48px)">
@@ -24,7 +24,7 @@
 
         <!-- ═══ STEP 1 — Conectar banco ═══ -->
         <template v-if="currentStep === 1">
-          <div style="font-size:22px;font-weight:300;letter-spacing:-.02em;color:var(--t1);margin-bottom:6px">Conecte sua conta bancária</div>
+          <h1 style="font-size:22px;font-weight:300;letter-spacing:-.02em;color:var(--t1);margin-bottom:6px">Conecte sua conta bancária</h1>
           <div style="font-size:13px;color:var(--t3);margin-bottom:24px">Klipper lê os dados, nunca movimenta</div>
 
           <!-- Bank grid -->
@@ -75,7 +75,7 @@
 
         <!-- ═══ STEP 2 — Investimentos ═══ -->
         <template v-else-if="currentStep === 2">
-          <div style="font-size:22px;font-weight:300;letter-spacing:-.02em;color:var(--t1);margin-bottom:6px">Seus investimentos</div>
+          <h1 style="font-size:22px;font-weight:300;letter-spacing:-.02em;color:var(--t1);margin-bottom:6px">Seus investimentos</h1>
           <div style="font-size:13px;color:var(--t3);margin-bottom:24px">Importamos seu extrato da B3</div>
 
           <!-- Import de investimentos — chega no Sprint 2, não fake-interativo -->
@@ -118,7 +118,7 @@
 
         <!-- ═══ STEP 3 — Metas ═══ -->
         <template v-else-if="currentStep === 3">
-          <div style="font-size:22px;font-weight:300;letter-spacing:-.02em;color:var(--t1);margin-bottom:6px">Qual é sua prioridade agora?</div>
+          <h1 style="font-size:22px;font-weight:300;letter-spacing:-.02em;color:var(--t1);margin-bottom:6px">Qual é sua prioridade agora?</h1>
           <div style="font-size:13px;color:var(--t3);margin-bottom:24px">Você pode alterar isso depois a qualquer momento</div>
 
           <!-- Goal cards -->
@@ -167,7 +167,7 @@
 
       </div>
     </div>
-  </div>
+  </main>
 </template>
 
 <script setup lang="ts">

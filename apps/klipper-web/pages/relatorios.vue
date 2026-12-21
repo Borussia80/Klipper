@@ -3,7 +3,7 @@
     <!-- Sticky header -->
     <div style="position:sticky;top:0;background:rgba(7,18,30,0.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--bd);padding:12px 20px;z-index:10">
       <div class="report-header" style="display:flex;align-items:center;gap:12px;margin-bottom:10px">
-        <div style="font-size:14px;font-weight:600;color:var(--t1);letter-spacing:-.015em">Relatórios</div>
+        <h1 style="font-size:14px;font-weight:600;color:var(--t1);letter-spacing:-.015em">Relatórios</h1>
 
         <!-- Month nav + member filter (only visible on tab mensal) -->
         <div v-if="tab === 'mensal'" class="report-filters" style="margin-left:auto;display:flex;align-items:center;gap:8px">

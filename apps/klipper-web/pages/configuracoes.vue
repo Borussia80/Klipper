@@ -2,7 +2,7 @@
   <div class="configuracoes">
     <div class="page-header">
       <div>
-        <h2 class="page-h2">Configurações</h2>
+        <h1 class="page-h2">Configurações</h1>
         <p class="page-sub mono">Klipper v0.1.0</p>
       </div>
     </div>
