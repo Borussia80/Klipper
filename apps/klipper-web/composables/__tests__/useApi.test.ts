@@ -63,7 +63,7 @@ describe('useApi', () => {
 
     expect(data).toEqual([{ id: 1 }])
     expect(mockToken.value).toBe('jwt-novo')
-    expect(mockRawFetch).toHaveBeenNthCalledWith(2, '/api/v1/auth/refresh', { method: 'POST' })
+    expect(mockRawFetch).toHaveBeenNthCalledWith(2, '/api/v1/auth/refresh', { method: 'POST', retry: 0 })
     expect(mockNavigateTo).not.toHaveBeenCalled()
     expect(mockAddToast).not.toHaveBeenCalled()
   })
@@ -156,6 +156,110 @@ describe('useApi', () => {
     await apiFetch('/api/v1/transactions')
 
     expect(mockTrack).toHaveBeenCalledTimes(1)
+  })
+
+  // PERF-05 da auditoria de 20/12/2026: uma rajada de 401 depois de a sessão
+  // expirar disparava um refresh por chamada.
+  describe('rajada de 401', () => {
+    function routeByPath(refresh: () => Promise<unknown>) {
+      const expired = new Set<string>()
+      mockRawFetch.mockImplementation((path: string) => {
+        if (path === '/api/v1/auth/refresh') return refresh()
+        if (!expired.has(path)) {
+          expired.add(path)
+          return Promise.reject(unauthorizedError())
+        }
+        return Promise.resolve({ path })
+      })
+    }
+    const paths = Array.from({ length: 10 }, (_, i) => `/api/v1/recurso-${i}`)
+
+    it('dez chamadas com 401 simultâneo fazem um refresh só e todas são repetidas', async () => {
+      mockToken.value = 'jwt-expirado'
+      const refresh = vi.fn(async () => ({ token: 'jwt-novo' }))
+      routeByPath(refresh)
+
+      const { apiFetch } = useApi()
+      const results = await Promise.all(paths.map((p) => apiFetch(p)))
+
+      expect(refresh, 'a renovação deveria ser compartilhada').toHaveBeenCalledTimes(1)
+      expect(results).toEqual(paths.map((path) => ({ path })))
+      expect(mockToken.value).toBe('jwt-novo')
+    })
+
+    it('com o refresh recusado, encerra a sessão uma vez só', async () => {
+      mockToken.value = 'jwt-expirado'
+      const refresh = vi.fn(async () => {
+        throw unauthorizedError()
+      })
+      routeByPath(refresh)
+
+      const { apiFetch } = useApi()
+      const outcomes = await Promise.allSettled(paths.map((p) => apiFetch(p)))
+
+      expect(outcomes.every((o) => o.status === 'rejected')).toBe(true)
+      expect(refresh).toHaveBeenCalledTimes(1)
+      expect(mockNavigateTo, 'o logout deveria acontecer uma vez').toHaveBeenCalledTimes(1)
+      expect(mockAddToast).toHaveBeenCalledTimes(1)
+      expect(mockToken.value).toBeNull()
+    })
+
+    it('falha transitória no refresh preserva a sessão', async () => {
+      mockToken.value = 'jwt-expirado'
+      const refresh = vi.fn(async () => {
+        throw Object.assign(new Error('Service Unavailable'), {
+          response: { status: 503 },
+          statusCode: 503,
+        })
+      })
+      routeByPath(refresh)
+
+      const { apiFetch } = useApi()
+      await expect(apiFetch('/api/v1/transactions')).rejects.toThrow()
+
+      expect(mockNavigateTo, 'erro de rede não é sessão recusada').not.toHaveBeenCalled()
+      expect(mockToken.value).toBe('jwt-expirado')
+    })
+  })
+
+  describe('retry', () => {
+    it.each(['POST', 'PATCH', 'PUT', 'DELETE'] as const)(
+      'não repete %s em 502/503/504: a mutação pode ter sido aplicada',
+      async (method) => {
+        mockRawFetch.mockResolvedValueOnce({})
+
+        const { apiFetch } = useApi()
+        await apiFetch('/api/v1/transactions/1', { method })
+
+        expect(mockRawFetch).toHaveBeenCalledWith(
+          '/api/v1/transactions/1',
+          expect.objectContaining({ method, retry: 0 }),
+        )
+      },
+    )
+
+    it('mantém o retry configurado nas leituras', async () => {
+      mockRawFetch.mockResolvedValueOnce([])
+
+      const { apiFetch } = useApi()
+      await apiFetch('/api/v1/transactions')
+
+      const options = mockRawFetch.mock.calls[0][1] as { retry?: number } | undefined
+      expect(options?.retry).toBeUndefined()
+    })
+
+    it('o refresh também não é repetido automaticamente', async () => {
+      mockToken.value = 'jwt-expirado'
+      mockRawFetch
+        .mockRejectedValueOnce(unauthorizedError())
+        .mockResolvedValueOnce({ token: 'jwt-novo' })
+        .mockResolvedValueOnce([])
+
+      const { apiFetch } = useApi()
+      await apiFetch('/api/v1/transactions')
+
+      expect(mockRawFetch).toHaveBeenNthCalledWith(2, '/api/v1/auth/refresh', { method: 'POST', retry: 0 })
+    })
   })
 
   it('configures exponential retries for a waking API', () => {

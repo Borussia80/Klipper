@@ -61,6 +61,17 @@ describe('useAccounts', () => {
   // ── fetchAccounts ──────────────────────────────────────────────────────────
 
   describe('fetchAccounts', () => {
+
+    // PERF-02: o Painel e os componentes dele pedem contas ao mesmo tempo.
+    it('compartilha uma requisição só quando duas telas pedem contas ao mesmo tempo', async () => {
+      mockApiFetch.mockResolvedValue([makeAccount()])
+      const first = useAccounts()
+      const second = useAccounts()
+      await Promise.all([first.fetchAccounts(), second.fetchAccounts()])
+      expect(mockApiFetch, 'duas chamadas simultâneas deveriam virar uma requisição').toHaveBeenCalledTimes(1)
+      expect(first.accounts.value).toHaveLength(1)
+      expect(second.isLoading.value).toBe(false)
+    })
     it('populates accounts state with API response', async () => {
       mockApiFetch.mockResolvedValue([makeAccount()])
       const { accounts, fetchAccounts } = useAccounts()

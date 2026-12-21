@@ -18,7 +18,7 @@ export function useMembers() {
     isLoading.value = true
     error.value = null
     try {
-      members.value = await apiFetch<Member[]>('/api/v1/members')
+      members.value = await singleFlight('members', () => apiFetch<Member[]>('/api/v1/members'))
     } catch {
       error.value = 'Erro ao carregar portadores.'
     } finally {

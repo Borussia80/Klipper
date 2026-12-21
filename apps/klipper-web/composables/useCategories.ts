@@ -20,7 +20,7 @@ export function useCategories() {
     isLoading.value = true
     error.value = null
     try {
-      categories.value = await apiFetch<Category[]>('/api/v1/categories')
+      categories.value = await singleFlight('categories', () => apiFetch<Category[]>('/api/v1/categories'))
     } catch {
       error.value = 'Erro ao carregar categorias.'
     } finally {

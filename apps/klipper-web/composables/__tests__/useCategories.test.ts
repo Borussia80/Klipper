@@ -45,6 +45,17 @@ describe('useCategories', () => {
   })
 
   describe('fetchCategories', () => {
+
+    // PERF-02: o Painel e os componentes dele pedem categorias ao mesmo tempo.
+    it('compartilha uma requisição só quando duas telas pedem categorias ao mesmo tempo', async () => {
+      mockApiFetch.mockResolvedValue([{ id: 1, name: 'Mercado' }])
+      const first = useCategories()
+      const second = useCategories()
+      await Promise.all([first.fetchCategories(), second.fetchCategories()])
+      expect(mockApiFetch, 'duas chamadas simultâneas deveriam virar uma requisição').toHaveBeenCalledTimes(1)
+      expect(first.categories.value).toHaveLength(1)
+      expect(second.isLoading.value).toBe(false)
+    })
     it('sets isLoading to false and error on a failed fetch', async () => {
       mockApiFetch.mockRejectedValue(new Error('network error'))
       const { isLoading, error, fetchCategories } = useCategories()

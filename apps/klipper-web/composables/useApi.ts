@@ -1,8 +1,25 @@
 const REFRESH_PATH = '/api/v1/auth/refresh'
+const MUTATION_METHODS = new Set(['POST', 'PATCH', 'PUT', 'DELETE'])
+
+// Renovação em andamento, compartilhada por todas as chamadas (PERF-05): uma
+// rajada de 401 depois de a sessão expirar faz um refresh só, e um logout só
+// quando ele é recusado.
+let renewal: Promise<void> | null = null
 
 function isUnauthorized(error: unknown): boolean {
   const failure = error as { response?: { status?: number }; statusCode?: number }
   return (failure?.response?.status ?? failure?.statusCode) === 401
+}
+
+// O retry de 502/503/504 vale só para leitura: numa mutação, o servidor pode
+// ter aplicado a operação antes de a resposta se perder, e repetir duplicaria
+// o lançamento.
+function withoutMutationRetry<O extends { method?: string; retry?: number | false }>(
+  options: O | undefined,
+): O | undefined {
+  const method = String(options?.method ?? 'GET').toUpperCase()
+  if (!MUTATION_METHODS.has(method) || options?.retry !== undefined) return options
+  return { ...options, retry: 0 } as O
 }
 
 export function useApi() {
@@ -64,15 +81,32 @@ export function useApi() {
       }
 
       try {
-        const renewed = await rawFetch<{ token: string }>(REFRESH_PATH, { method: 'POST' })
-        token.value = renewed.token
+        await renewSession()
       } catch {
-        endSession()
         throw error
       }
 
       return await call()
     }
+  }
+
+  // Só o 401 do próprio refresh encerra a sessão. Rede fora, timeout ou 5xx
+  // mantêm o token: a próxima chamada tenta renovar de novo.
+  function renewSession(): Promise<void> {
+    renewal ??= rawFetch<{ token: string }>(REFRESH_PATH, { method: 'POST', retry: 0 })
+      .then(
+        (renewed) => {
+          token.value = renewed.token
+        },
+        (refreshError: unknown) => {
+          if (isUnauthorized(refreshError)) endSession()
+          throw refreshError
+        },
+      )
+      .finally(() => {
+        renewal = null
+      })
+    return renewal
   }
 
   // `raw` passa pela mesma renovação: é por ele que `useTransactions` percorre
@@ -85,12 +119,12 @@ export function useApi() {
     <T>(
       request: Parameters<typeof rawFetch>[0],
       options?: Parameters<typeof rawFetch>[1],
-    ): Promise<T> => track(() => withRenewal(request, () => rawFetch<T>(request, options))),
+    ): Promise<T> => track(() => withRenewal(request, () => rawFetch<T>(request, withoutMutationRetry(options)))),
     {
       raw: <T>(
         request: Parameters<typeof rawFetch.raw>[0],
         options?: Parameters<typeof rawFetch.raw>[1],
-      ) => track(() => withRenewal(request, () => rawFetch.raw<T>(request, options))),
+      ) => track(() => withRenewal(request, () => rawFetch.raw<T>(request, withoutMutationRetry(options)))),
     },
   )
 

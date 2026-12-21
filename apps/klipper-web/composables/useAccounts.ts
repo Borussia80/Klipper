@@ -44,7 +44,7 @@ export function useAccounts() {
     isLoading.value = true
     error.value = null
     try {
-      accounts.value = await apiFetch<Account[]>('/api/v1/accounts')
+      accounts.value = await singleFlight('accounts', () => apiFetch<Account[]>('/api/v1/accounts'))
     } catch {
       error.value = 'Erro ao carregar contas.'
     } finally {

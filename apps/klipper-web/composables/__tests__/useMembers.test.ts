@@ -41,6 +41,17 @@ describe('useMembers', () => {
   })
 
   describe('fetchMembers', () => {
+
+    // PERF-02: o Painel e os componentes dele pedem portadores ao mesmo tempo.
+    it('compartilha uma requisição só quando duas telas pedem portadores ao mesmo tempo', async () => {
+      mockApiFetch.mockResolvedValue([makeMember()])
+      const first = useMembers()
+      const second = useMembers()
+      await Promise.all([first.fetchMembers(), second.fetchMembers()])
+      expect(mockApiFetch, 'duas chamadas simultâneas deveriam virar uma requisição').toHaveBeenCalledTimes(1)
+      expect(first.members.value).toHaveLength(1)
+      expect(second.isLoading.value).toBe(false)
+    })
     it('populates members state with API response', async () => {
       mockApiFetch.mockResolvedValue([makeMember()])
       const { members, fetchMembers } = useMembers()
