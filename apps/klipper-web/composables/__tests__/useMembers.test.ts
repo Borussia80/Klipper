@@ -37,6 +37,7 @@ function makeMember(overrides: Partial<{
 describe('useMembers', () => {
   beforeEach(() => {
     mockApiFetch.mockReset()
+    forgetInFlight()
     mockAddToast.mockReset()
   })
 

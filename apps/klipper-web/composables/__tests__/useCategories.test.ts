@@ -41,6 +41,7 @@ function makeCategory(overrides: Partial<{
 describe('useCategories', () => {
   beforeEach(() => {
     mockApiFetch.mockReset()
+    forgetInFlight()
     mockAddToast.mockReset()
   })
 

@@ -31,6 +31,7 @@ export function useMembers() {
       method: 'POST',
       body: payload,
     })
+    forgetInFlight('members')
     members.value = [...members.value, data]
     addToast('Portador adicionado', 'ok')
     return data
@@ -41,6 +42,7 @@ export function useMembers() {
       method: 'PATCH',
       body: payload,
     })
+    forgetInFlight('members')
     members.value = members.value.map((m) => (m.id === id ? data : m))
     addToast('Portador atualizado', 'ok')
     return data
@@ -48,6 +50,7 @@ export function useMembers() {
 
   async function deleteMember(id: number) {
     await apiFetch(`/api/v1/members/${id}`, { method: 'DELETE' })
+    forgetInFlight('members')
     members.value = members.value.filter((m) => m.id !== id)
     addToast('Portador removido', 'ok')
   }

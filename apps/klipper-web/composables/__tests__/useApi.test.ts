@@ -40,6 +40,7 @@ describe('useApi', () => {
     mockAddToast.mockReset()
     mockNavigateTo.mockReset()
     mockTrack.mockClear()
+    forgetInFlight()
     mockToken.value = null
     mockRawFetch = Object.assign(vi.fn(), { raw: vi.fn() })
 
@@ -204,6 +205,20 @@ describe('useApi', () => {
       expect(mockToken.value).toBeNull()
     })
 
+    it('ao encerrar a sessão, nenhuma busca em voo é reaproveitada pelo próximo login', async () => {
+      mockToken.value = 'jwt-expirado'
+      routeByPath(async () => {
+        throw unauthorizedError()
+      })
+      singleFlight('accounts', () => new Promise(() => {}))
+
+      const { apiFetch } = useApi()
+      await expect(apiFetch('/api/v1/transactions')).rejects.toThrow()
+
+      const fresh = vi.fn().mockResolvedValue('conta do novo usuário')
+      expect(await singleFlight('accounts', fresh)).toBe('conta do novo usuário')
+    })
+
     it('falha transitória no refresh preserva a sessão', async () => {
       mockToken.value = 'jwt-expirado'
       const refresh = vi.fn(async () => {
@@ -245,7 +260,8 @@ describe('useApi', () => {
       await apiFetch('/api/v1/transactions')
 
       const options = mockRawFetch.mock.calls[0][1] as { retry?: number } | undefined
-      expect(options?.retry).toBeUndefined()
+      expect(options?.retry, 'leitura não deve sobrescrever o retry do cliente').toBeUndefined()
+      expect(capturedConfig.retry, 'o cliente deve repetir leituras em 502/503/504').toBe(2)
     })
 
     it('o refresh também não é repetido automaticamente', async () => {

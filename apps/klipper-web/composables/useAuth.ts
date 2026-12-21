@@ -44,6 +44,7 @@ export function useAuth() {
     }
     token.value = null
     user.value = null
+    forgetInFlight()
     await navigateTo('/login')
   }
 

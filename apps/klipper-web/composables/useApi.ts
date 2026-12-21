@@ -58,6 +58,7 @@ export function useApi() {
   function endSession() {
     const hadToken = !!token.value
     token.value = null
+    forgetInFlight()
     if (hadToken) {
       addToast('Sua sessão expirou. Faça login novamente.', 'warn')
     }
@@ -91,7 +92,9 @@ export function useApi() {
   }
 
   // Só o 401 do próprio refresh encerra a sessão. Rede fora, timeout ou 5xx
-  // mantêm o token: a próxima chamada tenta renovar de novo.
+  // mantêm o token: a próxima chamada tenta renovar de novo. O refresh não
+  // tem retry próprio porque quem o disparou já é repetido por quem chamar de
+  // novo; repetir aqui só alongaria a espera de todas as chamadas na fila.
   function renewSession(): Promise<void> {
     renewal ??= rawFetch<{ token: string }>(REFRESH_PATH, { method: 'POST', retry: 0 })
       .then(

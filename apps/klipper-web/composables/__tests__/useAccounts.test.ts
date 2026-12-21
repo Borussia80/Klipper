@@ -55,12 +55,31 @@ function makeAccount(overrides: Partial<{
 describe('useAccounts', () => {
   beforeEach(() => {
     mockApiFetch.mockReset()
+    forgetInFlight()
     mockAddToast.mockReset()
   })
 
   // ── fetchAccounts ──────────────────────────────────────────────────────────
 
   describe('fetchAccounts', () => {
+    it('depois de criar uma conta, a próxima busca não reaproveita um GET iniciado antes', async () => {
+      let resolveStale!: (value: unknown) => void
+      mockApiFetch
+        .mockImplementationOnce(() => new Promise((resolve) => { resolveStale = resolve }))
+        .mockResolvedValueOnce(makeAccount({ id: 2, name: 'Nova' }))
+        .mockResolvedValueOnce([makeAccount({ id: 1 }), makeAccount({ id: 2, name: 'Nova' })])
+      const { accounts, fetchAccounts, createAccount } = useAccounts()
+
+      const stale = fetchAccounts()
+      await createAccount({ name: 'Nova' })
+      await fetchAccounts()
+
+      expect(mockApiFetch, 'a busca pós-mutação deveria ir à API').toHaveBeenCalledTimes(3)
+      expect(accounts.value.map((a) => a.id)).toEqual([1, 2])
+      resolveStale([makeAccount({ id: 1 })])
+      await stale
+    })
+
 
     // PERF-02: o Painel e os componentes dele pedem contas ao mesmo tempo.
     it('compartilha uma requisição só quando duas telas pedem contas ao mesmo tempo', async () => {

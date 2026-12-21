@@ -57,6 +57,7 @@ export function useAccounts() {
       method: 'POST',
       body: payload,
     })
+    forgetInFlight('accounts')
     accounts.value = [...accounts.value, data]
     addToast('Conta adicionada', 'ok')
     return data
@@ -67,6 +68,7 @@ export function useAccounts() {
       method: 'PATCH',
       body: payload,
     })
+    forgetInFlight('accounts')
     accounts.value = accounts.value.map((a) => (a.id === id ? data : a))
     addToast('Conta atualizada', 'ok')
     return data
@@ -74,6 +76,7 @@ export function useAccounts() {
 
   async function deleteAccount(id: number) {
     await apiFetch(`/api/v1/accounts/${id}`, { method: 'DELETE' })
+    forgetInFlight('accounts')
     accounts.value = accounts.value.filter((a) => a.id !== id)
     addToast('Conta removida', 'ok')
   }

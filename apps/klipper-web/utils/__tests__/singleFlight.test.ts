@@ -6,7 +6,7 @@
  * de novo, então os dados nunca ficam velhos por causa disto.
  */
 import { describe, it, expect, vi } from 'vitest'
-import { singleFlight } from '../singleFlight'
+import { forgetInFlight, singleFlight } from '../singleFlight'
 
 function deferred<T>() {
   let resolve!: (value: T) => void
@@ -64,5 +64,51 @@ describe('singleFlight', () => {
 
     const retry = vi.fn().mockResolvedValue('ok')
     expect(await singleFlight('recurso-c', retry)).toBe('ok')
+  })
+
+  // Invalidação explícita: depois de uma mutação ou do logout, quem chegar
+  // não pode receber uma resposta iniciada antes (outra versão dos dados ou
+  // outro usuário).
+  it('forgetInFlight(chave) faz a próxima chamada buscar de novo mesmo com a anterior em voo', async () => {
+    const stale = deferred<string>()
+    singleFlight('recurso-d', () => stale.promise)
+
+    forgetInFlight('recurso-d')
+    const fresh = vi.fn().mockResolvedValue('novo')
+
+    expect(await singleFlight('recurso-d', fresh)).toBe('novo')
+    expect(fresh).toHaveBeenCalledTimes(1)
+    stale.resolve('velho')
+  })
+
+  it('a requisição esquecida, ao terminar, não libera a chave da requisição nova', async () => {
+    const stale = deferred<string>()
+    singleFlight('recurso-e', () => stale.promise)
+    forgetInFlight('recurso-e')
+    const fresh = deferred<string>()
+    const freshRun = vi.fn(() => fresh.promise)
+    const first = singleFlight('recurso-e', freshRun)
+
+    stale.resolve('velho')
+    await stale.promise
+    await Promise.resolve()
+    const joined = singleFlight('recurso-e', freshRun)
+    fresh.resolve('novo')
+
+    expect(await first).toBe('novo')
+    expect(await joined).toBe('novo')
+    expect(freshRun).toHaveBeenCalledTimes(1)
+  })
+
+  it('forgetInFlight() sem chave esquece todas (logout)', async () => {
+    singleFlight('recurso-f', () => deferred<string>().promise)
+    singleFlight('recurso-g', () => deferred<string>().promise)
+
+    forgetInFlight()
+    const runF = vi.fn().mockResolvedValue('f')
+    const runG = vi.fn().mockResolvedValue('g')
+
+    expect(await singleFlight('recurso-f', runF)).toBe('f')
+    expect(await singleFlight('recurso-g', runG)).toBe('g')
   })
 })
