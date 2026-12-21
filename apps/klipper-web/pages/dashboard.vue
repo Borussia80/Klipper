@@ -402,6 +402,11 @@ const colsCount = computed(() =>
 @media (max-width: 768px) {
   /* Alvo de 44 px no filtro de portador (doc 04 §5) */
   .sel-wrap { padding-top: 0; padding-bottom: 0; }
+  .card-h { flex-wrap: wrap; gap: 8px; }
+  .link { display: inline-flex; min-height: var(--tap); align-items: center; }
+  .split-row { flex-wrap: wrap; gap: 8px; }
+  .split-name { width: auto; flex: 1; }
+  .split-track { flex-basis: 100%; order: 1; }
   .fi-sel { min-height: var(--tap); }
 }
 </style>

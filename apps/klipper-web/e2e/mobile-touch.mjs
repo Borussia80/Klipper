@@ -25,7 +25,7 @@ const { chromium } = require('playwright')
 const BASE_URL = process.env.BASE_URL ?? 'http://localhost:3000'
 const SHOTS_DIR = process.env.SHOTS_DIR
 const MIN_TAP = 44
-const PAGES = ['/dashboard', '/transacoes', '/orcamento', '/contas']
+const PAGES = ['/dashboard', '/transacoes', '/orcamento', '/contas', '/importar', '/relatorios']
 
 // ── Dados fictícios ──────────────────────────────────────────────────────────
 const today = new Date().toISOString().slice(0, 10)
@@ -61,6 +61,14 @@ function fixtureFor(path) {
   if (path.endsWith('/transactions')) return transactions
   if (/\/(members|budgets|investments|imports)$/.test(path)) return []
   if (path.endsWith('/budgets/summary')) return []
+  if (path.endsWith('/reports/monthly')) return { year: 2026, month: 12, total_debits: 1500, total_credits: 5000, net: 3500, by_category: [] }
+  if (path.endsWith('/reports/monthly_series')) return { points: [] }
+  if (path.endsWith('/reports/natureza_split')) return { by_natureza: [] }
+  if (path.endsWith('/reports/debt_ranking')) return { cards: [] }
+  if (path.endsWith('/reports/reimbursement_coverage')) return { categories: [] }
+  if (path.endsWith('/reports/data_health')) return { transactions: 12, uncategorized: 0, without_account: 0 }
+  if (path.endsWith('/reports/net_worth')) return { net_worth: 1300, accounts_total: 1300, investments_cost: 0, accounts: [], investments_by_type: [] }
+  if (path.endsWith('/reports/net_worth_history')) return { points: [] }
   return {}
 }
 
@@ -95,7 +103,11 @@ async function shot(page, name) {
 }
 
 async function noHorizontalScroll(page) {
-  return page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)
+  return page.evaluate(() => {
+    const main = document.querySelector('main')
+    return document.documentElement.scrollWidth <= window.innerWidth
+      && (!main || main.scrollWidth <= main.clientWidth + 1)
+  })
 }
 
 // Alvos visíveis menores que 44 px. Links dentro de texto corrido ficam de
@@ -179,6 +191,13 @@ async function auditMobile(browser) {
   check(await more.count() === 0, '"Mais": Esc fecha (UXR-12)')
   check(await trigger.evaluate((el) => el === document.activeElement), '"Mais": o foco volta ao gatilho (UXR-12)')
 
+  for (const width of [320, 360, 430, 768]) {
+    await page.setViewportSize({ width, height: 844 })
+    for (const path of ['/orcamento', '/importar', '/relatorios']) {
+      await open(page, path)
+      check(await noHorizontalScroll(page), `${width} px ${path}: sem overflow interno`)
+    }
+  }
   await page.context().close()
 }
 
@@ -192,7 +211,7 @@ async function auditDesktop(browser) {
   await page.context().close()
 }
 
-const browser = await chromium.launch()
+const browser = await chromium.launch(process.env.CHROMIUM_EXECUTABLE ? { executablePath: process.env.CHROMIUM_EXECUTABLE } : {})
 try {
   await auditMobile(browser)
   await auditDesktop(browser)

@@ -256,7 +256,7 @@ const moreItems = [
   position: relative;
 }
 
-.add-trigger {
+.add-trigger, .more-trigger {
   border: 0;
   background: transparent;
   cursor: pointer;
@@ -274,7 +274,7 @@ const moreItems = [
   line-height: 1;
 }
 
-.mobile-nav-item.router-link-active {
+.mobile-nav-item.router-link-active, .more-trigger.active {
   color: var(--t1);
 }
 

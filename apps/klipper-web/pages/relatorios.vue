@@ -2,11 +2,11 @@
   <div>
     <!-- Sticky header -->
     <div style="position:sticky;top:0;background:rgba(7,18,30,0.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--bd);padding:12px 20px;z-index:10">
-      <div style="display:flex;align-items:center;gap:12px;margin-bottom:10px">
+      <div class="report-header" style="display:flex;align-items:center;gap:12px;margin-bottom:10px">
         <div style="font-size:14px;font-weight:600;color:var(--t1);letter-spacing:-.015em">Relatórios</div>
 
         <!-- Month nav + member filter (only visible on tab mensal) -->
-        <div v-if="tab === 'mensal'" style="margin-left:auto;display:flex;align-items:center;gap:8px">
+        <div v-if="tab === 'mensal'" class="report-filters" style="margin-left:auto;display:flex;align-items:center;gap:8px">
           <div class="sel-wrap" style="width:170px">
             <select v-model="activeMemberId" class="fi fi-sel" style="padding-top:6px;padding-bottom:6px" aria-label="Filtrar por portador">
               <option :value="undefined">Todos os portadores</option>
@@ -41,7 +41,7 @@
       <!-- ── TAB MENSAL ──────────────────────────────────────────── -->
       <template v-if="tab === 'mensal'">
         <!-- Summary tiles -->
-        <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:20px 0">
+        <div class="monthly-tiles" style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:20px 0">
           <div class="tile">
             <div class="plbl" style="margin-bottom:4px">Gastos</div>
             <div class="mono" style="font-size:16px;font-weight:500;color:var(--alert)">
@@ -103,7 +103,7 @@
 
         <!-- Timeline -->
         <div class="tile" style="margin-bottom:20px;padding:16px 12px 8px">
-          <div style="display:flex;align-items:center;justify-content:space-between;padding:0 4px 10px">
+          <div class="timeline-header" style="display:flex;align-items:center;justify-content:space-between;padding:0 4px 10px">
             <div class="plbl">Evolução</div>
             <div class="tab-bar">
               <button
@@ -323,7 +323,7 @@ onMounted(() => {
 
 .tab-btn.active {
   background: var(--blue);
-  color: #fff;
+  color: var(--bg);
   border-color: var(--blue);
 }
 
@@ -381,5 +381,15 @@ onMounted(() => {
   justify-content: center;
   color: var(--t2);
   flex-shrink: 0;
+}
+@media (max-width: 768px) {
+  .report-header, .report-filters, .timeline-header, .tab-bar { flex-wrap: wrap; }
+  .report-filters { width: 100%; }
+  .report-filters .sel-wrap { width: 100% !important; }
+  .nav-btn, .tab-btn { min-width: var(--tap); min-height: var(--tap); }
+  .tile { min-width: 0; overflow-wrap: anywhere; }
+}
+@media (max-width: 480px) {
+  .monthly-tiles { grid-template-columns: 1fr !important; }
 }
 </style>
