@@ -30,8 +30,8 @@ const PAGES = ['/dashboard', '/transacoes', '/orcamento', '/contas', '/importar'
 // ── Dados fictícios ──────────────────────────────────────────────────────────
 const today = new Date().toISOString().slice(0, 10)
 const accounts = [
-  { id: 1, name: 'Conta Corrente Teste', institution: 'Banco Fictício', account_type: 'corrente', balance: '1300.00', opening_balance: '1000.00', opening_balance_on: '2026-01-01', currency: 'BRL', active: true, created_at: today, updated_at: today, saldo_fatura_atual: null, pagamento_minimo: null, juros_rotativo_am: null, juros_rotativo_aa: null, iof_projetado: null, saldo_atualizado_em: null },
-  { id: 2, name: 'Cartão Teste', institution: 'Banco Fictício', account_type: 'cartao', balance: '-250.00', currency: 'BRL', active: true, created_at: today, updated_at: today, saldo_fatura_atual: '250.00', pagamento_minimo: null, juros_rotativo_am: null, juros_rotativo_aa: null, iof_projetado: null, saldo_atualizado_em: null },
+  { id: 1, name: 'Conta Corrente Teste', institution: 'Banco Fictício', account_type: 'checking', balance: '1300.00', opening_balance: '1000.00', opening_balance_on: '2026-01-01', currency: 'BRL', active: true, created_at: today, updated_at: today, saldo_fatura_atual: null, pagamento_minimo: null, juros_rotativo_am: null, juros_rotativo_aa: null, iof_projetado: null, saldo_atualizado_em: null },
+  { id: 2, name: 'Cartão Teste', institution: 'Banco Fictício', account_type: 'credit_card', balance: '-250.00', currency: 'BRL', active: true, created_at: today, updated_at: today, saldo_fatura_atual: '250.00', pagamento_minimo: null, juros_rotativo_am: null, juros_rotativo_aa: null, iof_projetado: null, saldo_atualizado_em: null },
 ]
 const categories = [
   { id: 1, name: 'Mercado', icon: 'cart', category_type: 'expense', natureza: 'variavel', color: null, active: true, reimbursed_by_category_id: null },
@@ -156,7 +156,7 @@ async function auditMobile(browser) {
 
   // Folha de lançamento: Salvar visível sem rolar, com o valor em foco.
   await open(page, '/dashboard')
-  await page.click('nav[aria-label="Navegação mobile"] button[aria-label="Novo lançamento"]')
+  await page.click('nav[aria-label="Navegação mobile"] button[aria-label="Lançar — Novo lançamento"]')
   const dialog = page.locator('[role="dialog"][aria-label="Novo lançamento"]')
   await dialog.waitFor()
   await page.waitForTimeout(300) // fim da transição de entrada

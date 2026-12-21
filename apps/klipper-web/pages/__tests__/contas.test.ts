@@ -26,5 +26,8 @@ describe('contas — saldo antes da abertura', () => {
     expect(rows[1].text()).toContain('125,50')
     expect(rows[2].text()).toContain('Sem saldo nesta data')
     expect(wrapper.text()).not.toContain('NaN')
+    expect(rows[0].attributes('role')).toBeUndefined()
+    expect(rows[0].find('button[aria-label="Editar Conta futura"]').exists()).toBe(true)
+    expect(rows[0].find('a[href="/contas/1"]').exists()).toBe(true)
   })
 })

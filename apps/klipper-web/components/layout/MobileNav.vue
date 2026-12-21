@@ -39,7 +39,7 @@
         v-if="item.to === '/transacoes'"
         type="button"
         class="mobile-nav-item add-trigger"
-        aria-label="Novo lançamento"
+        aria-label="Lançar — Novo lançamento"
         @click="open('novo-lancamento')"
       >
         <span class="add-icon" aria-hidden="true">+</span>

@@ -2,7 +2,7 @@
   <nav class="nav">
     <div class="container nav-inner">
       <!-- Brand -->
-      <a href="/" class="nav-brand" aria-label="Quebec — página inicial">
+      <a href="/" class="nav-brand" aria-label="Quebec Software independente — página inicial">
         <span class="brand-wordmark nav-wordmark">Quebec</span>
         <span class="nav-pipe" aria-hidden="true">|</span>
         <span class="nav-tagline">Software independente</span>
@@ -123,12 +123,12 @@ const menuOpen = ref(false)
   display: none;
   flex-direction: column;
   justify-content: space-between;
-  width: 22px;
-  height: 16px;
+  width: 44px;
+  height: 44px;
   background: none;
   border: none;
   cursor: pointer;
-  padding: 0;
+  padding: 14px 11px;
   margin-left: auto;
 }
 
@@ -167,10 +167,13 @@ const menuOpen = ref(false)
 }
 
 .nav-mobile .btn-accent {
+  color: var(--bg);
   margin-top: 16px;
   justify-content: center;
   border-bottom: none;
 }
+
+.nav-mobile .btn-accent:hover { color: #fff; }
 
 @media (max-width: 768px) {
   .nav-links, .nav-cta {

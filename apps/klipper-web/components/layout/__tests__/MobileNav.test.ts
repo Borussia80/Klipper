@@ -15,9 +15,9 @@ describe('MobileNav.vue', () => {
     expect(wrapper.find('a[aria-label="Investimentos"]').exists()).toBe(false)
     const items = wrapper.get('nav').findAll('a, button')
     expect(items.map(item => item.attributes('aria-label'))).toEqual([
-      'Painel', 'Movimento', 'Novo lançamento', 'Orçamento', 'Mais páginas',
+      'Painel', 'Movimento', 'Lançar — Novo lançamento', 'Orçamento', 'Mais páginas',
     ])
-    await wrapper.get('button[aria-label="Novo lançamento"]').trigger('click')
+    await wrapper.get('button[aria-label="Lançar — Novo lançamento"]').trigger('click')
     expect(useModal().activeModal.value).toBe('novo-lancamento')
     useModal().close()
   })

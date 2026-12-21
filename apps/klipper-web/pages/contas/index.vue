@@ -3,7 +3,7 @@
     <!-- Sticky header -->
     <div style="position:sticky;top:0;background:rgba(7,18,30,0.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--bd);padding:12px 20px;display:flex;align-items:center;gap:12px;z-index:10">
       <div>
-        <div style="font-size:14px;font-weight:600;color:var(--t1);letter-spacing:-.015em">Contas</div>
+        <h1 style="font-size:14px;font-weight:600;color:var(--t1);letter-spacing:-.015em">Contas</h1>
         <div style="font-size:11px;color:var(--t3)">{{ accounts.length }} contas</div>
       </div>
       <div style="margin-left:auto;display:flex;align-items:center;gap:8px">
@@ -39,7 +39,7 @@
       <template v-else>
         <template v-if="checkingAccounts.length">
           <div style="font-size:10px;font-weight:600;color:var(--t3);text-transform:uppercase;letter-spacing:.1em;font-family:'Space Grotesk',monospace;margin-bottom:10px">Contas correntes</div>
-          <div v-for="acc in checkingAccounts" :key="acc.id" class="ac" role="button" tabindex="0" @click="editingAccount = acc" @keydown.enter="editingAccount = acc">
+          <div v-for="acc in checkingAccounts" :key="acc.id" class="ac account-row">
             <UiBankIcon :institution="acc.institution" :name="acc.name" :size="36" />
             <div style="flex:1;min-width:0">
               <div style="font-size:13px;font-weight:600;color:var(--t1)">{{ acc.name }}</div>
@@ -47,9 +47,12 @@
             </div>
             <div style="text-align:right;flex-shrink:0">
               <div class="mono" style="font-size:15px;font-weight:500;color:var(--t1)">{{ acc.balance === null ? 'Sem saldo nesta data' : formatBRL(parseFloat(acc.balance)) }}</div>
-              <NuxtLink :to="`/contas/${acc.id}`" style="font-size:11px;color:var(--blue)" @click.stop>Histórico</NuxtLink>
             </div>
-            <button type="button" class="tap-target" style="display:flex;align-items:center;justify-content:center;background:none;border:none;padding:2px;cursor:pointer;color:var(--t3)" :aria-label="`Excluir ${acc.name}`" @click.stop="confirmDelete(acc)"><UiAppIcon name="trash" :size="14" /></button>
+            <div class="account-actions">
+              <button type="button" class="btn btn-g tap-target" :aria-label="`Editar ${acc.name}`" @click="editingAccount = acc">Editar</button>
+              <NuxtLink :to="`/contas/${acc.id}`" class="tap-target" style="font-size:11px;color:var(--blue)">Histórico</NuxtLink>
+              <button type="button" class="tap-target" style="display:flex;align-items:center;justify-content:center;background:none;border:none;padding:2px;cursor:pointer;color:var(--t3)" :aria-label="`Excluir ${acc.name}`" @click="confirmDelete(acc)"><UiAppIcon name="trash" :size="14" /></button>
+            </div>
           </div>
         </template>
 
@@ -65,6 +68,7 @@
               <div class="mono" style="font-size:15px;font-weight:500;color:var(--warn)">{{ acc.balance === null ? 'Sem saldo nesta data' : formatBRL(parseFloat(acc.balance)) }}</div>
               <button
                 type="button"
+                class="tap-target"
                 style="display:flex;align-items:center;justify-content:center;background:none;border:none;padding:2px;cursor:pointer;color:var(--t3)"
                 title="Editar dados de dívida"
                 aria-label="Editar dados de dívida do cartão"
@@ -138,3 +142,13 @@ function confirmDelete(account: Account) {
   })
 }
 </script>
+
+<style scoped>
+.account-actions { display: flex; align-items: center; gap: 8px; }
+.account-row { cursor: default; }
+.account-row:active { transform: none; }
+@media (max-width: 768px) {
+  .account-row { flex-wrap: wrap; }
+  .account-actions { flex-basis: 100%; justify-content: flex-end; }
+}
+</style>

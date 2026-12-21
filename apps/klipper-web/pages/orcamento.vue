@@ -3,12 +3,12 @@
     <!-- Sticky header -->
     <div class="budget-header" style="position:sticky;top:0;background:rgba(7,18,30,0.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--bd);padding:12px 20px;display:flex;align-items:center;gap:12px;z-index:10">
       <div>
-        <div style="font-size:14px;font-weight:600;color:var(--t1);letter-spacing:-.015em">Orçamento</div>
+        <h1 style="font-size:14px;font-weight:600;color:var(--t1);letter-spacing:-.015em">Orçamento</h1>
         <div style="font-size:11px;color:var(--t3)">{{ fmtMonthFull(selectedMonth) }} · {{ periodLabel }}</div>
       </div>
       <div class="budget-actions" style="margin-left:auto;display:flex;align-items:center;gap:6px">
         <button class="sel-chip" type="button" aria-label="Mês anterior" @click="changeMonth(-1)">‹</button>
-        <button class="sel-chip" type="button" aria-label="Mês atual" @click="goToCurrentMonth">{{ fmtMonthFull(selectedMonth) }}</button>
+        <button class="sel-chip" type="button" :aria-label="`${fmtMonthFull(selectedMonth)} — voltar ao mês atual`" @click="goToCurrentMonth">{{ fmtMonthFull(selectedMonth) }}</button>
         <button class="sel-chip" type="button" aria-label="Próximo mês" @click="changeMonth(1)">›</button>
         <button class="btn btn-g" @click="open('nova-categoria')">
           <svg width="11" height="11" viewBox="0 0 11 11" fill="none">

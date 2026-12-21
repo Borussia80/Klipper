@@ -2,7 +2,7 @@
   <div>
     <!-- Header -->
     <div style="position:sticky;top:0;background:rgba(7,18,30,0.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--bd);padding:12px 20px;z-index:10">
-      <div style="font-size:14px;font-weight:600;color:var(--t1);letter-spacing:-.015em">Importar Extrato</div>
+      <h1 style="font-size:14px;font-weight:600;color:var(--t1);letter-spacing:-.015em">Importar Extrato</h1>
       <div style="font-size:11px;color:var(--t3)">Formatos suportados: CSV com pré-visualização, extrato Itaú (PDF), fatura Itaú (PDF)</div>
     </div>
 
@@ -90,7 +90,6 @@
           :class="{ dragging: isDragging, 'has-file': !!selectedFile }"
           role="button"
           tabindex="0"
-          aria-label="Área de upload de extrato CSV ou PDF"
           @click="triggerFileInput"
           @keydown.enter.space.prevent="triggerFileInput"
           @dragover.prevent="isDragging = true"
