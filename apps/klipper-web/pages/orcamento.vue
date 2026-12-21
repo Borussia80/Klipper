@@ -1,12 +1,12 @@
 <template>
   <div>
     <!-- Sticky header -->
-    <div style="position:sticky;top:0;background:rgba(7,18,30,0.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--bd);padding:12px 20px;display:flex;align-items:center;gap:12px;z-index:10">
+    <div class="budget-header" style="position:sticky;top:0;background:rgba(7,18,30,0.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--bd);padding:12px 20px;display:flex;align-items:center;gap:12px;z-index:10">
       <div>
         <div style="font-size:14px;font-weight:600;color:var(--t1);letter-spacing:-.015em">Orçamento</div>
         <div style="font-size:11px;color:var(--t3)">{{ fmtMonthFull(selectedMonth) }} · {{ periodLabel }}</div>
       </div>
-      <div style="margin-left:auto;display:flex;align-items:center;gap:6px">
+      <div class="budget-actions" style="margin-left:auto;display:flex;align-items:center;gap:6px">
         <button class="sel-chip" type="button" aria-label="Mês anterior" @click="changeMonth(-1)">‹</button>
         <button class="sel-chip" type="button" aria-label="Mês atual" @click="goToCurrentMonth">{{ fmtMonthFull(selectedMonth) }}</button>
         <button class="sel-chip" type="button" aria-label="Próximo mês" @click="changeMonth(1)">›</button>
@@ -147,3 +147,10 @@ const totalSpent = computed(() => sumSpent(summary.value))
 const totalFree = computed(() => freeAmount(totalAllocated.value, totalSpent.value))
 const spentRatio = computed(() => budgetSpentRatio(totalSpent.value, totalAllocated.value))
 </script>
+
+<style scoped>
+@media (max-width: 768px) {
+  .budget-header { flex-wrap: wrap; }
+  .budget-actions { width: 100%; flex-wrap: wrap; }
+}
+</style>

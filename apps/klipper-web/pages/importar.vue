@@ -154,7 +154,7 @@
         <!-- Format hint -->
         <div style="background:var(--sf);border:1px solid var(--bd2);border-radius:8px;padding:12px 14px;margin-bottom:20px">
           <div style="font-size:11px;font-weight:600;color:var(--t3);text-transform:uppercase;letter-spacing:.06em;margin-bottom:6px">Formato esperado do CSV</div>
-          <code style="font-size:11px;color:var(--t2);font-family:var(--mono);line-height:1.6;display:block;white-space:pre">Data,Descrição,Valor
+          <code style="font-size:11px;color:var(--t2);font-family:var(--mono);line-height:1.6;display:block;white-space:pre-wrap;overflow-wrap:anywhere">Data,Descrição,Valor
 01/06/2026,SUPERMERCADO EXTRA,-150.00
 05/06/2026,PIX RECEBIDO SALÁRIO,5000.00
 10/06/2026,POSTO SHELL,-120.50</code>
