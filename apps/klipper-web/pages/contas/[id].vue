@@ -34,16 +34,17 @@
 </template>
 
 <script setup lang="ts">
-import type { BalanceHistory, BalanceHistoryEntry } from '~/composables/useAccounts'
+import type { Account, BalanceHistory, BalanceHistoryEntry } from '~/composables/useAccounts'
 
 definePageMeta({ layout: 'app' })
 const route = useRoute()
-const { fetchBalanceHistory } = useAccounts()
+const { accounts, fetchBalanceHistory } = useAccounts()
 const { formatBRL } = useFormatters()
 const history = ref<BalanceHistory | null>(null)
 const error = ref<string | null>(null)
 const id = Number(route.params.id)
-const accountName = computed(() => history.value?.account?.name ?? 'Conta')
+const loadedAccountName = ref<string | null>(null)
+const accountName = computed(() => loadedAccountName.value ?? accounts.value.find((account: Account) => account.id === id)?.name ?? 'Conta')
 const loading = ref(false)
 const today = new Date()
 function localDate(date: Date) {
@@ -67,10 +68,11 @@ async function loadHistory(cursor?: string) {
   try {
     const page: BalanceHistory = await fetchBalanceHistory(id, activeFrom, activeTo, cursor)
     if (request !== version) return
+    loadedAccountName.value = page.account?.name ?? loadedAccountName.value
     if (cursor && history.value) {
       if (page.opening_balance !== history.value.opening_balance ||
         page.closing_balance !== history.value.closing_balance ||
-        (page.page_opening_balance !== undefined && page.page_opening_balance !== history.value.entries.at(-1)?.balance)) {
+        (page.page_opening_balance !== undefined && page.page_opening_balance !== (history.value.entries.at(-1)?.balance ?? history.value.opening_balance))) {
         history.value = null
         error.value = 'O histórico mudou durante a consulta. Aplique o período novamente.'
         return

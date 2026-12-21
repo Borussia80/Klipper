@@ -20,6 +20,7 @@ const totalDebits = ref(0)
 const totalCredits = ref(0)
 const latestOccurredOn = ref<string | null>(null)
 
+const mockFetchLatest = vi.fn(async () => latestOccurredOn.value)
 const mockFetchTransactions = vi.fn(async (_filters?: Record<string, unknown>, _options?: Record<string, unknown>) => {})
 const mockFetchNaturezaSplit = vi.fn()
 const mockFetchMonthly = vi.fn()
@@ -36,7 +37,7 @@ mockNuxtImport('useTransactions', () => () => ({
   totalCredits,
   fetchTransactions: mockFetchTransactions,
   mutationVersion: ref(0),
-  fetchLatestOccurredOn: vi.fn(async () => latestOccurredOn.value),
+  fetchLatestOccurredOn: mockFetchLatest,
   isLoading: ref(false),
   error: ref(null),
 }))
@@ -202,6 +203,14 @@ describe('dashboard.vue — estado vazio', () => {
   afterEach(() => {
     wrapper?.unmount()
     wrapper = null
+  })
+
+  it('não apresenta base vazia quando a busca do mês mais recente falha', async () => {
+    mockFetchLatest.mockRejectedValueOnce(new Error('offline'))
+    wrapper = await mountSuspended(Dashboard)
+    await flushPromises()
+    expect(wrapper.text()).toContain('Erro ao localizar o mês mais recente.')
+    expect(wrapper.text()).not.toContain('Nenhum lançamento neste mês ainda.')
   })
 
   it('sem nenhum lançamento na base, mantém a mensagem de mês vazio', async () => {

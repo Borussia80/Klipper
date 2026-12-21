@@ -42,6 +42,8 @@ export function useTransactions() {
   const mutationVersion = useState('transactions.mutationVersion', () => 0)
   const allLoaded = useState('transactions.allLoaded', () => false)
 
+  // Cursor e filtros pertencem à instância que controla a lista; os modais
+  // compartilham apenas as linhas e as mutações, não avançam páginas.
   const nextCursor = ref<string | undefined>()
   const isLoadingMore = ref(false)
   let pageFilters: TransactionFilters = {}
@@ -121,16 +123,10 @@ export function useTransactions() {
    * basta para responder: `index` já ordena por occurred_on desc.
    */
   async function fetchLatestOccurredOn(filters: TransactionFilters = {}): Promise<string | null> {
-    const request = generation.value
-    try {
-      const rows = await apiFetch<Transaction[]>('/api/v1/transactions', {
-        query: { ...filters, per_page: 1 },
-      })
-      return rows[0]?.occurred_on ?? null
-    } catch {
-      if (request === generation.value) error.value = 'Erro ao localizar o mês mais recente.'
-      return null
-    }
+    const rows = await apiFetch<Transaction[]>('/api/v1/transactions', {
+      query: { ...filters, per_page: 1 },
+    })
+    return rows[0]?.occurred_on ?? null
   }
 
   async function createTransaction(payload: Partial<Transaction>) {

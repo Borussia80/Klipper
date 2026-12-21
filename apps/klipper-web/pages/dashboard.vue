@@ -33,14 +33,14 @@
     </template>
 
     <!-- Empty state -->
-    <UiEmptyState v-else-if="!transactionsError && !hasData" size="lg" :message="emptyMessage">
+    <UiEmptyState v-else-if="!transactionsError && !latestDateError && !hasData" size="lg" :message="emptyMessage">
       <template #actions>
         <NuxtLink v-if="latestOccurredOn" class="btn" to="/relatorios">Ver histórico</NuxtLink>
         <NuxtLink class="btn btn-p" to="/importar">Importar extrato</NuxtLink>
       </template>
     </UiEmptyState>
 
-    <template v-else-if="!transactionsError">
+    <template v-else-if="!transactionsError && !latestDateError">
       <div v-if="recuouParaUltimoMes" data-testid="mes-fallback" class="mes-fallback">
         {{ fmtMonthFull() }} ainda não tem lançamentos. Mostrando
         <strong>{{ fmtMonthFull(refDate) }}</strong>, o último mês com movimento.
@@ -196,8 +196,9 @@ const { categories, fetchCategories, error: categoriesError } = useCategories()
 const monthLoading = ref(true)
 let monthVersion = 0
 const dashboardLoading = computed(() => monthLoading.value)
+const latestDateError = ref<string | null>(null)
 const dashboardError = computed(
-  () => transactionsError.value || reportsError.value || categoriesError.value || membersError.value
+  () => transactionsError.value || latestDateError.value || reportsError.value || categoriesError.value || membersError.value
 )
 const hasData = ref(false)
 const legacyHighlightReady = ref(false)
@@ -242,6 +243,7 @@ async function loadTransactions(version: number) {
   recuouParaUltimoMes.value = false
   hasData.value = false
   latestOccurredOn.value = null
+  latestDateError.value = null
   legacyHighlightReady.value = false
   await fetchTransactions({ year: refYear.value, month: refMonth.value, member_id: activeMemberId.value }, { progressive: true, perPage: 1 })
   if (version !== monthVersion || transactionsError.value) return
@@ -251,9 +253,14 @@ async function loadTransactions(version: number) {
     return
   }
 
-  const latest = await fetchLatestOccurredOn({ member_id: activeMemberId.value })
-  if (version !== monthVersion || transactionsError.value) return
-  latestOccurredOn.value = latest
+  try {
+    const latest = await fetchLatestOccurredOn({ member_id: activeMemberId.value })
+    if (version !== monthVersion) return
+    latestOccurredOn.value = latest
+  } catch {
+    if (version === monthVersion) latestDateError.value = 'Erro ao localizar o mês mais recente.'
+    return
+  }
   if (!latestOccurredOn.value) return
 
   const [ano, mes] = latestOccurredOn.value.split('-').map(Number)
@@ -271,7 +278,7 @@ async function loadMes() {
   monthLoading.value = true
   try {
     await loadTransactions(version)
-    if (version !== monthVersion || transactionsError.value) return
+    if (version !== monthVersion || transactionsError.value || latestDateError.value) return
     if (!hasData.value) return
     const secondary = Promise.all([
       fetchNaturezaSplit(refYear.value, refMonth.value, activeMemberId.value),

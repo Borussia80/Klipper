@@ -134,6 +134,16 @@ describe('useTransactions', () => {
       expect(isLoading.value).toBe(false)
     })
 
+    it('reports the latest-date lookup failure without changing the list error', async () => {
+      mockApiFetch.mockResolvedValueOnce([makeTx()])
+      const { transactions, fetchTransactions, fetchLatestOccurredOn, error } = useTransactions()
+      await fetchTransactions()
+      mockApiFetch.mockRejectedValueOnce(new Error('offline'))
+      await expect(fetchLatestOccurredOn()).rejects.toThrow('offline')
+      expect(error.value).toBeNull()
+      expect(transactions.value).toHaveLength(1)
+    })
+
     it('sets error state on API failure', async () => {
       mockApiFetch.mockRejectedValue(new Error('network error'))
       const { error, fetchTransactions } = useTransactions()
