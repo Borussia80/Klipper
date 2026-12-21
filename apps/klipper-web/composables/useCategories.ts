@@ -20,7 +20,9 @@ export function useCategories() {
     isLoading.value = true
     error.value = null
     try {
-      categories.value = await singleFlight('categories', () => apiFetch<Category[]>('/api/v1/categories'))
+      const generation = inFlightGeneration('categories')
+      const data = await singleFlight('categories', () => apiFetch<Category[]>('/api/v1/categories'))
+      if (generation === inFlightGeneration('categories')) categories.value = data
     } catch {
       error.value = 'Erro ao carregar categorias.'
     } finally {

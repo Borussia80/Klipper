@@ -78,6 +78,7 @@ describe('useAccounts', () => {
       expect(accounts.value.map((a) => a.id)).toEqual([1, 2])
       resolveStale([makeAccount({ id: 1 })])
       await stale
+      expect(accounts.value.map((a) => a.id), 'a resposta antiga não pode desfazer a mais nova').toEqual([1, 2])
     })
 
 

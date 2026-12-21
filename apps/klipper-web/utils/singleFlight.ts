@@ -6,6 +6,10 @@
 // há um usuário por aba. Com SSR, ele seria compartilhado entre requisições de
 // usuários diferentes e precisaria de escopo por requisição.
 const inFlight = new Map<string, Promise<unknown>>()
+// Geração de cada chave: muda quando ela é esquecida. Quem buscou compara a
+// geração de antes e de depois para não gravar uma resposta já superada.
+const generations = new Map<string, number>()
+let epoch = 0
 
 export function singleFlight<T>(key: string, run: () => Promise<T>): Promise<T> {
   const current = inFlight.get(key)
@@ -23,6 +27,15 @@ export function singleFlight<T>(key: string, run: () => Promise<T>): Promise<T> 
 // Depois de uma mutação ou do logout, quem chegar não pode receber uma
 // resposta iniciada antes: seria outra versão dos dados, ou de outro usuário.
 export function forgetInFlight(key?: string) {
-  if (key === undefined) inFlight.clear()
-  else inFlight.delete(key)
+  if (key === undefined) {
+    inFlight.clear()
+    epoch += 1
+    return
+  }
+  inFlight.delete(key)
+  generations.set(key, (generations.get(key) ?? 0) + 1)
+}
+
+export function inFlightGeneration(key: string): string {
+  return `${epoch}:${generations.get(key) ?? 0}`
 }

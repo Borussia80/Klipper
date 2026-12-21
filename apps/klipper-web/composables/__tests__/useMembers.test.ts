@@ -42,6 +42,21 @@ describe('useMembers', () => {
   })
 
   describe('fetchMembers', () => {
+    it('uma busca iniciada antes de criar não desfaz a lista nova quando termina depois', async () => {
+      let resolveStale!: (value: unknown) => void
+      mockApiFetch
+        .mockImplementationOnce(() => new Promise((resolve) => { resolveStale = resolve }))
+        .mockResolvedValueOnce(makeMember({ id: 2, name: 'Nova' }))
+      const { members, fetchMembers, createMember } = useMembers()
+
+      const stale = fetchMembers()
+      await createMember({ name: 'Nova' })
+      resolveStale([makeMember({ id: 1 })])
+      await stale
+
+      expect(members.value.map((item) => item.id)).toEqual([2])
+    })
+
 
     // PERF-02: o Painel e os componentes dele pedem portadores ao mesmo tempo.
     it('compartilha uma requisição só quando duas telas pedem portadores ao mesmo tempo', async () => {

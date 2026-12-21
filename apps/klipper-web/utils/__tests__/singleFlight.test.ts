@@ -6,7 +6,7 @@
  * de novo, então os dados nunca ficam velhos por causa disto.
  */
 import { describe, it, expect, vi } from 'vitest'
-import { forgetInFlight, singleFlight } from '../singleFlight'
+import { forgetInFlight, inFlightGeneration, singleFlight } from '../singleFlight'
 
 function deferred<T>() {
   let resolve!: (value: T) => void
@@ -110,5 +110,23 @@ describe('singleFlight', () => {
 
     expect(await singleFlight('recurso-f', runF)).toBe('f')
     expect(await singleFlight('recurso-g', runG)).toBe('g')
+  })
+
+  it('inFlightGeneration muda quando a chave é esquecida, e só a dela', () => {
+    const accounts = inFlightGeneration('geracao-a')
+    const members = inFlightGeneration('geracao-b')
+
+    forgetInFlight('geracao-a')
+
+    expect(inFlightGeneration('geracao-a')).not.toBe(accounts)
+    expect(inFlightGeneration('geracao-b')).toBe(members)
+  })
+
+  it('forgetInFlight() sem chave muda a geração de todas', () => {
+    const before = inFlightGeneration('geracao-c')
+
+    forgetInFlight()
+
+    expect(inFlightGeneration('geracao-c')).not.toBe(before)
   })
 })

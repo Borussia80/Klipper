@@ -46,6 +46,21 @@ describe('useCategories', () => {
   })
 
   describe('fetchCategories', () => {
+    it('uma busca iniciada antes de criar não desfaz a lista nova quando termina depois', async () => {
+      let resolveStale!: (value: unknown) => void
+      mockApiFetch
+        .mockImplementationOnce(() => new Promise((resolve) => { resolveStale = resolve }))
+        .mockResolvedValueOnce({ id: 2, name: 'Nova' })
+      const { categories, fetchCategories, createCategory } = useCategories()
+
+      const stale = fetchCategories()
+      await createCategory({ name: 'Nova' })
+      resolveStale([{ id: 1, name: 'Mercado' }])
+      await stale
+
+      expect(categories.value.map((item) => item.id)).toEqual([2])
+    })
+
 
     // PERF-02: o Painel e os componentes dele pedem categorias ao mesmo tempo.
     it('compartilha uma requisição só quando duas telas pedem categorias ao mesmo tempo', async () => {
