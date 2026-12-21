@@ -39,7 +39,7 @@
       "id": "FIN-001",
       "category": "finance",
       "natural_key": "instrument-readout-mislabeled-budget-ratio",
-      "status": "open",
+      "status": "not_seen_last_run",
       "component": null,
       "adr": null,
       "first_seen": {
@@ -404,11 +404,11 @@
         "date": "2026-09-16T12:59:00.473Z"
       },
       "last_seen": {
-        "commit": "92b87fef5abd2e1242a68dd5cdc298e17585aad6",
+        "commit": "58266c37f4ca38e2394ae5ad658c0b2f2e817ea8",
         "branch": "main",
-        "date": "2026-11-19T23:34:04.614Z"
+        "date": "2026-12-21T02:51:28.945Z"
       },
-      "occurrences": 8,
+      "occurrences": 9,
       "severity_history": [
         {
           "date": "2026-09-16T12:59:00.473Z",
@@ -449,10 +449,15 @@
           "date": "2026-11-19T23:34:04.614Z",
           "commit": "92b87fef5abd2e1242a68dd5cdc298e17585aad6",
           "severity": "medium"
+        },
+        {
+          "date": "2026-12-21T02:51:28.945Z",
+          "commit": "58266c37f4ca38e2394ae5ad658c0b2f2e817ea8",
+          "severity": "medium"
         }
       ],
-      "description": "De quatro modais financeiros sem nenhuma cobertura identificados na auditoria anterior, dois (ModalNovaConta, ModalEditarCartao) já ganharam teste de montagem; ModalNovoMembro e ModalEditarReembolso continuam sem nenhum teste. ModalMount.vue também não tem teste, mas é só um dispatcher condicional sem lógica própria — risco residual bem menor que os outros dois.",
-      "recommendation": "Adicionar testes de montagem para ModalNovoMembro e ModalEditarReembolso seguindo o padrão já usado em ModalNovoLancamento.test.ts; ModalMount pode ficar de fora por não ter lógica a cobrir.",
+      "description": "Sem mudança desde a última auditoria: ModalNovoMembro e ModalEditarReembolso continuam sem nenhum teste de montagem.",
+      "recommendation": "Adicionar testes de montagem para ModalNovoMembro e ModalEditarReembolso seguindo o padrão já usado em ModalNovaConta.test.ts.",
       "impact": 6,
       "frequency": 4,
       "reach": 6,
@@ -464,7 +469,7 @@
       "id": "SEC-003",
       "category": "security",
       "natural_key": "web-apps-outdated-dev-transient-deps",
-      "status": "open",
+      "status": "not_seen_last_run",
       "component": null,
       "adr": null,
       "first_seen": {
@@ -542,11 +547,11 @@
         "date": "2026-09-16T12:59:00.473Z"
       },
       "last_seen": {
-        "commit": "92b87fef5abd2e1242a68dd5cdc298e17585aad6",
+        "commit": "58266c37f4ca38e2394ae5ad658c0b2f2e817ea8",
         "branch": "main",
-        "date": "2026-11-19T23:34:04.614Z"
+        "date": "2026-12-21T02:51:28.945Z"
       },
-      "occurrences": 8,
+      "occurrences": 9,
       "severity_history": [
         {
           "date": "2026-09-16T12:59:00.473Z",
@@ -587,9 +592,14 @@
           "date": "2026-11-19T23:34:04.614Z",
           "commit": "92b87fef5abd2e1242a68dd5cdc298e17585aad6",
           "severity": "medium"
+        },
+        {
+          "date": "2026-12-21T02:51:28.945Z",
+          "commit": "58266c37f4ca38e2394ae5ad658c0b2f2e817ea8",
+          "severity": "medium"
         }
       ],
-      "description": "De quatro páginas centrais do Wealth OS sem nenhum teste de página identificadas na auditoria anterior, três (dashboard, contas, orçamento) já foram corrigidas; só portadores.vue continua sem teste de página.",
+      "description": "Sem mudança desde a última auditoria: de quatro páginas centrais do Wealth OS identificadas, só portadores.vue continua sem teste de página.",
       "recommendation": "Adicionar teste de página para portadores.vue seguindo o padrão já usado em contas.test.ts e orcamento.test.ts.",
       "impact": 4,
       "frequency": 3,
@@ -602,7 +612,7 @@
       "id": "ARCH-006",
       "category": "architecture",
       "natural_key": "reports-controller-inline-aggregation",
-      "status": "resolved",
+      "status": "open",
       "component": null,
       "adr": "docs/adrs/proposed/ADR-2026-09-16-001.md",
       "first_seen": {
@@ -611,11 +621,11 @@
         "date": "2026-09-16T12:59:00.473Z"
       },
       "last_seen": {
-        "commit": "e0f07a0b20f4e373552e194e387f6750449c2e45",
+        "commit": "58266c37f4ca38e2394ae5ad658c0b2f2e817ea8",
         "branch": "main",
-        "date": "2026-09-17T19:54:53.368Z"
+        "date": "2026-12-21T02:51:28.945Z"
       },
-      "occurrences": 6,
+      "occurrences": 7,
       "severity_history": [
         {
           "date": "2026-09-16T12:59:00.473Z",
@@ -646,16 +656,21 @@
           "date": "2026-09-17T19:54:53.368Z",
           "commit": "e0f07a0b20f4e373552e194e387f6750449c2e45",
           "severity": "medium"
+        },
+        {
+          "date": "2026-12-21T02:51:28.945Z",
+          "commit": "58266c37f4ca38e2394ae5ad658c0b2f2e817ea8",
+          "severity": "low"
         }
       ],
-      "description": "ReportsController mistura dois padrões arquiteturais no mesmo arquivo: metade das actions agrega dados financeiros inline, a outra metade delega a Calculator services.",
-      "recommendation": "Implementar a extração já desenhada em docs/adrs/proposed/ADR-2026-09-16-001.md: mover monthly e natureza_split para MonthlySummaryCalculator e NaturezaSplitCalculator, alinhando com o padrão já estabelecido por ReimbursementCoverageCalculator e DebtRankingCalculator no mesmo controller.",
-      "impact": 4,
-      "frequency": 4,
-      "reach": 5,
-      "effort": 4,
-      "priority_score": 20,
-      "adr_candidate": true
+      "description": "Reabriu parcialmente: a extração desenhada em ADR-2026-09-16-001.md foi aplicada à maioria das actions de ReportsController, mas data_health e net_worth continuam agregando dados inline no controller em vez de delegar a um Calculator, misturando os dois padrões no mesmo arquivo — agora numa superfície bem menor que antes.",
+      "recommendation": "Mover a agregação de data_health e net_worth para calculators dedicados (ex: DataHealthCalculator, NetWorthBreakdownCalculator), alinhando as duas actions restantes com o padrão já adotado pelas demais.",
+      "impact": 3,
+      "frequency": 2,
+      "reach": 4,
+      "effort": 3,
+      "priority_score": 8,
+      "adr_candidate": false
     },
     {
       "id": "ARCH-007",
@@ -722,11 +737,11 @@
         "date": "2026-09-16T23:22:35.676Z"
       },
       "last_seen": {
-        "commit": "92b87fef5abd2e1242a68dd5cdc298e17585aad6",
+        "commit": "58266c37f4ca38e2394ae5ad658c0b2f2e817ea8",
         "branch": "main",
-        "date": "2026-11-19T23:34:04.614Z"
+        "date": "2026-12-21T02:51:28.945Z"
       },
-      "occurrences": 7,
+      "occurrences": 8,
       "severity_history": [
         {
           "date": "2026-09-16T23:22:35.676Z",
@@ -762,10 +777,15 @@
           "date": "2026-11-19T23:34:04.614Z",
           "commit": "92b87fef5abd2e1242a68dd5cdc298e17585aad6",
           "severity": "medium"
+        },
+        {
+          "date": "2026-12-21T02:51:28.945Z",
+          "commit": "58266c37f4ca38e2394ae5ad658c0b2f2e817ea8",
+          "severity": "medium"
         }
       ],
-      "description": "ModalNovoLancamento e ModalEditarLancamento compartilham a lógica de formulário via useLancamentoForm, mas o template de apresentação e o CSS scoped inteiro continuam duplicados quase byte a byte entre os dois arquivos — sem mudança desde a última auditoria.",
-      "recommendation": "Extrair o template e o <style scoped> comuns para um componente de apresentação único (ex: LancamentoFormFields.vue), parametrizado por modo create/edit, deixando cada modal responsável só por título, CTA e chamada de submit.",
+      "description": "ModalNovoLancamento e ModalEditarLancamento compartilham a lógica de formulário via useLancamentoForm, mas o template de apresentação e o CSS scoped continuam duplicados em grande parte — a divergência entre os dois cresceu um pouco (fluxo de descarte de rascunho só existe no modal de criação) em vez de convergir para um componente comum.",
+      "recommendation": "Extrair o template e o <style scoped> comuns para um componente de apresentação único (ex: LancamentoFormFields.vue), parametrizado por modo create/edit, deixando cada modal responsável só por título, CTA, fluxo de descarte (quando aplicável) e chamada de submit.",
       "impact": 4,
       "frequency": 3,
       "reach": 4,
@@ -835,11 +855,11 @@
         "date": "2026-09-16T23:22:35.676Z"
       },
       "last_seen": {
-        "commit": "92b87fef5abd2e1242a68dd5cdc298e17585aad6",
+        "commit": "58266c37f4ca38e2394ae5ad658c0b2f2e817ea8",
         "branch": "main",
-        "date": "2026-11-19T23:34:04.614Z"
+        "date": "2026-12-21T02:51:28.945Z"
       },
-      "occurrences": 7,
+      "occurrences": 8,
       "severity_history": [
         {
           "date": "2026-09-16T23:22:35.676Z",
@@ -875,6 +895,11 @@
           "date": "2026-11-19T23:34:04.614Z",
           "commit": "92b87fef5abd2e1242a68dd5cdc298e17585aad6",
           "severity": "low"
+        },
+        {
+          "date": "2026-12-21T02:51:28.945Z",
+          "commit": "58266c37f4ca38e2394ae5ad658c0b2f2e817ea8",
+          "severity": "low"
         }
       ],
       "description": "PATCH /api/v1/password_resets/:token — a redenção do token de reset de senha, única rota de autenticação pública sem exigir token válido previamente — continua sem qualquer rate limiting, ao contrário de sign_in, sign_up e da criação do próprio reset.",
@@ -890,7 +915,7 @@
       "id": "FIN-004",
       "category": "finance",
       "natural_key": "dashboard-hero-spent-ratio-conflates-no-income-with-zero",
-      "status": "not_seen_last_run",
+      "status": "resolved",
       "component": null,
       "adr": null,
       "first_seen": {
@@ -958,11 +983,11 @@
         "date": "2026-09-17T03:45:43.333Z"
       },
       "last_seen": {
-        "commit": "92b87fef5abd2e1242a68dd5cdc298e17585aad6",
+        "commit": "58266c37f4ca38e2394ae5ad658c0b2f2e817ea8",
         "branch": "main",
-        "date": "2026-11-19T23:34:04.614Z"
+        "date": "2026-12-21T02:51:28.945Z"
       },
-      "occurrences": 6,
+      "occurrences": 7,
       "severity_history": [
         {
           "date": "2026-09-17T03:45:43.333Z",
@@ -993,15 +1018,20 @@
           "date": "2026-11-19T23:34:04.614Z",
           "commit": "92b87fef5abd2e1242a68dd5cdc298e17585aad6",
           "severity": "medium"
+        },
+        {
+          "date": "2026-12-21T02:51:28.945Z",
+          "commit": "58266c37f4ca38e2394ae5ad658c0b2f2e817ea8",
+          "severity": "low"
         }
       ],
-      "description": "O composable de focus trap compartilhado por todos os modais do app (Escape para fechar, Tab/Shift+Tab no limite da lista focável, restauração de foco ao gatilho) continua sem nenhuma cobertura de teste, direta ou indireta — sem mudança desde a última auditoria.",
-      "recommendation": "Adicionar um teste de montagem para BaseModal.vue (ou para useFocusTrap.ts isoladamente com jsdom) cobrindo: Escape emite close, Tab no último elemento focável volta ao primeiro (e vice-versa com Shift+Tab), e o foco retorna ao elemento que disparou a abertura ao fechar.",
-      "impact": 6,
-      "frequency": 4,
-      "reach": 7,
-      "effort": 3,
-      "priority_score": 56,
+      "description": "Melhorou desde a última auditoria: Escape para fechar e restauração de foco ao gatilho já são testados em BaseModal.test.ts. O ciclo de Tab/Shift+Tab no limite da lista focável — a outra metade do comportamento do composable compartilhado por todos os modais — continua sem nenhuma cobertura, direta ou indireta.",
+      "recommendation": "Adicionar um caso em BaseModal.test.ts (ou teste isolado de useFocusTrap.ts com jsdom) cobrindo: Tab no último elemento focável volta ao primeiro, e Shift+Tab no primeiro volta ao último.",
+      "impact": 3,
+      "frequency": 3,
+      "reach": 5,
+      "effort": 2,
+      "priority_score": 22.5,
       "adr_candidate": false
     },
     {
@@ -1017,11 +1047,11 @@
         "date": "2026-09-17T03:45:43.333Z"
       },
       "last_seen": {
-        "commit": "92b87fef5abd2e1242a68dd5cdc298e17585aad6",
+        "commit": "58266c37f4ca38e2394ae5ad658c0b2f2e817ea8",
         "branch": "main",
-        "date": "2026-11-19T23:34:04.614Z"
+        "date": "2026-12-21T02:51:28.945Z"
       },
-      "occurrences": 7,
+      "occurrences": 8,
       "severity_history": [
         {
           "date": "2026-09-17T03:45:43.333Z",
@@ -1057,10 +1087,15 @@
           "date": "2026-11-19T23:34:04.614Z",
           "commit": "92b87fef5abd2e1242a68dd5cdc298e17585aad6",
           "severity": "critical"
+        },
+        {
+          "date": "2026-12-21T02:51:28.945Z",
+          "commit": "58266c37f4ca38e2394ae5ad658c0b2f2e817ea8",
+          "severity": "critical"
         }
       ],
-      "description": "BtgExtratoAdapter propaga o sinal de 'Movimentação R$' sob uma suposição documentada como não verificada contra nenhum débito real, e nenhum teste trava esse sinal, violando a regra de cálculo financeiro sem cobertura de borda.",
-      "recommendation": "Obter um extrato BTG real com ao menos um débito e travar o sinal esperado em spec; até lá, deixar explícito no código/CI que esse adapter é risco aceito e não usar seu output sem revisão manual em relatórios de patrimônio.",
+      "description": "BtgExtratoAdapter propaga o sinal bruto da coluna 'Movimentação R$' como o sinal do lançamento sem ter sido validado contra nenhum débito real, e a suíte de testes só cobre créditos — é um cálculo financeiro (determinação de débito vs. crédito via sinal) sem cobertura da sua própria borda principal, a mesma classe de risco que a Regra de Ouro trata como crítica por padrão.",
+      "recommendation": "Obter um extrato BTG real com ao menos um débito e travar o sinal esperado em spec antes de confiar nesse adapter em produção; até lá, documentar no fluxo de import que extratos BTG exigem revisão manual do sinal.",
       "impact": 7,
       "frequency": 3,
       "reach": 4,
@@ -1120,11 +1155,11 @@
         "date": "2026-09-17T09:59:23.653Z"
       },
       "last_seen": {
-        "commit": "92b87fef5abd2e1242a68dd5cdc298e17585aad6",
+        "commit": "58266c37f4ca38e2394ae5ad658c0b2f2e817ea8",
         "branch": "main",
-        "date": "2026-11-19T23:34:04.614Z"
+        "date": "2026-12-21T02:51:28.945Z"
       },
-      "occurrences": 5,
+      "occurrences": 6,
       "severity_history": [
         {
           "date": "2026-09-17T09:59:23.653Z",
@@ -1150,10 +1185,15 @@
           "date": "2026-11-19T23:34:04.614Z",
           "commit": "92b87fef5abd2e1242a68dd5cdc298e17585aad6",
           "severity": "low"
+        },
+        {
+          "date": "2026-12-21T02:51:28.945Z",
+          "commit": "58266c37f4ca38e2394ae5ad658c0b2f2e817ea8",
+          "severity": "low"
         }
       ],
-      "description": "O access token da SPA permanece exposto a JavaScript via cookie não-httpOnly (em contraste com o refresh token, que é httpOnly — apps/klipper-api/app/controllers/api/v1/auth_controller.rb:60-67), e o ADR-2026-09-17-003 que deveria formalizar essa decisão arquitetural segue em `proposed`, sem resolução.",
-      "recommendation": "Decidir explicitamente o ADR-2026-09-17-003 (aceitar o risco residual, documentando a mitigação via CSP com nonce, ou migrar o access token para cookie HttpOnly + defesa CSRF). Nenhum sink de XSS explorável foi encontrado nesta auditoria em apps/klipper-web (Brakeman não se aplica ao frontend; revisão manual de server/middleware/csp.ts e composables não achou `v-html`/injeção de HTML dinâmico sem sanitização).",
+      "description": "O access token da SPA permanece exposto a JavaScript via cookie não-httpOnly, em contraste com o refresh token (httpOnly), e o ADR-2026-09-17-003 que deveria formalizar essa decisão arquitetural segue sem resolução.",
+      "recommendation": "Decidir explicitamente o ADR-2026-09-17-003 (aceitar o risco residual, documentando a mitigação via CSP com nonce, ou migrar o access token para cookie HttpOnly + defesa CSRF). Nenhum sink de XSS explorável foi encontrado nesta auditoria em apps/klipper-web (revisão manual dos composables não achou `v-html`/injeção de HTML dinâmico sem sanitização; Brakeman não roda contra código Nuxt/Vue).",
       "impact": 4,
       "frequency": 1,
       "reach": 2,
@@ -1213,11 +1253,11 @@
         "date": "2026-09-17T10:49:00.167Z"
       },
       "last_seen": {
-        "commit": "92b87fef5abd2e1242a68dd5cdc298e17585aad6",
+        "commit": "58266c37f4ca38e2394ae5ad658c0b2f2e817ea8",
         "branch": "main",
-        "date": "2026-11-19T23:34:04.614Z"
+        "date": "2026-12-21T02:51:28.945Z"
       },
-      "occurrences": 5,
+      "occurrences": 6,
       "severity_history": [
         {
           "date": "2026-09-17T10:49:00.167Z",
@@ -1243,10 +1283,15 @@
           "date": "2026-11-19T23:34:04.614Z",
           "commit": "92b87fef5abd2e1242a68dd5cdc298e17585aad6",
           "severity": "medium"
+        },
+        {
+          "date": "2026-12-21T02:51:28.945Z",
+          "commit": "58266c37f4ca38e2394ae5ad658c0b2f2e817ea8",
+          "severity": "medium"
         }
       ],
-      "description": "Uma transação importada via CSV/PDF não pode ser rastreada de volta ao seu arquivo/lote de origem em nenhuma tela depois que o import é concluído, quebrando o requisito de rastreabilidade da seção financeira.",
-      "recommendation": "Persistir uma referência de origem (import_batch_id ou nome do arquivo/checksum) na transação no momento do import, e expor essa proveniência em transacoes.vue.",
+      "description": "Uma transação importada via CSV ou PDF não pode ser rastreada de volta ao arquivo/lote que a originou em nenhuma tela depois que o import é concluído, quebrando o requisito de rastreabilidade descrito em finance.md (import de CSV/PDF ou lançamento manual sem perda de referência).",
+      "recommendation": "Persistir uma referência de origem (import_batch_id ou nome do arquivo/checksum) na transação no momento do import (BankImport::TransactionWriter#write!), e expor essa proveniência em transacoes.vue.",
       "impact": 6,
       "frequency": 5,
       "reach": 7,
@@ -1306,11 +1351,11 @@
         "date": "2026-09-17T19:54:53.368Z"
       },
       "last_seen": {
-        "commit": "92b87fef5abd2e1242a68dd5cdc298e17585aad6",
+        "commit": "58266c37f4ca38e2394ae5ad658c0b2f2e817ea8",
         "branch": "main",
-        "date": "2026-11-19T23:34:04.614Z"
+        "date": "2026-12-21T02:51:28.945Z"
       },
-      "occurrences": 3,
+      "occurrences": 4,
       "severity_history": [
         {
           "date": "2026-09-17T19:54:53.368Z",
@@ -1326,10 +1371,15 @@
           "date": "2026-11-19T23:34:04.614Z",
           "commit": "92b87fef5abd2e1242a68dd5cdc298e17585aad6",
           "severity": "high"
+        },
+        {
+          "date": "2026-12-21T02:51:28.945Z",
+          "commit": "58266c37f4ca38e2394ae5ad658c0b2f2e817ea8",
+          "severity": "high"
         }
       ],
-      "description": "useModal (roteamento de todo modal financeiro do app) e useToast (todo feedback ao usuário) continuam sem nenhum teste direto — open()/close()/reset de payload e o auto-dismiss via setTimeout só são exercitados incidentalmente através de mocks em testes de componentes individuais, enquanto os dois outros composables-singleton do mesmo padrão (useConnectionStatus, useServerWaking) já foram cobertos desde a última auditoria.",
-      "recommendation": "Adicionar composables/__tests__/useModal.test.ts cobrindo open/close, reset de payload ao trocar de modal e chamadas sequenciais de open(); adicionar useToast.test.ts cobrindo addToast, auto-remoção após duration e removeToast manual.",
+      "description": "useModal (roteamento de todo modal financeiro do app) e useToast (todo feedback ao usuário) continuam sem nenhum teste direto — sem mudança desde a última auditoria.",
+      "recommendation": "Adicionar composables/__tests__/useModal.test.ts cobrindo open/close e reset de payload ao trocar de modal; adicionar useToast.test.ts cobrindo addToast, auto-remoção após duration e removeToast manual.",
       "impact": 7,
       "frequency": 6,
       "reach": 8,
@@ -1384,11 +1434,11 @@
         "date": "2026-09-17T19:54:53.368Z"
       },
       "last_seen": {
-        "commit": "92b87fef5abd2e1242a68dd5cdc298e17585aad6",
+        "commit": "58266c37f4ca38e2394ae5ad658c0b2f2e817ea8",
         "branch": "main",
-        "date": "2026-11-19T23:34:04.614Z"
+        "date": "2026-12-21T02:51:28.945Z"
       },
-      "occurrences": 3,
+      "occurrences": 4,
       "severity_history": [
         {
           "date": "2026-09-17T19:54:53.368Z",
@@ -1404,9 +1454,14 @@
           "date": "2026-11-19T23:34:04.614Z",
           "commit": "92b87fef5abd2e1242a68dd5cdc298e17585aad6",
           "severity": "medium"
+        },
+        {
+          "date": "2026-12-21T02:51:28.945Z",
+          "commit": "58266c37f4ca38e2394ae5ad658c0b2f2e817ea8",
+          "severity": "medium"
         }
       ],
-      "description": "A lógica de sinal buy/sell (documentada no próprio arquivo como causa do bug real FIN-002 quando duplicada) continua com uma terceira reimplementação em sufficient_quantity_for_sell, fora do teste de paridade existente entre signed_cost e signed_cost_sql — uma mudança na regra de sinal pode divergir silenciosamente na validação de venda sem que esse teste acuse. Sem mudança desde a última auditoria.",
+      "description": "A lógica de sinal buy/sell — causa documentada do bug real FIN-002 quando duplicada — continua com uma terceira reimplementação em sufficient_quantity_for_sell, fora do teste de paridade existente entre signed_cost e signed_cost_sql. Sem mudança desde a última auditoria.",
       "recommendation": "Extrair um único Investment.net_quantity(user_id:, ticker:, excluding: nil) que sufficient_quantity_for_sell chame, reaproveitando a mesma fonte de verdade do sinal buy/sell usada por signed_cost, e incluir esse método no teste de paridade já existente em investment_spec.rb.",
       "impact": 6,
       "frequency": 3,
@@ -1428,11 +1483,11 @@
         "date": "2026-09-17T19:54:53.368Z"
       },
       "last_seen": {
-        "commit": "92b87fef5abd2e1242a68dd5cdc298e17585aad6",
+        "commit": "58266c37f4ca38e2394ae5ad658c0b2f2e817ea8",
         "branch": "main",
-        "date": "2026-11-19T23:34:04.614Z"
+        "date": "2026-12-21T02:51:28.945Z"
       },
-      "occurrences": 3,
+      "occurrences": 4,
       "severity_history": [
         {
           "date": "2026-09-17T19:54:53.368Z",
@@ -1448,10 +1503,15 @@
           "date": "2026-11-19T23:34:04.614Z",
           "commit": "92b87fef5abd2e1242a68dd5cdc298e17585aad6",
           "severity": "medium"
+        },
+        {
+          "date": "2026-12-21T02:51:28.945Z",
+          "commit": "58266c37f4ca38e2394ae5ad658c0b2f2e817ea8",
+          "severity": "medium"
         }
       ],
-      "description": "O padrão visual de campo (label, wrapper, mensagem de erro) é reimplementado em CSS scoped duplicado em múltiplos modais de entidade fora do par de lançamento, então qualquer ajuste visual precisa ser replicado manualmente em cada arquivo e tende a divergir — sem mudança desde a última auditoria.",
-      "recommendation": "Extrair um componente BaseSelectField.vue / BaseFormField.vue (ou classes utilitárias globais em assets/css) reutilizado por todos os modais de criação/edição de entidade.",
+      "description": "Sem mudança desde a última auditoria: o padrão visual de campo (wrapper de select, caret, mensagem de erro) continua reimplementado em CSS scoped duplicado entre modais de entidades diferentes, em vez de viver num componente ou classe utilitária compartilhada.",
+      "recommendation": "Extrair um componente BaseSelectField.vue (wrapper + caret) e uma classe utilitária global .form-error em assets/css, reutilizados pelos modais de criação/edição de conta e de membro.",
       "impact": 3,
       "frequency": 3,
       "reach": 4,
@@ -1472,11 +1532,11 @@
         "date": "2026-09-17T19:54:53.368Z"
       },
       "last_seen": {
-        "commit": "92b87fef5abd2e1242a68dd5cdc298e17585aad6",
+        "commit": "58266c37f4ca38e2394ae5ad658c0b2f2e817ea8",
         "branch": "main",
-        "date": "2026-11-19T23:34:04.614Z"
+        "date": "2026-12-21T02:51:28.945Z"
       },
-      "occurrences": 3,
+      "occurrences": 4,
       "severity_history": [
         {
           "date": "2026-09-17T19:54:53.368Z",
@@ -1492,9 +1552,14 @@
           "date": "2026-11-19T23:34:04.614Z",
           "commit": "92b87fef5abd2e1242a68dd5cdc298e17585aad6",
           "severity": "low"
+        },
+        {
+          "date": "2026-12-21T02:51:28.945Z",
+          "commit": "58266c37f4ca38e2394ae5ad658c0b2f2e817ea8",
+          "severity": "low"
         }
       ],
-      "description": "A regra 'occurred_on não pode ser futuro' está duplicada verbatim entre Transaction e Investment em vez de viver num concern compartilhado — sem mudança desde a última auditoria.",
+      "description": "A regra 'occurred_on não pode ser futuro' está duplicada verbatim entre Transaction e Investment em vez de viver num concern compartilhado. Sem mudança desde a última auditoria.",
       "recommendation": "Extrair um concern (ex: OccurredOnValidatable) incluído por Transaction e Investment, movendo a validação e a mensagem para um único lugar.",
       "impact": 2,
       "frequency": 2,
@@ -1516,11 +1581,11 @@
         "date": "2026-09-18T13:03:39.167Z"
       },
       "last_seen": {
-        "commit": "92b87fef5abd2e1242a68dd5cdc298e17585aad6",
+        "commit": "58266c37f4ca38e2394ae5ad658c0b2f2e817ea8",
         "branch": "main",
-        "date": "2026-11-19T23:34:04.614Z"
+        "date": "2026-12-21T02:51:28.945Z"
       },
-      "occurrences": 2,
+      "occurrences": 3,
       "severity_history": [
         {
           "date": "2026-09-18T13:03:39.167Z",
@@ -1531,9 +1596,14 @@
           "date": "2026-11-19T23:34:04.614Z",
           "commit": "92b87fef5abd2e1242a68dd5cdc298e17585aad6",
           "severity": "medium"
+        },
+        {
+          "date": "2026-12-21T02:51:28.945Z",
+          "commit": "58266c37f4ca38e2394ae5ad658c0b2f2e817ea8",
+          "severity": "medium"
         }
       ],
-      "description": "BudgetEngine#summary usa 0.0 para 'sem base de cálculo' em pct_used, divergindo da convenção nil já adotada em outros dois calculators financeiros para a mesma situação de denominador inválido; a validação do model impede amount_limit <= 0 no fluxo normal, mas dado legado ou edição direta na base ainda produziria um card de orçamento mostrando '0% usado' em vez de sinalizar ausência de limite.",
+      "description": "BudgetEngine#summary usa 0.0 para 'sem base de cálculo' em pct_used, divergindo da convenção nil já adotada em outros dois calculators financeiros para a mesma situação; a validação do model impede amount_limit <= 0 no fluxo normal de criação, mas dado legado ou edição direta na base ainda produziria um card de orçamento mostrando '0% usado' em vez de sinalizar ausência de limite.",
       "recommendation": "Alinhar BudgetEngine#summary à convenção nil já usada por PortfolioService e ReimbursementCoverageCalculator, e ajustar orcamento.vue/UiBudgetCategoryCard para tratar pct_used nulo como estado distinto de 0%.",
       "impact": 3,
       "frequency": 1,
@@ -1555,25 +1625,30 @@
         "date": "2026-11-19T23:34:04.614Z"
       },
       "last_seen": {
-        "commit": "92b87fef5abd2e1242a68dd5cdc298e17585aad6",
+        "commit": "58266c37f4ca38e2394ae5ad658c0b2f2e817ea8",
         "branch": "main",
-        "date": "2026-11-19T23:34:04.614Z"
+        "date": "2026-12-21T02:51:28.945Z"
       },
-      "occurrences": 1,
+      "occurrences": 2,
       "severity_history": [
         {
           "date": "2026-11-19T23:34:04.614Z",
           "commit": "92b87fef5abd2e1242a68dd5cdc298e17585aad6",
           "severity": "critical"
+        },
+        {
+          "date": "2026-12-21T02:51:28.945Z",
+          "commit": "58266c37f4ca38e2394ae5ad658c0b2f2e817ea8",
+          "severity": "critical"
         }
       ],
-      "description": "Quando o total do mês é zero ou negativo (ex.: um estorno grande superando os débitos de outras naturezas), NaturezaSplitCalculator zera o pct de TODAS as naturezas mesmo que uma delas tenha gasto real diferente de zero, repetindo sem correção a mesma classe de bug que FIN-007 já corrigiu em PortfolioService#allocation.",
-      "recommendation": "Usar nil (em vez de 0.0) quando total não é positivo, igual à convenção já adotada em PortfolioService#allocation e ReimbursementCoverageCalculator#call, e ajustar o consumidor no front para tratar ausência de base como estado distinto de 0%.",
+      "description": "NaturezaSplitCalculator zera o pct de TODAS as naturezas sempre que o total do mês não é positivo, mesmo que uma natureza específica tenha gasto real diferente de zero (ex: estorno grande numa natureza supera os débitos de outra), repetindo sem correção a mesma classe de dado inventado que PortfolioService#allocation já corrigiu (comentário em portfolio_service.rb:16-21, que cita explicitamente esse defeito e usa nil em vez de 0.0 para 'porcentagem sobre base zero ou negativa não existe').",
+      "recommendation": "Usar nil (em vez de 0.0) quando total não é positivo, igual à convenção já adotada em PortfolioService#allocation e ReimbursementCoverageCalculator#call, e ajustar o consumidor no front (useDashboardKpis.mapNaturezaSplitToBars) para tratar ausência de base como estado distinto de 0%.",
       "impact": 6,
       "frequency": 3,
       "reach": 5,
       "effort": 3,
-      "priority_score": 18,
+      "priority_score": 30,
       "adr_candidate": false
     },
     {
@@ -1589,25 +1664,30 @@
         "date": "2026-11-19T23:34:04.614Z"
       },
       "last_seen": {
-        "commit": "92b87fef5abd2e1242a68dd5cdc298e17585aad6",
+        "commit": "58266c37f4ca38e2394ae5ad658c0b2f2e817ea8",
         "branch": "main",
-        "date": "2026-11-19T23:34:04.614Z"
+        "date": "2026-12-21T02:51:28.945Z"
       },
-      "occurrences": 1,
+      "occurrences": 2,
       "severity_history": [
         {
           "date": "2026-11-19T23:34:04.614Z",
           "commit": "92b87fef5abd2e1242a68dd5cdc298e17585aad6",
           "severity": "medium"
+        },
+        {
+          "date": "2026-12-21T02:51:28.945Z",
+          "commit": "58266c37f4ca38e2394ae5ad658c0b2f2e817ea8",
+          "severity": "medium"
         }
       ],
       "description": "spent, remaining e pct_used de BudgetEngine#summary não têm teste de borda para o caso de gasto líquido negativo (estorno maior que despesa na mesma categoria no mês), deixando o comportamento resultante (remaining acima do limite alocado, pct_used negativo) sem documentação nem proteção contra regressão.",
-      "recommendation": "Adicionar teste de borda explícito fixando o comportamento esperado de spent/remaining/pct_used quando refund_entries supera expense_entries no período.",
+      "recommendation": "Adicionar teste de borda explícito em budget_engine_spec.rb fixando o comportamento esperado de spent/remaining/pct_used quando refund_entries supera expense_entries no período.",
       "impact": 4,
       "frequency": 2,
       "reach": 4,
       "effort": 2,
-      "priority_score": 9.6,
+      "priority_score": 16,
       "adr_candidate": false
     },
     {
@@ -1623,26 +1703,99 @@
         "date": "2026-11-19T23:34:04.614Z"
       },
       "last_seen": {
-        "commit": "92b87fef5abd2e1242a68dd5cdc298e17585aad6",
+        "commit": "58266c37f4ca38e2394ae5ad658c0b2f2e817ea8",
         "branch": "main",
-        "date": "2026-11-19T23:34:04.614Z"
+        "date": "2026-12-21T02:51:28.945Z"
       },
-      "occurrences": 1,
+      "occurrences": 2,
       "severity_history": [
         {
           "date": "2026-11-19T23:34:04.614Z",
           "commit": "92b87fef5abd2e1242a68dd5cdc298e17585aad6",
           "severity": "medium"
+        },
+        {
+          "date": "2026-12-21T02:51:28.945Z",
+          "commit": "58266c37f4ca38e2394ae5ad658c0b2f2e817ea8",
+          "severity": "medium"
         }
       ],
-      "description": "A assinatura de NetWorthSnapshotService promete 'patrimônio em at', mas a implementação sempre calcula com saldos/posições de hoje; o risco é documentado pelo próprio autor e não é acionado pelo único agendamento existente, mas uma chamada futura com data passada sobrescreveria silenciosamente um snapshot histórico com dados atuais.",
-      "recommendation": "Remover o parâmetro at: de #call até que #compute aceite de fato filtrar por data histórica, ou adicionar guarda/teste que rejeite at: != hoje enquanto a limitação existir.",
+      "description": "A assinatura de NetWorthSnapshotService promete 'patrimônio em at' (inclusive citando o ADR-2026-09-17-004 no próprio comentário), mas a implementação sempre calcula com saldos/posições de hoje; o risco é documentado pelo próprio autor e não é acionado pelo único agendamento existente (sempre `Date.current`), mas uma chamada futura com data passada sobrescreveria silenciosamente um snapshot histórico com dados atuais.",
+      "recommendation": "Remover o parâmetro at: de #call até que #compute aceite de fato filtrar saldos/posições por data histórica, ou adicionar guarda/teste que rejeite at: != hoje enquanto a limitação existir.",
       "impact": 6,
       "frequency": 1,
       "reach": 3,
       "effort": 3,
-      "priority_score": 3.6,
+      "priority_score": 6,
       "adr_candidate": true
+    },
+    {
+      "id": "ARCH-016",
+      "category": "architecture",
+      "natural_key": "login-page-auth-flow-untested",
+      "status": "open",
+      "component": null,
+      "adr": null,
+      "first_seen": {
+        "commit": "58266c37f4ca38e2394ae5ad658c0b2f2e817ea8",
+        "branch": "main",
+        "date": "2026-12-21T02:51:28.945Z"
+      },
+      "last_seen": {
+        "commit": "58266c37f4ca38e2394ae5ad658c0b2f2e817ea8",
+        "branch": "main",
+        "date": "2026-12-21T02:51:28.945Z"
+      },
+      "occurrences": 1,
+      "severity_history": [
+        {
+          "date": "2026-12-21T02:51:28.945Z",
+          "commit": "58266c37f4ca38e2394ae5ad658c0b2f2e817ea8",
+          "severity": "high"
+        }
+      ],
+      "description": "login.vue é o único ponto de entrada de autenticação e criação de conta de todo o app, com lógica real de alternância de modo e validação, e não tem nenhum teste de página — ao contrário dos fluxos vizinhos (esqueci/redefinir senha), que já são cobertos.",
+      "recommendation": "Adicionar pages/__tests__/login.test.ts cobrindo: alternância entre modo login/signup, bloqueio de submit quando senha e confirmação de senha divergem, e exibição de mensagem de erro retornada por useAuth().login/signUp.",
+      "impact": 7,
+      "frequency": 9,
+      "reach": 10,
+      "effort": 3,
+      "priority_score": 210,
+      "adr_candidate": false
+    },
+    {
+      "id": "SEC-007",
+      "category": "security",
+      "natural_key": "own-cpf-mask-missing-log-filter",
+      "status": "open",
+      "component": null,
+      "adr": null,
+      "first_seen": {
+        "commit": "58266c37f4ca38e2394ae5ad658c0b2f2e817ea8",
+        "branch": "main",
+        "date": "2026-12-21T02:51:28.945Z"
+      },
+      "last_seen": {
+        "commit": "58266c37f4ca38e2394ae5ad658c0b2f2e817ea8",
+        "branch": "main",
+        "date": "2026-12-21T02:51:28.945Z"
+      },
+      "occurrences": 1,
+      "severity_history": [
+        {
+          "date": "2026-12-21T02:51:28.945Z",
+          "commit": "58266c37f4ca38e2394ae5ad658c0b2f2e817ea8",
+          "severity": "low"
+        }
+      ],
+      "description": "O endpoint de atualização de perfil aceita `own_cpf_mask` (fragmento do CPF) e o Rails o grava sem filtro na linha `Parameters:` do log de toda requisição a /api/v1/users/me, porque a allowlist de filter_parameters não cobre nenhum termo que capture `cpf`.",
+      "recommendation": "Adicionar `:cpf` (ou `:own_cpf_mask` explicitamente) a `Rails.application.config.filter_parameters` em filter_parameter_logging.rb, ao lado dos termos já mascarados.",
+      "impact": 3,
+      "frequency": 3,
+      "reach": 10,
+      "effort": 1,
+      "priority_score": 90,
+      "adr_candidate": false
     }
   ]
 }
