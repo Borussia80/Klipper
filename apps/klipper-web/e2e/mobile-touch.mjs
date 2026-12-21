@@ -156,7 +156,9 @@ async function auditMobile(browser) {
 
   // Folha de lançamento: Salvar visível sem rolar, com o valor em foco.
   await open(page, '/dashboard')
-  await page.click('nav[aria-label="Navegação mobile"] button[aria-label="Lançar — Novo lançamento"]')
+  const launch = page.locator('nav[aria-label="Navegação mobile"] button[aria-label="Lançar — Novo lançamento"]')
+  await launch.focus()
+  await launch.click()
   const dialog = page.locator('[role="dialog"][aria-label="Novo lançamento"]')
   await dialog.waitFor()
   await page.waitForTimeout(300) // fim da transição de entrada
@@ -174,6 +176,8 @@ async function auditMobile(browser) {
   const sheetTargets = await smallTargets(page, sheet)
   check(sheetTargets.length === 0, `390 px folha de lançamento: alvos ≥ 44 px${sheetTargets.length ? ` — menores: ${sheetTargets.join('; ')}` : ''}`)
   await page.keyboard.press('Escape')
+  await dialog.waitFor({ state: 'hidden' })
+  check(await launch.evaluate(el => el === document.activeElement), 'Lançamento: foco retorna ao gatilho após o primeiro uso')
 
   // "Mais" por teclado (UXR-12).
   await open(page, '/dashboard')

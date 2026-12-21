@@ -15,36 +15,41 @@ const ModalConfirmDelete = defineAsyncComponent(() => import('~/components/ui/Mo
 const CommandPalette = defineAsyncComponent(() => import('~/components/ui/CommandPalette.vue'))
 
 const { activeModal, modalPayload, close } = useModal()
+// Instancia somente no primeiro uso; preserva transição de saída e rascunhos.
+const visited = reactive(new Set<string>())
+watch(activeModal, (name: string | null) => {
+  if (name) visited.add(name)
+}, { immediate: true })
 </script>
 
 <template>
-  <CommandPalette :open="activeModal === 'command-palette'" @close="close" />
-  <ModalNovoLancamento :open="activeModal === 'novo-lancamento'" @close="close" />
+  <CommandPalette v-if="visited.has('command-palette')" :open="activeModal === 'command-palette'" @close="close" />
+  <ModalNovoLancamento v-if="visited.has('novo-lancamento')" :open="activeModal === 'novo-lancamento'" @close="close" />
   <ModalEditarLancamento
-    :open="activeModal === 'editar-lancamento'"
+    v-if="visited.has('editar-lancamento')" :open="activeModal === 'editar-lancamento'"
     :transaction="(modalPayload as Transaction | null)"
     @close="close"
   />
   <ModalNovaConta
-    :open="activeModal === 'nova-conta'"
+    v-if="visited.has('nova-conta')" :open="activeModal === 'nova-conta'"
     :preset-tipo="(modalPayload as string | null)"
     @close="close"
   />
-  <ModalNovoAporte :open="activeModal === 'novo-aporte'" @close="close" />
-  <ModalNovaCategoria :open="activeModal === 'nova-categoria'" @close="close" />
-  <ModalNovoMembro :open="activeModal === 'novo-portador'" @close="close" />
+  <ModalNovoAporte v-if="visited.has('novo-aporte')" :open="activeModal === 'novo-aporte'" @close="close" />
+  <ModalNovaCategoria v-if="visited.has('nova-categoria')" :open="activeModal === 'nova-categoria'" @close="close" />
+  <ModalNovoMembro v-if="visited.has('novo-portador')" :open="activeModal === 'novo-portador'" @close="close" />
   <ModalEditarReembolso
-    :open="activeModal === 'editar-categoria'"
+    v-if="visited.has('editar-categoria')" :open="activeModal === 'editar-categoria'"
     :category="(modalPayload as Category | null)"
     @close="close"
   />
   <ModalEditarCartao
-    :open="activeModal === 'editar-cartao'"
+    v-if="visited.has('editar-cartao')" :open="activeModal === 'editar-cartao'"
     :account="(modalPayload as Account | null)"
     @close="close"
   />
   <ModalConfirmDelete
-    :open="activeModal === 'confirm-delete'"
+    v-if="visited.has('confirm-delete')" :open="activeModal === 'confirm-delete'"
     :payload="(modalPayload as import('~/composables/useModal').ConfirmDeletePayload | null)"
     @close="close"
   />

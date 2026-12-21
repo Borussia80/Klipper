@@ -252,11 +252,14 @@ watch(
       selectedIndex.value = 0
       triggerEl.value = document.activeElement as HTMLElement
       nextTick(() => activate())
-    } else {
+    } else if (triggerEl.value) {
       deactivate(triggerEl.value)
     }
-  }
+  },
+  { immediate: true },
 )
+
+onUnmounted(() => deactivate())
 
 watch(filteredItems, () => {
   selectedIndex.value = 0

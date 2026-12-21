@@ -23,15 +23,17 @@ watch(
       document.addEventListener('keydown', onKeydown)
       triggerEl.value = document.activeElement as HTMLElement
       nextTick(() => activate())
-    } else {
+    } else if (triggerEl.value) {
       document.removeEventListener('keydown', onKeydown)
       deactivate(triggerEl.value)
     }
   },
+  { immediate: true },
 )
 
 onUnmounted(() => {
   document.removeEventListener('keydown', onKeydown)
+  deactivate()
 })
 </script>
 
