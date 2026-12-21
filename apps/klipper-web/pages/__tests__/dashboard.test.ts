@@ -96,6 +96,7 @@ describe('dashboard.vue — hero do resultado do mês', () => {
 
   it('não apresenta zero realizado quando o relatório mensal está indisponível', async () => {
     wrapper = await mountSuspended(Dashboard)
+    await flushPromises()
     expect(wrapper.text()).toContain('Resultado mensal indisponível.')
     expect(wrapper.find('.hero-num').exists()).toBe(false)
   })
@@ -106,6 +107,7 @@ describe('dashboard.vue — hero do resultado do mês', () => {
     monthly.value = { year: 2026, month: 10, total_credits: 0, total_debits: 120, net: -120, by_category: [] }
 
     wrapper = await mountSuspended(Dashboard)
+    await flushPromises()
 
     expect(wrapper.find('[data-testid="readout-no-budget"]').exists()).toBe(true)
     expect(wrapper.find('[data-testid="readout-bar"]').exists()).toBe(false)
@@ -118,6 +120,7 @@ describe('dashboard.vue — hero do resultado do mês', () => {
     monthly.value = { year: 2026, month: 10, total_credits: 1000, total_debits: 400, net: 600, by_category: [] }
 
     wrapper = await mountSuspended(Dashboard)
+    await flushPromises()
 
     const bar = wrapper.find('[data-testid="readout-bar"]')
     expect(bar.exists()).toBe(true)
@@ -158,6 +161,7 @@ describe('dashboard.vue — totais operacionais mensais', () => {
   it('usa o resumo mensal da API, não a soma ingênua que inclui movimentações não operacionais', async () => {
     wrapper = await mountSuspended(Dashboard)
     await flushPromises()
+    await flushPromises()
 
     expect(wrapper.find('.hero-num').text()).toBe('R$ 3.800,00')
     const legs = wrapper.findAll('[data-testid="readout-leg"]')
@@ -190,6 +194,7 @@ describe('dashboard.vue — estado vazio', () => {
 
     wrapper = await mountSuspended(Dashboard)
     await flushPromises()
+    await flushPromises()
 
     expect(wrapper.text()).toContain('Nenhum lançamento neste mês ainda.')
     expect(wrapper.find('a[href="/relatorios"]').exists()).toBe(false)
@@ -199,6 +204,7 @@ describe('dashboard.vue — estado vazio', () => {
     latestOccurredOn.value = '2026-06-29'
 
     wrapper = await mountSuspended(Dashboard)
+    await flushPromises()
     await flushPromises()
 
     expect(wrapper.text()).toContain('Seu histórico vai até 29/06/2026.')
@@ -241,6 +247,7 @@ describe('dashboard.vue — mês mostrado segue o movimento', () => {
   it('setembro vazio com histórico até junho: mostra junho e diz que é o último mês com movimento', async () => {
     wrapper = await mountSuspended(Dashboard)
     await flushPromises()
+    await flushPromises()
 
     expect(mockFetchTransactions).toHaveBeenCalledWith(expect.objectContaining({ year: 2026, month: 9 }))
     expect(mockFetchTransactions).toHaveBeenCalledWith(expect.objectContaining({ year: 2026, month: 6 }))
@@ -254,6 +261,7 @@ describe('dashboard.vue — mês mostrado segue o movimento', () => {
   it('os relatórios do mês seguem o mês mostrado, não o do calendário', async () => {
     wrapper = await mountSuspended(Dashboard)
     await flushPromises()
+    await flushPromises()
 
     expect(mockFetchNaturezaSplit).toHaveBeenLastCalledWith(2026, 6, undefined)
     expect(mockFetchReimbursementCoverage).toHaveBeenLastCalledWith(2026, 6)
@@ -263,6 +271,7 @@ describe('dashboard.vue — mês mostrado segue o movimento', () => {
     porMes = { '2026-9': [debit('50.00')] }
 
     wrapper = await mountSuspended(Dashboard)
+    await flushPromises()
     await flushPromises()
 
     expect(wrapper.find('[data-testid="mes-fallback"]').exists()).toBe(false)
@@ -275,6 +284,7 @@ describe('dashboard.vue — mês mostrado segue o movimento', () => {
     latestOccurredOn.value = null
 
     wrapper = await mountSuspended(Dashboard)
+    await flushPromises()
     await flushPromises()
 
     expect(wrapper.find('[data-testid="mes-fallback"]').exists()).toBe(false)
@@ -318,12 +328,14 @@ describe('dashboard.vue — série mensal', () => {
   it('pede a janela de seis meses terminando no mês mostrado', async () => {
     wrapper = await mountSuspended(Dashboard)
     await flushPromises()
+    await flushPromises()
 
     expect(mockFetchMonthlySeries).toHaveBeenLastCalledWith(2026, 9, 6, undefined)
   })
 
   it('desenha uma coluna por mês da janela', async () => {
     wrapper = await mountSuspended(Dashboard)
+    await flushPromises()
     await flushPromises()
 
     expect(wrapper.findAll('[data-testid="fluxo-mes"]')).toHaveLength(6)
@@ -333,6 +345,7 @@ describe('dashboard.vue — série mensal', () => {
     monthlySeries.value = null
 
     wrapper = await mountSuspended(Dashboard)
+    await flushPromises()
     await flushPromises()
 
     expect(wrapper.find('[data-testid="fluxo-mes"]').exists()).toBe(false)
@@ -362,6 +375,7 @@ describe('dashboard.vue — faixa de categorização', () => {
   it('pede a contagem ao montar e mostra a faixa', async () => {
     wrapper = await mountSuspended(Dashboard)
     await flushPromises()
+    await flushPromises()
 
     expect(mockFetchDataHealth).toHaveBeenCalled()
     expect(wrapper.find('[data-testid="data-health"]').exists()).toBe(true)
@@ -374,6 +388,7 @@ describe('dashboard.vue — faixa de categorização', () => {
   // recarrega em vez de mostrar o estado anterior até o próximo F5.
   it('recarrega a contagem e o mês depois de ligar os lançamentos à conta', async () => {
     wrapper = await mountSuspended(Dashboard)
+    await flushPromises()
     await flushPromises()
     mockFetchDataHealth.mockClear()
     mockFetchTransactions.mockClear()
@@ -390,6 +405,7 @@ describe('dashboard.vue — faixa de categorização', () => {
     totalDebits.value = 0
 
     wrapper = await mountSuspended(Dashboard)
+    await flushPromises()
     await flushPromises()
 
     expect(wrapper.find('[data-testid="data-health"]').exists()).toBe(true)
@@ -423,6 +439,7 @@ describe('dashboard.vue — densidade do hero', () => {
   it('mostra entradas e saídas como dois números, não como frase', async () => {
     wrapper = await mountSuspended(Dashboard)
     await flushPromises()
+    await flushPromises()
 
     const legs = wrapper.findAll('[data-testid="readout-leg"]')
     expect(legs).toHaveLength(2)
@@ -433,6 +450,7 @@ describe('dashboard.vue — densidade do hero', () => {
 
   it('no mês corrente, mostra quanto do mês já passou', async () => {
     wrapper = await mountSuspended(Dashboard)
+    await flushPromises()
     await flushPromises()
 
     expect(wrapper.find('[data-testid="ritmo-dia"]').text()).toBe('dia 18 de 30')
@@ -447,6 +465,7 @@ describe('dashboard.vue — densidade do hero', () => {
     })
 
     wrapper = await mountSuspended(Dashboard)
+    await flushPromises()
     await flushPromises()
 
     expect(wrapper.find('[data-testid="ritmo-fechado"]').exists()).toBe(true)

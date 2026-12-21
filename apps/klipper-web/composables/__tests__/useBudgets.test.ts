@@ -130,6 +130,18 @@ describe('useBudgets', () => {
   // ── fetchSummary ───────────────────────────────────────────────────────────
 
   describe('fetchSummary', () => {
+    it('ignores an old summary after switching month', async () => {
+      let resolveOld!: (rows: unknown) => void
+      mockApiFetch.mockReturnValueOnce(new Promise(resolve => { resolveOld = resolve }))
+      mockApiFetch.mockResolvedValueOnce([makeSummaryRow({ spent: 200 })])
+      const { summary, fetchSummary } = useBudgets()
+      const old = fetchSummary(2026, 5)
+      await fetchSummary(2026, 6)
+      resolveOld([makeSummaryRow({ spent: 100 })])
+      await old
+      expect(summary.value[0]?.spent).toBe(200)
+    })
+
     it('populates summary state with API response', async () => {
       const rows = [
         makeSummaryRow({ budget_id: 1, category_name: 'Alimentação' }),

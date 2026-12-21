@@ -96,6 +96,19 @@ describe('useTransactions', () => {
   // ── fetchTransactions ──────────────────────────────────────────────────────
 
   describe('fetchTransactions', () => {
+    it('ignores obsolete page responses after changing month', async () => {
+      let resolveOld!: (value: unknown) => void
+      mockApiFetch.raw.mockReturnValueOnce(new Promise(resolve => { resolveOld = resolve }))
+      mockApiFetch.raw.mockResolvedValueOnce(pagina([makeTx({ id: 2 })]))
+      const { fetchTransactions, transactions, isLoading } = useTransactions()
+      const first = fetchTransactions({ year: 2026, month: 5 })
+      await fetchTransactions({ year: 2026, month: 6 })
+      resolveOld(pagina([makeTx({ id: 1 })]))
+      await first
+      expect(transactions.value.map(t => t.id)).toEqual([2])
+      expect(isLoading.value).toBe(false)
+    })
+
     it('populates transactions state with API response', async () => {
       mockApiFetch.mockResolvedValue([
         makeTx({ id: 1, description: 'Supermercado' }),

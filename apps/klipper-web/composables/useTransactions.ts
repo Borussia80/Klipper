@@ -37,12 +37,15 @@ export function useTransactions() {
   const { apiFetch } = useApi()
   const { addToast } = useToast()
   const transactions = useState<Transaction[]>('transactions', () => [])
-  const isLoading = ref(false)
-  const error = ref<string | null>(null)
+  const isLoading = useState('transactions.loading', () => false)
+  const error = useState<string | null>('transactions.error', () => null)
+  const generation = useState('transactions.generation', () => 0)
 
   async function fetchTransactions(filters: TransactionFilters = {}) {
+    const request = ++generation.value
     isLoading.value = true
     error.value = null
+    transactions.value = []
     try {
       const all: Transaction[] = []
       let cursor: string | undefined
@@ -51,6 +54,7 @@ export function useTransactions() {
         const res = await apiFetch.raw<Transaction[]>('/api/v1/transactions', {
           query: { ...filters, per_page: PER_PAGE, ...(cursor ? { cursor } : {}) },
         })
+        if (request !== generation.value) return
         const batch = res._data ?? []
         all.push(...batch)
         if (!batch.length) break
@@ -59,9 +63,9 @@ export function useTransactions() {
 
       transactions.value = all
     } catch {
-      error.value = 'Erro ao carregar lançamentos.'
+      if (request === generation.value) error.value = 'Erro ao carregar lançamentos.'
     } finally {
-      isLoading.value = false
+      if (request === generation.value) isLoading.value = false
     }
   }
 

@@ -43,21 +43,26 @@ export function useBudgets() {
     }
   }
 
+  const summaryVersion = useState('budgets.summaryVersion', () => 0)
+
   async function fetchSummary(year?: number, month?: number) {
+    const version = ++summaryVersion.value
+    summary.value = []
     isLoading.value = true
     error.value = null
     const now = new Date()
     try {
-      summary.value = await apiFetch<BudgetSummaryRow[]>('/api/v1/budgets/summary', {
+      const result = await apiFetch<BudgetSummaryRow[]>('/api/v1/budgets/summary', {
         query: {
           year: year ?? now.getFullYear(),
           month: month ?? now.getMonth() + 1,
         },
       })
+      if (version === summaryVersion.value) summary.value = result
     } catch {
-      error.value = 'Erro ao carregar orçamento.'
+      if (version === summaryVersion.value) error.value = 'Erro ao carregar orçamento.'
     } finally {
-      isLoading.value = false
+      if (version === summaryVersion.value) isLoading.value = false
     }
   }
 
