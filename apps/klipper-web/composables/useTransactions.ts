@@ -24,6 +24,8 @@ export interface TransactionFilters {
   type?: string
   kind?: Transaction['kind']
   status?: Transaction['status']
+  category_id?: number
+  q?: string
 }
 
 /**
