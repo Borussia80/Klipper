@@ -39,4 +39,36 @@ describe('histórico paginado', () => {
     expect(wrapper.get('.history-list').text()).toContain('Movimento')
     wrapper.unmount()
   })
+
+  // UX-11: datas em pt-BR e um jeito claro de tentar de novo.
+  it('mostra a data do movimento em pt-BR, com ano', async () => {
+    fetchBalanceHistory.mockResolvedValueOnce({ ...history,
+      entries: [{ id: 3, description: 'Aluguel', occurred_on: '2026-10-05', delta: '-10.0', balance: '90.0' }] })
+    const wrapper = await mountSuspended(AccountHistory)
+    await flushPromises()
+
+    const list = wrapper.get('.history-list').text()
+    expect(list).toContain('05/10/2026')
+    expect(list).not.toContain('2026-10-05')
+    wrapper.unmount()
+  })
+
+  it('no erro, oferece "Tentar novamente" e recarrega o mesmo período', async () => {
+    fetchBalanceHistory.mockReset()
+      .mockRejectedValueOnce(new Error('offline'))
+      .mockResolvedValueOnce(history)
+    const wrapper = await mountSuspended(AccountHistory)
+    await flushPromises()
+
+    const retry = wrapper.findAll('button').find((button) => button.text().includes('Tentar novamente'))
+    expect(retry, 'o erro precisa de uma ação para tentar de novo').toBeDefined()
+    await retry!.trigger('click')
+    await flushPromises()
+
+    expect(fetchBalanceHistory).toHaveBeenCalledTimes(2)
+    expect(fetchBalanceHistory.mock.calls[1].slice(0, 3)).toEqual(fetchBalanceHistory.mock.calls[0].slice(0, 3))
+    expect(wrapper.find('[role="alert"]').exists()).toBe(false)
+    expect(wrapper.text()).toContain('Saldo inicial')
+    wrapper.unmount()
+  })
 })
