@@ -39,7 +39,7 @@ const transaction2 = {
   amount: '30.00',
 }
 
-const mockTransactions = ref<typeof transaction[]>([transaction])
+const mockTransactions = ref<Array<typeof transaction & { transfer_pair_id?: string | null }>>([transaction])
 
 mockNuxtImport('useModal', () => () => ({
   activeModal: ref(null),
@@ -149,7 +149,7 @@ describe('transacoes.vue', () => {
     expect(wrapper.find('.bulk-toolbar').exists()).toBe(false)
   })
 
-  it('exclui em lote em paralelo (Promise.allSettled) e some com toast de resumo', async () => {
+  it('exclui em lote e some com toast de resumo', async () => {
     const wrapper = await mountSuspended(Transacoes)
     await wrapper.find('.tx-checkbox').trigger('click')
     const checkboxes = wrapper.findAll('.tx-checkbox')
@@ -165,6 +165,73 @@ describe('transacoes.vue', () => {
     expect(mockDeleteTransaction).toHaveBeenCalledWith(7, { silent: true })
     expect(mockDeleteTransaction).toHaveBeenCalledWith(8, { silent: true })
     expect(mockAddToast).toHaveBeenCalledWith('2 lançamentos removidos', 'ok')
+  })
+
+  // PERF-08: 500 itens não podem virar 500 DELETEs simultâneos.
+  it('exclui em lote com no máximo 4 exclusões em voo', async () => {
+    mockTransactions.value = Array.from({ length: 10 }, (_, i) => ({ ...transaction, id: 100 + i }))
+    let inFlight = 0
+    let peak = 0
+    mockDeleteTransaction.mockImplementation(async () => {
+      inFlight += 1
+      peak = Math.max(peak, inFlight)
+      await new Promise((resolve) => setTimeout(resolve, 0))
+      inFlight -= 1
+    })
+
+    const wrapper = await mountSuspended(Transacoes)
+    for (const checkbox of wrapper.findAll('.tx-checkbox')) await checkbox.trigger('click')
+    await wrapper.findAll('.btn.btn-g')
+      .find((b) => b.text().includes('Excluir selecionadas'))!
+      .trigger('click')
+    await lastConfirmDeleteCallback()()
+
+    expect(mockDeleteTransaction).toHaveBeenCalledTimes(10)
+    expect(peak, 'no máximo 4 DELETEs ao mesmo tempo').toBe(4)
+    expect(mockAddToast).toHaveBeenCalledWith('10 lançamentos removidos', 'ok')
+  })
+
+  // O backend apaga as duas pontas da transferência num DELETE só; o segundo
+  // DELETE gravaria outro TRANSACTION_DELETED no log de auditoria.
+  it('com as duas pontas de uma transferência selecionadas, envia um DELETE só', async () => {
+    mockTransactions.value = [
+      { ...transaction, id: 20, transfer_pair_id: 'par-5' },
+      { ...transaction, id: 21, transfer_pair_id: 'par-5', transaction_type: 'credit' },
+      { ...transaction2, id: 22 },
+    ]
+
+    const wrapper = await mountSuspended(Transacoes)
+    for (const checkbox of wrapper.findAll('.tx-checkbox')) await checkbox.trigger('click')
+    await wrapper.findAll('.btn.btn-g')
+      .find((b) => b.text().includes('Excluir selecionadas'))!
+      .trigger('click')
+    await lastConfirmDeleteCallback()()
+    await wrapper.vm.$nextTick()
+
+    expect(mockDeleteTransaction).toHaveBeenCalledTimes(2)
+    expect(mockDeleteTransaction).toHaveBeenCalledWith(20, { silent: true })
+    expect(mockDeleteTransaction).toHaveBeenCalledWith(22, { silent: true })
+    expect(mockAddToast).toHaveBeenCalledWith('3 lançamentos removidos', 'ok')
+    expect(wrapper.find('.bulk-toolbar').exists(), 'nada fica selecionado').toBe(false)
+  })
+
+  it('se a exclusão da transferência falha, as duas pontas continuam selecionadas', async () => {
+    mockTransactions.value = [
+      { ...transaction, id: 20, transfer_pair_id: 'par-5' },
+      { ...transaction, id: 21, transfer_pair_id: 'par-5', transaction_type: 'credit' },
+    ]
+    mockDeleteTransaction.mockRejectedValue(new Error('network error'))
+
+    const wrapper = await mountSuspended(Transacoes)
+    for (const checkbox of wrapper.findAll('.tx-checkbox')) await checkbox.trigger('click')
+    await wrapper.findAll('.btn.btn-g')
+      .find((b) => b.text().includes('Excluir selecionadas'))!
+      .trigger('click')
+    await lastConfirmDeleteCallback()()
+    await wrapper.vm.$nextTick()
+
+    expect(mockAddToast).toHaveBeenCalledWith('Não foi possível excluir 2 lançamentos.', 'alert')
+    expect(wrapper.find('.bulk-count').text()).toContain('2 selecionadas')
   })
 
   it('mantém selecionados só os que falharam, quando a exclusão em lote falha parcialmente', async () => {

@@ -212,10 +212,33 @@ function confirmDeleteTransaction(t: typeof transactions.value[number]) {
   })
 }
 
+// Até 4 exclusões em voo por vez (PERF-08): um lote grande não vira centenas
+// de DELETEs simultâneos contra a API.
+const BULK_DELETE_CONCURRENCY = 4
+
 async function deleteBulkSelected() {
   const ids = [...selectedIds.value]
-  const results = await Promise.allSettled(ids.map((id) => deleteTransaction(id, { silent: true })))
-  const failedIds = ids.filter((_, i) => results[i].status === 'rejected')
+  // O backend apaga as duas pontas de uma transferência num DELETE só. Com as
+  // duas selecionadas, a segunda geraria outra exclusão e outro registro de
+  // auditoria; cada transferência vai uma vez, e o resultado vale para as duas.
+  const pairOf = new Map(transactions.value.map((t) => [t.id, t.transfer_pair_id ?? null]))
+  const requestFor = new Map<number, number>()
+  const firstOfPair = new Map<string, number>()
+  for (const id of ids) {
+    const pairId = pairOf.get(id) ?? null
+    if (pairId == null) {
+      requestFor.set(id, id)
+      continue
+    }
+    if (!firstOfPair.has(pairId)) firstOfPair.set(pairId, id)
+    requestFor.set(id, firstOfPair.get(pairId)!)
+  }
+  const requests = [...new Set(requestFor.values())]
+  const results = await settleWithConcurrency(requests, BULK_DELETE_CONCURRENCY, (id) =>
+    deleteTransaction(id, { silent: true }),
+  )
+  const failedRequests = new Set(requests.filter((_, i) => results[i].status === 'rejected'))
+  const failedIds = ids.filter((id) => failedRequests.has(requestFor.get(id)!))
   const succeededCount = ids.length - failedIds.length
 
   // Mantém selecionados só os que falharam — dá pra tentar excluir de novo
