@@ -47,10 +47,7 @@ export function useApi() {
     retryDelay: ({ options }) => 500 * 2 ** (2 - Number(options.retry ?? 0)),
     onRequest({ options }) {
       if (token.value) {
-        options.headers = {
-          ...(options.headers as unknown as Record<string, string>),
-          Authorization: `Bearer ${token.value}`,
-        } as unknown as typeof options.headers
+        options.headers.set('Authorization', `Bearer ${token.value}`)
       }
     },
   })

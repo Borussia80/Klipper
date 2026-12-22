@@ -51,6 +51,14 @@ export function useTransactions() {
   let pageFilters: TransactionFilters = {}
   let pageSize = PER_PAGE
 
+  // O termo da busca vai em cabeçalho: proxies e hosts registram a query string.
+  function fetchPage({ q, ...filters }: TransactionFilters, cursor?: string) {
+    return apiFetch.raw<Transaction[]>('/api/v1/transactions', {
+      query: { ...filters, per_page: pageSize, ...(cursor ? { cursor } : {}) },
+      ...(q ? { headers: { 'X-Search': encodeURIComponent(q) } } : {}),
+    })
+  }
+
   async function fetchTransactions(
     filters: TransactionFilters = {},
     options: { progressive?: boolean; perPage?: number } = {},
@@ -69,9 +77,7 @@ export function useTransactions() {
       let cursor: string | undefined
 
       do {
-        const res = await apiFetch.raw<Transaction[]>('/api/v1/transactions', {
-          query: { ...filters, per_page: pageSize, ...(cursor ? { cursor } : {}) },
-        })
+        const res = await fetchPage(filters, cursor)
         if (request !== generation.value) return
         const batch = res._data ?? []
         all.push(...batch)
@@ -100,9 +106,7 @@ export function useTransactions() {
     isLoadingMore.value = true
     error.value = null
     try {
-      const res = await apiFetch.raw<Transaction[]>('/api/v1/transactions', {
-        query: { ...pageFilters, per_page: pageSize, cursor },
-      })
+      const res = await fetchPage(pageFilters, cursor)
       if (request !== generation.value || beforeMutation !== mutationVersion.value) return
       const batch = res._data ?? []
       const existing = new Set(transactions.value.map(t => t.id))

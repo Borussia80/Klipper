@@ -7,7 +7,7 @@
  */
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest'
 import { ref } from 'vue'
-import { flushPromises } from '@vue/test-utils'
+import { enableAutoUnmount, flushPromises } from '@vue/test-utils'
 import { mountSuspended, mockNuxtImport } from '@nuxt/test-utils/runtime'
 import Transacoes from '../transacoes.vue'
 
@@ -91,6 +91,10 @@ function lastConfirmDeleteCallback() {
   const call = mockOpen.mock.calls.findLast(([name]) => name === 'confirm-delete')
   return call?.[1].onConfirm as () => Promise<void>
 }
+
+// Página de um teste anterior ainda montada reagiria à mesma rota e somaria
+// chamadas às contagens.
+enableAutoUnmount(afterEach)
 
 // O filtro navega pela URL; a navegação do router só termina depois de uma
 // volta do event loop, então flushPromises sozinho não basta.

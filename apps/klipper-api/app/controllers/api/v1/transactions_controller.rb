@@ -15,12 +15,25 @@ module Api
         txns = txns.where(kind: params[:kind]) if params[:kind]
         txns = txns.where(status: params[:status]) if params[:status]
         txns = txns.where(category_id: params[:category_id]) if params[:category_id]
-        # % e _ do termo viram texto; o valor vai como bind, nunca interpolado no SQL.
-        txns = txns.where("transactions.description ILIKE ?", "%#{Transaction.sanitize_sql_like(params[:q])}%") if params[:q].present?
+        term = search_term
+        # % e _ do termo viram texto; o ActiveRecord escapa o valor.
+        txns = txns.where("transactions.description ILIKE ?", "%#{Transaction.sanitize_sql_like(term)}%") if term.present?
         return unless valid_cursor?
 
         render json: paginate_by_cursor(txns.order(occurred_on: :desc, id: :desc))
+      rescue ArgumentError
+        render_error("Filtro inválido", status: :bad_request)
       end
+
+      # O termo é texto de lançamento: vem percent-encoded em cabeçalho, porque
+      # proxies e hosts registram a query string.
+      def search_term
+        term = URI.decode_uri_component(request.headers["X-Search"].to_s)
+        raise ArgumentError if !term.valid_encoding? || term.include?("\0") || term.length > 255
+
+        term
+      end
+      private :search_term
 
       def valid_cursor?
         return true unless params[:cursor].present?

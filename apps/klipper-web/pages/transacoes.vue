@@ -74,15 +74,15 @@
           <option v-for="category in categories" :key="category.id" :value="String(category.id)">{{ category.name }}</option>
         </select>
       </div>
-      <!-- O termo vai só para a API (que o filtra do log), nunca para a URL da página. -->
+      <!-- O termo vai só para a API, em cabeçalho: nunca em URL. -->
       <form role="search" class="filter-select filter-search" @submit.prevent="searchTerm = searchDraft.trim()">
-        <input v-model="searchDraft" class="fi" type="search" aria-label="Buscar na descrição" placeholder="Buscar na descrição">
+        <input v-model="searchDraft" class="fi" type="search" maxlength="255" aria-label="Buscar na descrição" placeholder="Buscar na descrição">
         <button class="btn btn-g" type="submit">Buscar</button>
       </form>
       <div v-if="activeChips.length" class="filter-chips">
         <span v-for="chip in activeChips" :key="chip.key" class="filter-chip" :data-testid="`filter-chip-${chip.key}`">
           {{ chip.label }}
-          <button type="button" class="filter-chip-remove" :aria-label="`Remover filtro ${chip.label}`" @click="chip.remove">×</button>
+          <button type="button" class="filter-chip-remove" :aria-label="`Remover filtro ${chip.label}`" @click="chip.key === 'busca' ? clearSearch() : updateQuery({ [chip.key]: undefined })">×</button>
         </span>
         <button type="button" class="bulk-link" @click="clearFilters">Limpar filtros</button>
       </div>
@@ -236,21 +236,20 @@ const statusFilter = computed<StatusFilter | undefined>(() => {
 })
 
 const activeChips = computed(() => {
-  const chips: { key: string; label: string; remove: () => void }[] = []
-  const dropQuery = (key: string) => () => updateQuery({ [key]: undefined })
-  if (activeFilter.value !== 'all') chips.push({ key: 'tipo', label: activeFilter.value === 'credit' ? 'Entradas' : 'Saídas', remove: dropQuery('tipo') })
+  const chips: { key: string; label: string }[] = []
+  if (activeFilter.value !== 'all') chips.push({ key: 'tipo', label: activeFilter.value === 'credit' ? 'Entradas' : 'Saídas' })
   if (accountFilter.value !== undefined) {
     const name = accounts.value.find((account) => account.id === accountFilter.value)?.name ?? `Conta ${accountFilter.value}`
-    chips.push({ key: 'conta', label: `Conta: ${name}`, remove: dropQuery('conta') })
+    chips.push({ key: 'conta', label: `Conta: ${name}` })
   }
   if (statusFilter.value) {
-    chips.push({ key: 'situacao', label: STATUS_OPTIONS.find((option) => option.value === statusFilter.value)!.label, remove: dropQuery('situacao') })
+    chips.push({ key: 'situacao', label: STATUS_OPTIONS.find((option) => option.value === statusFilter.value)!.label })
   }
   if (categoryFilter.value !== undefined) {
     const name = categories.value.find((category) => category.id === categoryFilter.value)?.name ?? `Categoria ${categoryFilter.value}`
-    chips.push({ key: 'categoria', label: `Categoria: ${name}`, remove: dropQuery('categoria') })
+    chips.push({ key: 'categoria', label: `Categoria: ${name}` })
   }
-  if (searchTerm.value) chips.push({ key: 'busca', label: `Busca: ${searchTerm.value}`, remove: clearSearch })
+  if (searchTerm.value) chips.push({ key: 'busca', label: `Busca: ${searchTerm.value}` })
   return chips
 })
 
@@ -272,7 +271,11 @@ function clearSearch() {
   searchDraft.value = ''
 }
 function clearFilters() {
-  clearSearch()
+  // Limpa a busca junto com a troca de rota: separadas, seriam duas consultas.
+  const stop = router.afterEach(() => {
+    stop()
+    clearSearch()
+  })
   updateQuery({ tipo: undefined, conta: undefined, situacao: undefined, categoria: undefined })
 }
 

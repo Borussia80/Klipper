@@ -5,5 +5,5 @@
 # See the ActiveSupport::ParameterFilter documentation for supported notations and behaviors.
 Rails.application.config.filter_parameters += [
   :passw, :email, :secret, :token, :_key, :crypt, :salt, :certificate, :otp, :ssn, :cvv, :cvc,
-  /\Aq\z/ # termo da busca de lançamentos: é texto de lançamento (UX-09)
+  /\Aq\z/ # busca de abas com o frontend antigo; o atual usa o cabeçalho X-Search
 ]
