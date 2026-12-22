@@ -1,6 +1,6 @@
 # Roadmap de Redesign Visual — Klipper
 
-> **Consulta histórica:** o acompanhamento consolidado está em [ROADMAP.md](../../ROADMAP.md). Status e prioridades deste documento refletem a data da análise; confirme no código antes de executar.
+> **Arquivo histórico — não usar como fila de execução ou status vigente.** Consulte o [roadmap único](../../ROADMAP.md) e o [catálogo do workflow](../history/WORKFLOW.md). Status e prioridades refletem a data da análise; confirme no código antes de executar.
 
 **Gerado em:** 2026-07-10
 **Status (aferido em 2026-09-15):** Fatias 0, 1 e 2 **concluídas**; Fatia 3 **concluída

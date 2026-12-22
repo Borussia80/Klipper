@@ -1,5 +1,8 @@
 # Ghostfolio — relatório ação → reação
 
+> **Arquivo histórico — não usar como fila de execução ou status vigente.** Consulte o [roadmap único](../../../ROADMAP.md) e o [catálogo do workflow](../../history/WORKFLOW.md). Evidências, limitações e decisões originais foram preservadas.
+
+
 - Licença / classe (12): AGPL-3.0 · caixa-preta; contexto histórico marcado como *dirty* limitado somente para ambiente
 - Versão ou commit: imagem local em execução; código não consultado nesta sessão
 - Ambiente: servidor local isolado, porta 4103, dados sintéticos descartáveis

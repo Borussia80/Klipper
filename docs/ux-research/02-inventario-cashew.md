@@ -1,5 +1,8 @@
 # 02 — Inventário: Cashew
 
+> **Arquivo histórico — não usar como fila de execução ou status vigente.** Consulte o [roadmap único](../../ROADMAP.md) e o [catálogo do workflow](../history/WORKFLOW.md). Evidências, limitações e decisões originais foram preservadas.
+
+
 **Licença:** GPL-3.0 → **sala limpa.** Nada de código Dart, assets ou estrutura do repositório.
 **Papel no Klipper:** fluxos mobile — lançamento rápido, navegação inferior, orçamento com limite por categoria,
 gestos. **Interações sim, paleta colorida não.**

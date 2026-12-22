@@ -24,7 +24,7 @@ Avalie:
 - **Dado inventado na UI**: procure especificamente por valores hardcoded que
   parecem financeiros (strings tipo "R$", percentuais fixos) fora de fixture
   de teste — é exatamente o padrão do bug histórico já corrigido em
-  `investimentos.vue` (`PortfolioValueChip`, ver `ROADMAP_KLIPPER_WEALTH_OS.md`
+  `investimentos.vue` (`PortfolioValueChip`, ver registro histórico em `ROADMAP_KLIPPER_WEALTH_OS.md`
   seção "Bugs conhecidos"). Se encontrar recorrência do padrão, marque
   `severity: critical`.
 - **Regras fiscais** (IRPF, categorização fixo/variável/cartão): mudança de
@@ -39,9 +39,9 @@ Avalie:
   seus specs em `apps/klipper-api/spec/`.
 - `apps/klipper-web/composables/use*Kpis.ts` (`useAccountsKpis.ts`,
   `useBudgetKpis.ts`) e seus testes em `__tests__/`.
-- `ROADMAP.md` — prioridades e acompanhamento; `ROADMAP_KLIPPER_WEALTH_OS.md` — lacunas e bugs financeiros já mapeados
-  manualmente; não repita como "novo" o que já está lá como pendência
-  conhecida, mas confira se o status descrito ainda bate com o código atual.
+- `ROADMAP.md` — única fonte de prioridades; `docs/history/WORKFLOW.md` e
+  `reports/registry/findings.json` — evidências e IDs anteriores. Revalide no
+  código atual e não duplique achados equivalentes.
 
 ## Saída
 

@@ -91,9 +91,11 @@ própria execução, no path indicado pela variável de ambiente `OUTPUT_PATH`.
 
 ## Domínio do projeto (contexto obrigatório)
 
-O Klipper é um Wealth OS pessoal (Nuxt 4 + Rails 8 + PostgreSQL). A "Regra de
+O Klipper é um Wealth OS pessoal (Nuxt 3 + Rails 8 + PostgreSQL). A "Regra de
 Ouro do Agente" do projeto (`CLAUDE.md` raiz) é: **matemática ancora —
 narrativa sem evidência não altera decisão; código sem teste não entra.**
 Trate qualquer violação dessa regra (cálculo financeiro sem teste, saldo
 inconsistente, dado de investimento/patrimônio inventado na UI) como
 `severity: critical` por padrão, independente da seção.
+
+O `ROADMAP.md` é a única fonte de prioridade operacional; `docs/history/WORKFLOW.md` cataloga fontes antigas. Relatórios são evidências, e `reports/registry/findings.json` registra achados; nenhum deles é uma fila concorrente. Revalide achados históricos no código analisado antes de atribuir status.

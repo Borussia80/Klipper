@@ -1,5 +1,8 @@
 # 08 — Revisão UI/UX alfa
 
+> **Arquivo histórico — não usar como fila de execução ou status vigente.** Consulte o [roadmap único](../../ROADMAP.md) e o [catálogo do workflow](../history/WORKFLOW.md). Evidências, limitações e decisões originais foram preservadas.
+
+
 ## Resumo
 
 1. O ciclo brasileiro de importar e revisar antes de gravar é uma vantagem concreta do Klipper; deduplicação ainda é requisito a validar, não uma capacidade comprovada.

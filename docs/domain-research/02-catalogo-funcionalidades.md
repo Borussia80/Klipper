@@ -1,5 +1,8 @@
 # 02 — Catálogo de funcionalidades
 
+> **Arquivo histórico — não usar como fila de execução ou status vigente.** Consulte o [roadmap único](../../ROADMAP.md) e o [catálogo do workflow](../history/WORKFLOW.md). Evidências, limitações e decisões originais foram preservadas.
+
+
 Legenda da situação: **existe** · **parcial** · **não existe**. Prioridade: **essencial** (sem ela os números do app
 estão errados ou o uso brasileiro básico não fecha) · **importante** (muda decisão, mas o app é correto sem ela) ·
 **desejável**.

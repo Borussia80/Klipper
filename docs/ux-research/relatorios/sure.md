@@ -1,5 +1,8 @@
 # Sure — relatório ação → reação
 
+> **Arquivo histórico — não usar como fila de execução ou status vigente.** Consulte o [roadmap único](../../../ROADMAP.md) e o [catálogo do workflow](../../history/WORKFLOW.md). Evidências, limitações e decisões originais foram preservadas.
+
+
 - Licença / classe (12): AGPL-3.0 · UX observável / caixa-preta
 - Versão ou commit: imagem local em execução; código não consultado
 - Ambiente: container local isolado, porta 4100, dados sintéticos descartáveis

@@ -1,5 +1,8 @@
 # 10 — Relatório de implementação: padrões observados e decisões para o Klipper
 
+> **Arquivo histórico — não usar como fila de execução ou status vigente.** Consulte o [roadmap único](../../ROADMAP.md) e o [catálogo do workflow](../history/WORKFLOW.md). Evidências, limitações e decisões originais foram preservadas.
+
+
 **Status:** primeiro ciclo de observação ao vivo; insuficiente para encerrar decisões de produto — 2026-10-20
 **Escopo:** categorias, entrada rápida, painel, contas e orçamento.
 **Base factual:** `09-observacao-ao-vivo.md`. Este documento transforma evidência em proposta própria; não reproduz interface, código, assets ou textos das referências.

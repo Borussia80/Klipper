@@ -1,6 +1,6 @@
 # 05 — Plano de implementação do domínio
 
-> **Acompanhamento consolidado:** use [ROADMAP.md](../../ROADMAP.md) para prioridades e estado; este documento preserva as regras, dependências e critérios detalhados.
+> **Referência de requisitos e dependências — não é um roadmap independente.** Prioridades e estados operacionais estão exclusivamente no [ROADMAP.md](../../ROADMAP.md). Regras aprovadas, critérios, decisões e sequência de dependências deste documento permanecem aplicáveis. Estados e datas originais são históricos; ver [catálogo](../history/WORKFLOW.md).
 
 Regras de sempre:
 - **Spec antes do código.** Código sem teste não entra.

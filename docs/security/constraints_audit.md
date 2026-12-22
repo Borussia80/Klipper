@@ -1,5 +1,8 @@
 # Auditoria de Constraints Multi-Tenant — Klipper
 
+> **Arquivo histórico — não usar como fila de execução ou status vigente.** Consulte o [roadmap único](../../ROADMAP.md) e o [catálogo do workflow](../history/WORKFLOW.md). Evidências, limitações e decisões originais foram preservadas.
+
+
 **Data:** 2026-06-14 · **Fase:** 0.5
 **Escopo:** PRIMARY KEY, FOREIGN KEY, UNIQUE, INDEX nas 10 tabelas financeiras.
 **Objetivo:** garantir que toda unicidade/relacionamento respeite o limite por usuário.

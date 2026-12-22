@@ -1,5 +1,8 @@
 # Especificação funcional clean-room — núcleo financeiro do Klipper
 
+> **Referência complementar:** a [v2](klipper_financial_cleanroom_spec_v2.md) prevalece nas regras que altera; os demais requisitos da v1 continuam normativos. A prioridade de execução está no [roadmap único](../../ROADMAP.md).
+
+
 **Destinatário:** equipe/agente implementador sem acesso ao Sure ou ao relatório forense.  
 **Objetivo:** implementar comportamento financeiro independente no Rails/Nuxt do Klipper.
 

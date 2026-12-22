@@ -1,5 +1,8 @@
 # Kontto — relatório ação → reação
 
+> **Arquivo histórico — não usar como fila de execução ou status vigente.** Consulte o [roadmap único](../../../ROADMAP.md) e o [catálogo do workflow](../../history/WORKFLOW.md). Evidências, limitações e decisões originais foram preservadas.
+
+
 - Licença / classe (12): bloqueado: não consultada; sem execução.
 - Versão ou commit: bloqueado: não consultado.
 - Ambiente: app Android; requer aparelho Android.

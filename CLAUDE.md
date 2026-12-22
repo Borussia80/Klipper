@@ -26,7 +26,8 @@ apps/
 | Se a tarefa envolve… | Carregue |
 |---|---|
 | Novo arquivo ou novo teste | `CLAUDE-process.md` |
-| Planejamento, próxima tarefa ou estado de uma trilha | `ROADMAP.md` e as fontes específicas indicadas nele |
+| Planejamento, próxima tarefa ou estado de uma trilha | `ROADMAP.md` — única fonte de prioridades; specs/ADRs para requisitos |
+| Backlogs anteriores, histórico de auditoria e PRs | `docs/history/WORKFLOW.md` — catálogo histórico, não fila |
 
 ---
 

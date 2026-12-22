@@ -1,5 +1,8 @@
 # 09 — Observação ao vivo: referências de UX/UI
 
+> **Arquivo histórico — não usar como fila de execução ou status vigente.** Consulte o [roadmap único](../../ROADMAP.md) e o [catálogo do workflow](../history/WORKFLOW.md). Evidências, limitações e decisões originais foram preservadas.
+
+
 **Início da sessão:** 2026-10-19
 **Método:** instâncias isoladas, dados sintéticos, observação via navegador.
 **Regra de sala limpa:** Sure (AGPL-3.0) e Cashew (GPL-3.0) são observados somente como produtos em execução. Nenhum código, CSS, template ou asset desses projetos é consultado ou reutilizado no Klipper.

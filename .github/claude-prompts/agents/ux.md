@@ -12,7 +12,7 @@ tracker).
 
 Avalie:
 - **Funcionalidades órfãs**: rotas/páginas em `apps/klipper-web/pages/` sem
-  link de navegação apontando pra elas (ex: já documentado em
+  link de navegação apontando pra elas (ex: documentado historicamente em
   `ROADMAP_KLIPPER_WEALTH_OS.md` que `/configuracoes` não tem link — confira
   se ainda é verdade, e procure outras).
 - **Features sem teste**: componente/composable com uso real na UI mas sem
@@ -21,7 +21,7 @@ Avalie:
   nenhum, componente registrado mas não referenciado em nenhuma página.
 - **Inconsistências de UX**: mesmo conceito (ex: estado vazio, erro de
   carregamento) tratado de formas diferentes em páginas diferentes; padrão
-  visual (direção náutica, spec em `docs/design/klipper_mockup.html`)
+  visual (direção náutica, mockup histórico em `docs/design/klipper_mockup.html`; conferir tokens e código atuais)
   aplicado parcialmente.
 - **Complexidade desnecessária**: fluxo com mais passos do que o necessário
   pra completar uma tarefa comum (ex: onboarding, import de extrato).
@@ -34,9 +34,9 @@ Avalie:
 
 - `apps/klipper-web/pages/`, `apps/klipper-web/layouts/`,
   `apps/klipper-web/components/ui/`.
-- `ROADMAP.md` — prioridades e acompanhamento; `ROADMAP_KLIPPER_WEALTH_OS.md` — não repita como novo o que já está
-  documentado como "Fora de escopo" ou pendência conhecida; confira se o
-  status ainda bate.
+- `ROADMAP.md` — única fonte de prioridades; `docs/history/WORKFLOW.md` e
+  `reports/registry/findings.json` — evidências e IDs anteriores. Revalide no
+  código atual e não duplique achados equivalentes.
 
 ## Saída
 

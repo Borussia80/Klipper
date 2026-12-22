@@ -1,5 +1,8 @@
 # 02 — Inventário: Sure (fork comunitário do Maybe Finance)
 
+> **Arquivo histórico — não usar como fila de execução ou status vigente.** Consulte o [roadmap único](../../ROADMAP.md) e o [catálogo do workflow](../history/WORKFLOW.md). Evidências, limitações e decisões originais foram preservadas.
+
+
 **Licença:** AGPL-3.0 → **sala limpa.** Nada de código, CSS, templates ou estrutura de arquivos.
 **Papel no Klipper:** linguagem visual de telas desktop (patrimônio, contas, gráficos de saldo, sobriedade).
 

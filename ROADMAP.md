@@ -1,82 +1,108 @@
-# Roadmap consolidado — Klipper
+# Klipper — Roadmap
 
-Ponto único para escolher a próxima frente e acompanhar seu estado. Criado em 2026-10-30 a partir dos planos existentes; status históricos não são comprovação de que o código atual satisfaz todos os critérios. As specs, auditorias, ADRs e decisões originais continuam disponíveis e não devem ser descartadas.
+**Referência de consolidação:** 22/12/2026 · `main` [`2c3fb34`](https://github.com/Borussia80/Klipper/commit/2c3fb345121e68279cf563bb28f98712fa723da2).
 
-## Como usar
+Este é o **único roadmap operacional** do monorepo. [README](README.md) apresenta o projeto; [histórico do workflow](docs/history/WORKFLOW.md) cataloga os planos substituídos, auditorias, registros de achados e PRs. Specs, ADRs e protocolos continuam normativos em seus respectivos escopos.
 
-- Atualizar aqui o estado e a evidência de cada frente ao encerrá-la; manter requisitos e decisões detalhados nas fontes vinculadas. Não iniciar duas fontes concorrentes de prioridade.
-- Estado: **pendente**, **parcial**, **concluído com evidência** ou **a verificar**. Ausência de evidência é “a verificar”, não “concluído”.
-- Uma fatia por PR, TDD e critérios de aceite; aguardar CI do PR e da main. Código e regras financeiras prevalecem sobre descrições visuais antigas. A ordem e as regras de domínio aprovadas estão no [plano de domínio](docs/domain-research/05-plano-implementacao.md) e nas suas specs.
-- Respeitar [processo](CLAUDE-process.md), [sala limpa e licenças](docs/domain-research/05-plano-implementacao.md#política-de-código-de-terceiros-2026-10-17) e decisões de produto. Antes de implementar uma tarefa, conferir estado no código e em PRs.
+## Sequência de execução
 
-## Ordem de execução
+Uma demanda por PR, conforme [processo](CLAUDE-process.md). Antes de implementar, conferir o código e a CI de `main`; aproveitar o existente e só produzir código quando necessário. Concluir o PR atual antes de abrir o próximo.
 
-| Ordem | Frente | Estado inicial | Dependência e evidência exigida | Fonte |
-|---|---|---|---|---|
-| 0 | CI Ruby e referência do alfa | CI verde na main; #189 e #201 integrados | CI comprovado: workflow `CI` com `success` em `a05ef68` (merge #220, 2026-11-10). Falta executar jornada sintética em desktop, 390 px e teclado. | [Plano UX — etapa 0](docs/ux-research/06-plano-implementacao.md#0-referência-e-preparação) |
-| 1 | Navegação e lançamento manual | Parcial; aceite a verificar; “+” mobile em #191, proteção de rascunho em #193 e fatia mobile 1 (alvos de 44 px, Salvar fixo no rodapé, “Mais” como diálogo) com evidência na [matriz 11](docs/ux-research/11-matriz-de-avaliacao.md#evidência-no-klipper) | Validar categoria e contratos existentes; concluir estados, desfazer e as fatias mobile 2 (gestos dentro da tela, nunca nas bordas do sistema) e 3 (revisão por tela). Pendente: rodar `npm run test:mobile` no CI e validar no aparelho. | [Etapa 1](docs/ux-research/06-plano-implementacao.md#1-navegação-e-lançamento--fatia-2), [spec](docs/ux-research/05-specs/02-lancamento-rapido.md) |
-| 2 | Movimento | Parcial; núcleo financeiro D1–D3 integrado em #181 | Conferir filtros, contexto, lista mobile e ações em lote transacionais no fluxo real. O #203 resolveu a dupla contagem histórica C-4; bloquear lançamento manual anterior à abertura e alertar na importação continuam pendentes. | [Etapa 2](docs/ux-research/06-plano-implementacao.md#2-movimento--fatia-4), [spec](docs/ux-research/05-specs/03-transacoes.md) |
-| 3 | Detalhe de conta | Parcial; rota e histórico corrigidos em #203; aceite a verificar | Validar D1 e D2, saldo explicável e contrato real de histórico. Cartão depende de D4. | [Etapa 3](docs/ux-research/06-plano-implementacao.md#3-detalhe-de-conta--fatia-4-dependente-de-d1d2), [spec](docs/ux-research/05-specs/04-contas.md) |
-| 4 | Painel | Parcial; aceite a verificar | Saldo/patrimônio corretos; D4 para vencimento de cartão. Dados reais e falhas isoladas. | [Etapa 4](docs/ux-research/06-plano-implementacao.md#4-painel--fatia-3-conforme-dependências-de-domínio), [spec](docs/ux-research/05-specs/01-painel.md) |
-| 5 | Liberação alfa | Pendente de comprovação | Jornada integrada, exportação, segurança operacional e restauração de backup. Apenas lançamentos manuais no alfa D1–D3. | [Operação segura](docs/alpha/01-operacao-segura.md) |
+| Ordem | Entrega | Estado na referência | Critério de encerramento |
+|---|---|---|---|
+| 1 | Consolidação documental ([#275](https://github.com/Borussia80/Klipper/pull/275)) | Fecha com merge e CI da main | Uma fonte de prioridade, arquivos históricos identificados e catálogos sem perda de proveniência; CI e aprovação antes do merge. |
+| 2 | UX-10 — rastreabilidade das importações | Pendente | Comprovar vinculação da origem e do lote de cada lançamento; avaliar FIN-008 e reaproveitar persistência antes de propor migração. |
+| 3 | PR 10 — UX-12, UX-16, PERF-10 | A verificar | Componentes só diante de duplicação concreta, alternativa acessível aos gráficos, medição de assets/PWA. Encerrar sem código quando a evidência justificar. |
+| 4 | Documentação e design system | Direção visual aprovada; produção pendente | README de apresentação, arquitetura real, tokens e estados documentados a partir do código; sem reintroduzir roadmaps paralelos. |
+| 5 | Migração Nuxt 4 | Prioritária após a trilha de auditoria; PR próprio | Confirmar escopo de cada app e compatibilidades, lockfiles, testes, build, PWA, proxy e deploy. #215 foi encerrado sem merge; #212 é proposta separada do institucional. |
+| 6 | Jornada integrada e operação segura | Aceite ainda não comprovado | Desktop, mobile real, teclado, acessibilidade, isolamento entre usuários, lançamento/contas/painel/exportação, backup e restauração. |
+| 7 | Evolução financeira e de produto | Reconciliar com código | Respeitar dependências e critérios de domínio abaixo; autorização de produto antes de ampliar escopo. |
 
-A ordem de UX acima não antecipa regras de domínio: a decisão aprovada é D1 antes de D0; os demais incrementos seguem dependências do [plano de domínio](docs/domain-research/05-plano-implementacao.md#sprints). O documento UX preserva um aviso histórico de bloqueio das Fatias 3–7; consulte as dependências específicas aprovadas no plano de domínio antes de abrir cada fatia, sem assumir que a aprovação do plano significa implementação concluída.
+**Medições e triagem:** PERF-06/11/12/14 e a reconciliação dos achados automáticos devem ocorrer com dados sintéticos e ambiente apropriado. Não iniciar PR especulativo. Risco financeiro ou de segurança confirmado tem precedência sobre a sequência; registrar evidência e reordenar aqui, sem abrir uma fila concorrente.
 
-## Auditoria objetiva — 2026-11-02, atualizada em 2026-11-10
+## Auditoria UX/UI e performance de dezembro
 
-As linhas de MCP descrevem a sessão de 2026-11-02; as de checkout, sequência e CI foram reconferidas em 2026-11-10.
+**22/30 integrados** (13 UX + 9 PERF); integração não equivale a homologação integral. O PR 9d (#273) foi integrado em 22/12/2026, complementa UX-09 e não aumenta a contagem. Evidências de entrega relatadas nos PRs:
 
-| Verificação | Evidência observada | Estado |
-|---|---|---|
-| MCP ai-memory | Ferramentas disponíveis nesta sessão; `memory_recent` e `memory_status` responderam para este projeto (59 páginas vigentes, 52 sessões, 19.363 observações). | Conexão real confirmada. |
-| MCP Serena | Configuração local encontrada em `~/.codex/config.toml` e memórias do projeto em `.serena/memories/`; nenhuma ferramenta Serena foi carregada nesta sessão, portanto não foi possível confirmar conexão real aqui. | Configurado localmente; conexão nesta sessão não confirmada. |
-| MCP GitHub | Consultas de PR e status de commit responderam; #181 e #203 constam como merged. | Conexão real confirmada. |
-| MCPs para validação UX | Os relatórios de Actual, Cashew e Firefly registram Playwright MCP e navegador manual indisponíveis e axe não executado. Nenhum Playwright MCP foi carregado nesta sessão. | Bloqueio de instrumentação; não confundir com falha do produto. |
-| Checkout / `main` | Checkout disponível em `11.01-Klipper`, branch `main` alinhada a `origin/main`, commit `a05ef68` (merge #220) em 2026-11-10. | Referência local confirmada. |
-| PR #181 e sequência | #181 integrou o núcleo financeiro D1–D3 em 2026-10-29. Depois entraram o plano UX (#26f59f9), #189 (Ruby CI), #190 (roadmap consolidado), #191 (navegação mobile), #193 (rascunho), #194–195 (processo/CI de docs), #198 (backup), #200 (benchmark UX), #201 (CI main) e #203 (C-4, rota/histórico e rótulos). Após a auditoria: #206 (acesso pelo celular — API na mesma origem e ícones do PWA), #216 (Rails 8.1.4.1, GHSA-5957), #219 (`RAILS_ALLOWED_HOSTS` com os hosts do front repassados pelo proxy) e #220 (passo “Criar o primeiro orçamento”). | Histórico conferido no primeiro pai de `main`. |
-| Estado posterior de C-4 | #203 corrige saldo e histórico para ignorar lançamentos anteriores à abertura e inclui auditoria somente leitura para avaliar abertura migrada. Recusa de lançamento manual retroativo e aviso na importação seguem fora do escopo entregue. | Correção parcial concluída; pendência explícita. |
-| CI atual | `gh run list --branch main`: workflow `CI` com `success` em `a05ef68` (2026-11-10). O endpoint de *commit status* só mostra Vercel porque o Actions publica *check runs*, não status. No mesmo commit, o relatório de auditoria automático falhou no agente `architecture` (run `42755601409`), sem relação com o código. O backup agendado de produção continua falhando todo dia (última execução em 2026-11-09) com `Configuração de backup ausente: DATABASE_URL`. | CI confirmado; backup de produção sem configuração. |
+| PR integrado | IDs |
+|---|---|
+| [#252](https://github.com/Borussia80/Klipper/pull/252) | UX-03, 08, 13, 14 |
+| [#253](https://github.com/Borussia80/Klipper/pull/253) | PERF-04, 13 |
+| [#254](https://github.com/Borussia80/Klipper/pull/254) | UX-01, 02, 06 |
+| [#255](https://github.com/Borussia80/Klipper/pull/255) | UX-04, 05, 15 |
+| [#256](https://github.com/Borussia80/Klipper/pull/256) | PERF-01 |
+| [#258](https://github.com/Borussia80/Klipper/pull/258) | PERF-02, 05 |
+| [#262](https://github.com/Borussia80/Klipper/pull/262) | PERF-03, 07, 09 |
+| [#265](https://github.com/Borussia80/Klipper/pull/265) | PERF-08 |
+| [#267](https://github.com/Borussia80/Klipper/pull/267) | UX-07, 11 |
+| [#269](https://github.com/Borussia80/Klipper/pull/269), [#271](https://github.com/Borussia80/Klipper/pull/271), [#273](https://github.com/Borussia80/Klipper/pull/273) | UX-09 |
 
-**Prioridade nova (Roberto, 2026-11-02): o Klipper funcionando no celular, o quanto antes, para uso durante uma viagem.** Passa à frente de todas as frentes abaixo. O alinhamento detalhado foi feito com o Codex numa tarefa na nuvem (`01a18bef-…`) que não está no repositório. O acesso pelo celular entrou no #206 e os hosts do proxy no #219; falta comprovar o uso no aparelho com a API de produção.
+| ID restante | Próxima análise / evidência |
+|---|---|
+| UX-10 | Rastreabilidade de importações (ordem 2). |
+| UX-12 | Duplicação real de componentes/estados (ordem 3). |
+| UX-16 | Acessibilidade dos gráficos e alternativa tabular (ordem 3). |
+| PERF-06 | Parcial: agregação SQL existente; medir consultas por conta. |
+| PERF-10 | Medir assets/PWA (ordem 3). |
+| PERF-11 | Medir custo de auditoria nos relatórios em Postgres. |
+| PERF-12 | EXPLAIN e volume realista antes de criar índices. |
+| PERF-14 | Baseline de produção, sem dados financeiros identificáveis. |
 
-**Ordem anterior do roadmap, agora abaixo da prioridade mobile:** (0) CI em `main` já comprovado; (1) concluir jornada UX com Playwright/navegador e axe disponíveis; (2) validar movimento e detalhe de conta ponta a ponta; (3) então avançar painel e liberação alfa, incluindo segurança operacional/restauração. Manter o bloqueio retroativo C-4 visível até existir decisão de produto e critério de aceite para escrita/importação. Não há evidência nesta auditoria para mudar a ordem aprovada do domínio ou declarar liberação do alfa.
+A atualização de dependências [#260](https://github.com/Borussia80/Klipper/pull/260) substituiu #209 (`ipx` 4.1.0); não é um dos 30 itens. Evidência informada para #271: 602 testes Vitest, RSpec e CI obrigatória verdes; deploy frontend Vercel e backend Render. A CI de aplicação não valida automaticamente a geração dos relatórios de auditoria.
 
-## Domínio e produto — mapa de trabalho
+### Privacidade da busca — acompanhamento após #273
 
-Cada status abaixo deve ser reconciliado com código, testes e decisões antes de planejamento. O código existente pode ser parcial; nomes de serviços em specs não garantem sua existência.
+O termo passou ao cabeçalho `X-Search`, com validação e filtro de logs Rails; a URL não carrega mais o termo. O PR registrou 606 testes Vitest, validação do proxy em build de produção com API simulada e CI verde; os deployments foram informados como concluídos. Permanecem riscos residuais: logs internos de Vercel, Render e Cloudflare podem registrar o cabeçalho; logs SQL do PostgreSQL podem conter o termo escapado; URLs antigas do #271 podem persistir até expirar a retenção. A publicação separada do frontend/backend admite janela transitória de filtro ignorado pela API.
 
-| Frente | Escopo e vínculo | Estado |
-|---|---|---|
-| D0–D3 | Fundamentos, contabilidade de receitas/despesas, saldo/conferência e transferência/estorno. D1 antes de D0. | Parcial; verificar por critério. |
-| D4 | Ciclo de cartão, vencimento, fatura e parcelas. | A verificar; dependência para alertas de cartão. |
-| D5 | Importação, conciliação, idempotência, mapeamento e desfazer. Há CSV/PDF existente; não presumir cumprimento integral das novas specs. | Parcial; fora do alfa manual. |
-| D6–D8 | Recorrências, regras e aprendizado, orçamento e ritmo. | A verificar; ver specs e ordem do domínio. |
-| Patrimônio | Posições, preço de mercado, desempenho, projeção e runway dependem dos contratos e dados confiáveis. Módulo P depois de D1–D8 e dos cenários P0 aprovados. | Planejado / a verificar. |
-| Kakebo | Ciclo mensal e resumo por pilar, começando pela persistência no backend. | Especificado, pendente segundo [spec](docs/KAKEBO.md) e [roadmap histórico](ROADMAP_KLIPPER_WEALTH_OS.md#feature-de-produto--método-kakebo). |
-| Domínios financeiros | Cinco domínios (Budget, Cash Flow, Debt, Planning, Wealth); orçamento continua em modo limite, sem envelope. | Proposto em [ADR 007](docs/adrs/proposed/ADR-2026-11-19-007.md); decisões Q-A a Q-D registradas. |
-| Recursos livres (C-17) | Saldo líquido menos provisões, reservas de fatura e faturas fechadas não quitadas. Depende de D2 e D4. | Especificado na [spec 02](docs/domain-research/03-specs/02-contas-saldos-patrimonio.md#recursos-livres); pendente. |
-| Provisionamento voluntário | Reservar dinheiro existente para uma finalidade, sem despesa nem transferência. Depende de C-17 e D4. | Especificado na [spec 21](docs/domain-research/03-specs/21-provisionamento-voluntario.md); pendente. |
-| Comprometimento da receita futura | Indicadores de dívida e renda por mês e simulação de compra parcelada. Depende de D4, specs 05, 19 e 21. | Especificado na [spec 22](docs/domain-research/03-specs/22-comprometimento-da-receita-futura.md); pendente. |
+**Aceite operacional pendente:** executar busca autenticada em produção com marcador fictício único (sem dados pessoais), conferir logs acessíveis e políticas de retenção, registrar superfícies não verificáveis. Não declarar ausência de exposição sem evidência; se houver vazamento comprovado, priorizar correção mínima. Não recontar UX-09.
 
-Detalhes, critérios e decisões: [D0–D8 e módulo P](docs/domain-research/05-plano-implementacao.md#sprints), [specs de domínio](docs/domain-research/03-specs/), [fronteira patrimonial](docs/domain-research/03-specs/20-fronteira-do-nucleo-e-modulo-patrimonio.md) e [Kakebo](docs/KAKEBO.md).
+## Domínio, operação e produto
 
-## Transversais e dívida
+Status anteriores são hipóteses a reconciliar, não uma declaração de conformidade. As dependências aprovadas permanecem no [plano de domínio](docs/domain-research/05-plano-implementacao.md) e nas [specs](docs/domain-research/03-specs/). D1 precede D0; módulo P somente após D1–D8 e os cenários P0. O plano de UX preserva os [critérios das jornadas](docs/ux-research/06-plano-implementacao.md), subordinados ao domínio.
 
-| Área | Próxima ação | Origem |
-|---|---|---|
-| Segurança e operação | Conferir isolamento por usuário, recuperação, backup, monitoramento e pendências das auditorias antes de liberar participantes. | [Alfa seguro](docs/alpha/01-operacao-segura.md), [auditorias](docs/security/), [backlog histórico](ROADMAP_KLIPPER_WEALTH_OS.md#backlog-priorizado-de-execução-produto--segurança-auditorias-2026-07-27-a-2026-07-29) |
-| Acessibilidade e UX | Revisar contraste, foco, estados de tela, mobile por tarefa e invalidação após alterações; verificar quais itens UX-R1–R7 ainda se aplicam. | [Revisão UX-R](ROADMAP_KLIPPER_WEALTH_OS.md#revisão-de-uxproduto--2026-09-16-7-pontos), [matriz UX](docs/ux-research/11-matriz-de-avaliacao.md) |
-| Arquitetura, privacidade e performance | Reconciliar C1–C3, A1–A6, M1–M6 e B1–B3 com o código; atenção a sessão, fila offline, importação assíncrona e auditoria de exportação. Não presumir que itens listados no plano de setembro estão abertos ou concluídos. | [Auditoria de setembro](PLANO_EXECUCAO_KLIPPER_2026-09-14.md) |
-| Design | Preservar direção náutica e verificar telas/tokens e estados contra o produto atual; não tratar o mockup histórico como substituto de regras financeiras ou specs atuais. | [Redesign histórico](docs/design/ROADMAP_REDESIGN_KLIPPER.md), [tokens](docs/ux-research/04-design-tokens.md) |
-| Pesquisa UX | Ciclos e critérios de acessibilidade/integração ainda precisam de evidência no Klipper. | [Matriz](docs/ux-research/11-matriz-de-avaliacao.md), [observação](docs/ux-research/09-observacao-ao-vivo.md) |
+| Frente | Situação / evidência necessária |
+|---|---|
+| D0–D3 | Núcleo financeiro integrado parcialmente (#181); verificar saldo, correção, transferência e estorno. C-4: validar recusa de lançamento manual anterior à abertura e aviso de importação (saldo/histórico corrigidos no #203). |
+| D4 | Cartão, fatura, vencimento, parcelas; verificar critérios e dependências de painel. |
+| D5 | Importação e conciliação: CSV/PDF existentes; validar idempotência, mapeamento e desfazer; relacionar UX-10. |
+| D6–D8 | Recorrência, regras de categorização e orçamento/ritmo; verificar implementação. |
+| Módulo P | Patrimônio, preço, desempenho e projeção; após D1–D8. |
+| Kakebo | [Spec](docs/KAKEBO.md); persistência do ciclo mensal a verificar. |
+| Domínios financeiros | [ADR 007](docs/adrs/proposed/ADR-2026-11-19-007.md), proposta; orçamento em modo limite. |
+| C-17 | [Recursos livres](docs/domain-research/03-specs/02-contas-saldos-patrimonio.md), depende de D2/D4. |
+| Provisionamento | [Spec 21](docs/domain-research/03-specs/21-provisionamento-voluntario.md), depende de C-17/D4. |
+| Receita futura | [Spec 22](docs/domain-research/03-specs/22-comprometimento-da-receita-futura.md), depende de D4 e specs 05/19/21. |
+| Operação segura | [Alfa](docs/alpha/01-operacao-segura.md) e [acesso mobile](docs/alpha/03-acesso-mobile.md): não declarar liberação sem validação no aparelho e restauração comprovada. A falha de configuração de backup de novembro é evidência histórica, não estado atual confirmado. |
+| Dívida e segurança | Reconciliar IDs históricos e `reports/registry/findings.json` com o código/PRs atualizados; deduplicar por causa, registrar resolução com evidência. |
 
-## Fontes e precedência
+## Reconciliação de demandas herdadas
 
-1. Decisões explícitas posteriores do usuário e ADRs aplicáveis.
-2. Para regras e sequência financeira: plano e specs de domínio; para execução das jornadas: plano UX, subordinado ao domínio. Não alterar decisões aprovadas por mera consolidação.
-3. Este arquivo acompanha prioridades e evidências; requisitos detalhados permanecem nas specs. Atualizar ambos quando uma decisão mudar.
-4. [Roadmap de produto e segurança](ROADMAP_KLIPPER_WEALTH_OS.md), [plano de setembro](PLANO_EXECUCAO_KLIPPER_2026-09-14.md) e [redesign](docs/design/ROADMAP_REDESIGN_KLIPPER.md) preservam histórico, achados, critérios e decisões; datas e status ali podem estar defasados. Não apagar IDs sem mapear cada um.
+As seguintes verificações migram para as frentes acima, sem duplicar IDs nem presumir que achados antigos ainda existem. Não iniciar uma frente adicional só por constar nesta tabela.
 
-## Fora do escopo atual
+| IDs de origem | Destino e critério de revalidação |
+|---|---|
+| UX-R1/R4 | PR 10 (UX-12): verificar duplicação e estados carregando/vazio/erro/sessão/offline; nenhuma ausência de dado apresentada como zero. |
+| UX-R2/R6 | Homologação (ordem 6): contraste sobre fundo real, débito/crédito sem depender de cor, labels, erro anunciado e retorno de foco de modal; apresentar evidência e corrigir apenas falhas reproduzíveis. |
+| UX-R3 | Integrado historicamente: rótulos Entradas/Saídas; conferir regressão na jornada. |
+| UX-R5 | Homologação: tarefa completa em 320/375/414 px e aparelho real (criar, editar, excluir em lote, importar/confirmar PDF, navegar relatórios), inclusive teclado virtual. |
+| UX-R7 | Homologação: confirmar invalidação após mutação e consistência entre telas do mesmo recurso; sem abstração nova sem falha. |
+| UR-1/2/5 | Entregas históricas #109/#111/#113: conferir mês vazio com histórico, exigência de conta de importação e ações rápidas na jornada; UR-2 também integra aceite de UX-10. |
+| UR-3 | D5/D7: medir acerto de categorização com amostra sintética representativa, definir meta antes de mudar regras locais; não adotar ML por hipótese. |
+| UR-4/6 | Homologação do cadastro: confirmação e próximo passo real, sessão e progresso baseados nos dados; #267 corrigiu promessas do onboarding. Revalidar rotas antes de propor remoções. |
+| UR-7 | D4: manter cartão como conta e conferir ciclo de fatura, limite e vencimento, conforme regras de domínio vigentes. |
+| Lacunas 1/1.5, 2/3/5 | Implementações históricas: validar PDF/dedupe em D5; portador, natureza e ranking de dívida na evolução de domínio, sem recriar o existente. |
+| Lacunas 6/7 | Módulo P: runway/projeção e avaliação de carteira dependem de dados confiáveis; verificar specs 12/18. |
+| Bugs históricos | Investimentos: valor calculado e variação não inventada; orçamento: diferenciar sem limite de 0%; configurações: tokens definidos. Revalidar no PR 10/homologação conforme escopo. Alerta de reembolso: não ampliar o fluxo recusado; se ainda exibido, distinguir janela e mês. |
+| Lacuna 4 | Não reabrir fluxo operacional de reembolsos; preservar regras existentes e decisão de produto. |
+| OBS-1, FIN-1–3, UX-1–5, SEC-01–25; C1–C3, A1–A6, M1–M6, B1–B3 | Triagem de dívida/segurança: reconciliar com código, evidência e registro automatizado; elevar somente achado confirmado, preservando disposição histórica. |
 
-Não reabrir o fluxo operacional de reembolsos de saúde recusado pelo usuário: esse domínio pertence ao Gestor-Reembolsos. Tema claro e envelope completo não fazem parte da execução atual; ver decisões nas fontes históricas e de domínio.
+**Fora do escopo atual:** fluxo operacional de reembolsos de saúde (Gestor-Reembolsos), tema claro, envelope completo. Preservar as decisões de produto até nova autorização.
+
+## Governança
+
+- Decisões explícitas do usuário, ADRs aceitos e specs normativas prevalecem sobre propostas históricas. Este arquivo determina a prioridade operacional; não altera regras financeiras, licenças ou clean-room.
+- Toda entrada nova precisa de ID/origem, problema demonstrável, critério de aceite e evidência de fechamento (PR, teste, medição ou justificativa de não intervenção).
+- Relatórios automáticos são evidência, não ordem de execução. Não editar manualmente arquivos gerados. Catalogar novos IDs, revalidar os antigos e relacionar achados coincidentes a uma única demanda.
+- Após cada entrega e antes da próxima demanda, o agente responsável pela triagem compara os PRs de relatório com o commit de origem e o registro integrado. Preserva achados únicos (ID, commit, evidência, status e link) e propõe integrar o relatório mais recente e completo que não sobrescreva histórico. Com aprovação do mantenedor, encerra os substituídos/duplicados com comentário que referencia o relatório preservado; não fecha um PR com evidência exclusiva ainda não catalogada, nem força merge de relatório antigo. Relatórios incompletos ficam identificados como tal. A contagem de PRs não mede dívida funcional.
+- O scan estático de 21/12 está vinculado ao [#264](https://github.com/Borussia80/Klipper/pull/264); catalogado, não integrado. Integrar o artefato em sua demanda própria após revisão, sem tratar zero achados reportáveis como garantia de segurança.
+- Ao encerrar uma frente, atualizar este roadmap e preservar seus vínculos no [histórico do workflow](docs/history/WORKFLOW.md). Não criar um segundo roadmap.

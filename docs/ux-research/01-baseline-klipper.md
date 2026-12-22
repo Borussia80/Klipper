@@ -1,5 +1,8 @@
 # 01 — Linha de base do Klipper
 
+> **Arquivo histórico — não usar como fila de execução ou status vigente.** Consulte o [roadmap único](../../ROADMAP.md) e o [catálogo do workflow](../history/WORKFLOW.md). Evidências, limitações e decisões originais foram preservadas.
+
+
 **Aferido em:** 2026-10-17, no commit `dc4c5de` (main), lendo o código.
 **Escopo:** o que existe hoje, para a matriz (03) saber o que é novo, o que é ajuste e o que já está pronto.
 

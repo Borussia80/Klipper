@@ -1,5 +1,8 @@
 # 11 — Matriz de avaliação de jornadas e confiabilidade
 
+> **Arquivo histórico — não usar como fila de execução ou status vigente.** Consulte o [roadmap único](../../ROADMAP.md) e o [catálogo do workflow](../history/WORKFLOW.md). Evidências, limitações e decisões originais foram preservadas.
+
+
 **Status:** revisão de aprofundamento — 2026-10-20  
 **Base factual:** `09-observacao-ao-vivo.md`.  
 **Objetivo:** separar evidência observada, lacuna de pesquisa e requisito verificável antes de usar este estudo como base de implementação ou de merge.
