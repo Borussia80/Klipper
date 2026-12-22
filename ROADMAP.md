@@ -10,7 +10,7 @@ Uma demanda por PR, conforme [processo](CLAUDE-process.md). Antes de implementar
 
 | Ordem | Entrega | Estado na referência | Critério de encerramento |
 |---|---|---|---|
-| 1 | Consolidação documental | Em revisão | Uma fonte de prioridade, arquivos históricos identificados e catálogos sem perda de proveniência; CI e aprovação antes do merge. |
+| 1 | Consolidação documental ([#275](https://github.com/Borussia80/Klipper/pull/275)) | Fecha com merge e CI da main | Uma fonte de prioridade, arquivos históricos identificados e catálogos sem perda de proveniência; CI e aprovação antes do merge. |
 | 2 | UX-10 — rastreabilidade das importações | Pendente | Comprovar vinculação da origem e do lote de cada lançamento; avaliar FIN-008 e reaproveitar persistência antes de propor migração. |
 | 3 | PR 10 — UX-12, UX-16, PERF-10 | A verificar | Componentes só diante de duplicação concreta, alternativa acessível aos gráficos, medição de assets/PWA. Encerrar sem código quando a evidência justificar. |
 | 4 | Documentação e design system | Direção visual aprovada; produção pendente | README de apresentação, arquitetura real, tokens e estados documentados a partir do código; sem reintroduzir roadmaps paralelos. |

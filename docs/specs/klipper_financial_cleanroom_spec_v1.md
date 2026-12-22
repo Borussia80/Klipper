@@ -1,6 +1,6 @@
 # Especificação funcional clean-room — núcleo financeiro do Klipper
 
-> **Arquivo histórico — não usar como fila de execução ou status vigente.** Consulte o [roadmap único](../../ROADMAP.md) e o [catálogo do workflow](../history/WORKFLOW.md). Evidências, limitações e decisões originais foram preservadas. A referência de implementação é a [v2](klipper_financial_cleanroom_spec_v2.md).
+> **Referência complementar:** a [v2](klipper_financial_cleanroom_spec_v2.md) prevalece nas regras que altera; os demais requisitos da v1 continuam normativos. A prioridade de execução está no [roadmap único](../../ROADMAP.md).
 
 
 **Destinatário:** equipe/agente implementador sem acesso ao Sure ou ao relatório forense.  

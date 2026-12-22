@@ -25,12 +25,12 @@ Os IDs acima conservam o namespace original (ex.: SEC-01 histórico não é SEC-
 - [Relatórios comparativos por app](../ux-research/relatorios/): Actual Budget, Cashew, ezBookkeeping, Finan Plus, Firefly III, Ghostfolio, Klipper, Kontto, Sure, Tally e Wealthfolio. Preservar fontes e limitações dos testes.
 - [Mockup de design](../design/klipper_mockup.html), [resumo HTML](../klipper-resumo-design.html) e [resumo PDF](../klipper-resumo-design.pdf): artefatos conceituais históricos, não contratos da interface.
 - [Alfa de 30/10](../alpha/02-referencia-2026-10-30.md): snapshot de referência.
-- [Segurança 29/07](../security/audit-2026-07-29.md), [14/08](../security/audit-2026-08-14.md) e [constraints](../security/constraints_audit.md): evidências históricas; os snapshots congelados permanecem intactos.
-- [Clean-room v1](../specs/klipper_financial_cleanroom_spec_v1.md): substituída pela [v2](../specs/klipper_financial_cleanroom_spec_v2.md); não perder a proveniência.
+- [Segurança 29/07](../security/audit-2026-07-29.md), [14/08](../security/audit-2026-08-14.md) e [constraints](../security/constraints_audit.md): evidências históricas; os snapshots congelados permanecem intactos. A instrução original de atualizar o roadmap Wealth OS foi substituída pela governança do roadmap único.
+- [Clean-room v1](../specs/klipper_financial_cleanroom_spec_v1.md): parcialmente substituída pela [v2](../specs/klipper_financial_cleanroom_spec_v2.md); requisitos não alterados continuam normativos.
 
 ## Registro automatizado da auditoria
 
-Os artefatos em [reports/](../../reports/) são mantidos pelo workflow, **não editados manualmente**: [findings](../../reports/registry/findings.json), [histórico](../../reports/registry/history.json), [métricas](../../reports/registry/metrics.json), [snapshots](../../reports/history/), [último relatório publicado](../../reports/latest/latest.md) e [registro de dívida](../../reports/debt-register.md). O relatório integrado mais recente é de novembro de 2026. Não interpretar o status histórico como verificação do código em dezembro.
+Os artefatos em [reports/](../../reports/) são mantidos pelo workflow, **não editados manualmente**: [findings](../../reports/registry/findings.json), [histórico](../../reports/registry/history.json), [métricas](../../reports/registry/metrics.json), [snapshots](../../reports/history/), [último relatório publicado](../../reports/latest/latest.md) e [registro de dívida](../../reports/debt-register.md). O relatório integrado mais recente é de novembro de 2026; a tabela abaixo é um [snapshot do registro em 2c3fb34](https://github.com/Borussia80/Klipper/blob/2c3fb345121e68279cf563bb28f98712fa723da2/reports/registry/findings.json), não uma lista a manter manualmente. Não interpretar o status histórico como verificação do código em dezembro.
 
 | Último status registrado | IDs |
 |---|---|
