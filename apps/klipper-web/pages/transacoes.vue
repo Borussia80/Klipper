@@ -11,13 +11,6 @@
         <button type="button" class="btn-i" aria-label="Mês seguinte" @click="changeMonth(1)">›</button>
       </div>
       <div style="display:flex;align-items:center;gap:6px;min-width:0">
-        <div class="filter-pills">
-          <button :class="['pill', activeFilter === 'all' ? 'on' : '']" @click="activeFilter = 'all'">Todos</button>
-          <button :class="['pill', activeFilter === 'credit' ? 'on' : '']" @click="activeFilter = 'credit'">Entradas</button>
-          <button :class="['pill', activeFilter === 'debit' ? 'on' : '']" @click="activeFilter = 'debit'">Saídas</button>
-        </div>
-        
-        <div style="width:1px;height:16px;background:var(--bd2);margin:0 2px;flex-shrink:0"></div>
 
         <!-- View mode toggle (Compact vs Comfortable) -->
         <button
@@ -30,13 +23,52 @@
           <UiAppIcon :name="isCompactView ? 'grid' : 'rows'" :size="15" />
         </button>
 
-        <button class="btn btn-g" @click="open('novo-lancamento')">
+        <button class="btn btn-g add-btn" aria-label="Adicionar lançamento" @click="open('novo-lancamento')">
           <svg width="11" height="11" viewBox="0 0 11 11" fill="none">
             <line x1="5.5" y1="1" x2="5.5" y2="10" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
             <line x1="1" y1="5.5" x2="10" y2="5.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
           </svg>
-          Adicionar
+          <span class="add-label">Adicionar</span>
         </button>
+      </div>
+    </div>
+
+    <!-- Filtros combináveis (UX-09). O recorte vive na URL só com ids e valores
+         fixos, para voltar/avançar restaurar a tela sem expor texto de lançamento. -->
+    <div class="filter-bar">
+      <div class="filter-pills" role="group" aria-label="Tipo">
+        <button :class="['pill', activeFilter === 'all' ? 'on' : '']" :aria-pressed="activeFilter === 'all'" @click="setType('all')">Todos</button>
+        <button :class="['pill', activeFilter === 'credit' ? 'on' : '']" :aria-pressed="activeFilter === 'credit'" @click="setType('credit')">Entradas</button>
+        <button :class="['pill', activeFilter === 'debit' ? 'on' : '']" :aria-pressed="activeFilter === 'debit'" @click="setType('debit')">Saídas</button>
+      </div>
+      <div class="sel-wrap filter-select">
+        <select
+          class="fi fi-sel"
+          aria-label="Conta"
+          :value="accountFilter === undefined ? '' : String(accountFilter)"
+          @change="setAccount(($event.target as HTMLSelectElement).value)"
+        >
+          <option value="">Todas as contas</option>
+          <option v-for="account in accounts" :key="account.id" :value="String(account.id)">{{ account.name }}</option>
+        </select>
+      </div>
+      <div class="sel-wrap filter-select">
+        <select
+          class="fi fi-sel"
+          aria-label="Situação"
+          :value="statusFilter ?? ''"
+          @change="setStatus(($event.target as HTMLSelectElement).value)"
+        >
+          <option value="">Todas as situações</option>
+          <option v-for="option in STATUS_OPTIONS" :key="option.value" :value="option.value">{{ option.label }}</option>
+        </select>
+      </div>
+      <div v-if="activeChips.length" class="filter-chips">
+        <span v-for="chip in activeChips" :key="chip.key" class="filter-chip" :data-testid="`filter-chip-${chip.key}`">
+          {{ chip.label }}
+          <button type="button" class="filter-chip-remove" :aria-label="`Remover filtro ${chip.label}`" @click="updateQuery({ [chip.key]: undefined })">×</button>
+        </span>
+        <button type="button" class="bulk-link" @click="clearFilters">Limpar filtros</button>
       </div>
     </div>
 
@@ -138,13 +170,93 @@ import type { Transaction } from '~/composables/useTransactions'
 definePageMeta({ layout: 'app' })
 const { open } = useModal()
 const { transactions, isLoading, error, fetchTransactions, fetchMore, nextCursor, isLoadingMore, deleteTransaction } = useTransactions()
+const { accounts, fetchAccounts } = useAccounts()
+const router = useRouter()
+// Rota atual lida do próprio router: reage na hora a cada mudança de query
+// nesta mesma página, inclusive voltar/avançar do navegador.
+const route = router.currentRoute
 const { formatBRL, fmtMonthFull, formatDayMonth } = useFormatters()
 const { addToast } = useToast()
 
-const selectedMonth = ref(new Date())
-onMounted(() => fetchSelectedMonth())
+type TypeFilter = 'all' | 'credit' | 'debit'
+type StatusFilter = NonNullable<Transaction['status']>
 
-const activeFilter = ref<'all' | 'credit' | 'debit'>('all')
+const STATUS_OPTIONS: { value: StatusFilter; label: string }[] = [
+  { value: 'previsto', label: 'Previsto' },
+  { value: 'efetivado', label: 'Efetivado' },
+  { value: 'conciliado', label: 'Conciliado' },
+]
+
+// O recorte da tela vem da URL (mes, tipo, conta, situacao). Valor inválido é
+// ignorado em vez de virar filtro: a URL pode ter sido digitada ou colada.
+function queryValue(name: string): string | undefined {
+  const value = route.value.query[name]
+  return typeof value === 'string' ? value : undefined
+}
+
+const selectedMonth = computed(() => {
+  const match = /^(\d{4})-(0[1-9]|1[0-2])$/.exec(queryValue('mes') ?? '')
+  const today = new Date()
+  return match ? new Date(Number(match[1]), Number(match[2]) - 1, 1) : new Date(today.getFullYear(), today.getMonth(), 1)
+})
+const monthKey = computed(() => monthParam(selectedMonth.value))
+const activeFilter = computed<TypeFilter>(() => {
+  const value = queryValue('tipo')
+  return value === 'credit' || value === 'debit' ? value : 'all'
+})
+const accountFilter = computed<number | undefined>(() => {
+  const value = queryValue('conta')
+  return value && /^[1-9]\d*$/.test(value) ? Number(value) : undefined
+})
+const statusFilter = computed<StatusFilter | undefined>(() => {
+  const value = queryValue('situacao')
+  return STATUS_OPTIONS.find((option) => option.value === value)?.value
+})
+
+const activeChips = computed(() => {
+  const chips: { key: 'tipo' | 'conta' | 'situacao'; label: string }[] = []
+  if (activeFilter.value !== 'all') chips.push({ key: 'tipo', label: activeFilter.value === 'credit' ? 'Entradas' : 'Saídas' })
+  if (accountFilter.value !== undefined) {
+    const name = accounts.value.find((account) => account.id === accountFilter.value)?.name ?? `Conta ${accountFilter.value}`
+    chips.push({ key: 'conta', label: `Conta: ${name}` })
+  }
+  if (statusFilter.value) {
+    chips.push({ key: 'situacao', label: STATUS_OPTIONS.find((option) => option.value === statusFilter.value)!.label })
+  }
+  return chips
+})
+
+function monthParam(date: Date) {
+  return `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}`
+}
+
+// Cada mudança de filtro é uma entrada no histórico, para voltar/avançar.
+function updateQuery(changes: Record<string, string | undefined>) {
+  const query: Record<string, string> = {}
+  for (const [key, value] of Object.entries({ ...route.value.query, ...changes })) {
+    if (typeof value === 'string' && value !== '') query[key] = value
+  }
+  return router.push({ query })
+}
+
+function setType(value: TypeFilter) {
+  updateQuery({ tipo: value === 'all' ? undefined : value })
+}
+function setAccount(value: string) {
+  updateQuery({ conta: value || undefined })
+}
+function setStatus(value: string) {
+  updateQuery({ situacao: value || undefined })
+}
+function clearFilters() {
+  updateQuery({ tipo: undefined, conta: undefined, situacao: undefined })
+}
+
+onMounted(() => {
+  fetchAccounts().catch(() => {})
+  fetchSelectedMonth()
+})
+
 const isCompactView = ref(false)
 const selectedIds = ref<number[]>([])
 
@@ -152,19 +264,20 @@ function fetchSelectedMonth() {
   fetchTransactions({
     year: selectedMonth.value.getFullYear(),
     month: selectedMonth.value.getMonth() + 1,
-    type: activeFilter.value === 'all' ? undefined : activeFilter.value,
+    ...(activeFilter.value !== 'all' ? { type: activeFilter.value } : {}),
+    ...(accountFilter.value !== undefined ? { account_id: accountFilter.value } : {}),
+    ...(statusFilter.value ? { status: statusFilter.value } : {}),
   }, { progressive: true })
 }
 
 function changeMonth(offset: number) {
-  selectedMonth.value = new Date(selectedMonth.value.getFullYear(), selectedMonth.value.getMonth() + offset, 1)
-  selectedIds.value = []
-  fetchSelectedMonth()
+  const date = new Date(selectedMonth.value.getFullYear(), selectedMonth.value.getMonth() + offset, 1)
+  updateQuery({ mes: monthParam(date) })
 }
 
-// A seleção não sobrevive à troca de filtro — linhas que somem da tela não
+// A seleção não sobrevive à troca de recorte — linhas que somem da tela não
 // podem continuar marcadas para uma exclusão em lote que o usuário não vê mais.
-watch(activeFilter, () => {
+watch([monthKey, activeFilter, accountFilter, statusFilter], () => {
   selectedIds.value = []
   fetchSelectedMonth()
 })
@@ -172,7 +285,10 @@ watch(activeFilter, () => {
 const filteredTransactions = computed(() => {
   const month = `${selectedMonth.value.getFullYear()}-${String(selectedMonth.value.getMonth() + 1).padStart(2, '0')}`
   return transactions.value.filter(t =>
-    t.occurred_on.startsWith(month) && (activeFilter.value === 'all' || t.transaction_type === activeFilter.value))
+    t.occurred_on.startsWith(month) &&
+    (activeFilter.value === 'all' || t.transaction_type === activeFilter.value) &&
+    (accountFilter.value === undefined || t.account_id === accountFilter.value) &&
+    (!statusFilter.value || t.status === statusFilter.value))
 })
 watch(filteredTransactions, (rows: Transaction[]) => {
   const visible = new Set(rows.map(t => t.id))
@@ -279,6 +395,46 @@ function confirmDeleteBulk() {
 
 .filter-pills::-webkit-scrollbar {
   display: none;
+}
+
+.filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 20px;
+  border-bottom: 1px solid var(--bd);
+}
+.filter-select { flex: 1 1 160px; max-width: 240px; }
+.filter-chips { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; flex-basis: 100%; }
+.filter-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding-left: 10px;
+  border: 1px solid var(--blue);
+  border-radius: 999px;
+  background: var(--bdm);
+  color: var(--blue);
+  font-size: 12px;
+}
+.filter-chip-remove {
+  min-width: 32px;
+  min-height: 32px;
+  background: transparent;
+  border: none;
+  color: inherit;
+  font-size: 16px;
+  cursor: pointer;
+}
+@media (max-width: 768px) {
+  .filter-pills { flex-basis: 100%; }
+  .filter-select { max-width: none; }
+  .filter-chip-remove { min-width: 44px; min-height: 44px; }
+  .filter-chips .bulk-link { min-height: 44px; }
+  /* No celular o "Lançar" da navegação inferior é o CTA; aqui fica só o ícone. */
+  .add-btn { min-width: 44px; min-height: 44px; justify-content: center; }
+  .add-label { display: none; }
 }
 
 .filter-pills .pill {
