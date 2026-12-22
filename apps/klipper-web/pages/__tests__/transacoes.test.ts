@@ -7,6 +7,7 @@
  */
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest'
 import { ref } from 'vue'
+import { flushPromises } from '@vue/test-utils'
 import { mountSuspended, mockNuxtImport } from '@nuxt/test-utils/runtime'
 import Transacoes from '../transacoes.vue'
 
@@ -59,6 +60,16 @@ mockNuxtImport('useTransactions', () => () => ({
   deleteTransaction: mockDeleteTransaction,
 }))
 
+const mockAccounts = ref([
+  { id: 1, name: 'Nubank' },
+  { id: 2, name: 'Itaú' },
+])
+const mockFetchAccounts = vi.fn()
+mockNuxtImport('useAccounts', () => () => ({
+  accounts: mockAccounts,
+  fetchAccounts: mockFetchAccounts,
+}))
+
 mockNuxtImport('useToast', () => () => ({
   addToast: mockAddToast,
   removeToast: vi.fn(),
@@ -71,6 +82,15 @@ function lastConfirmDeleteCallback() {
   return call?.[1].onConfirm as () => Promise<void>
 }
 
+// O filtro navega pela URL; a navegação do router só termina depois de uma
+// volta do event loop, então flushPromises sozinho não basta.
+async function settle() {
+  for (let i = 0; i < 3; i++) {
+    await flushPromises()
+    await new Promise((resolve) => setTimeout(resolve, 0))
+  }
+}
+
 describe('transacoes.vue', () => {
   beforeEach(() => {
     vi.clearAllMocks()
@@ -80,6 +100,10 @@ describe('transacoes.vue', () => {
     mockTransactions.value = [transaction, transaction2]
     mockError.value = null
     mockDeleteTransaction.mockResolvedValue(undefined)
+    mockFetchAccounts.mockResolvedValue(undefined)
+    // Os filtros navegam pela URL; sem sessão, o middleware global de auth
+    // redirecionaria toda navegação do teste para /login.
+    document.cookie = 'klipper_token=token-de-teste; path=/'
   })
 
   afterEach(() => {
@@ -145,6 +169,7 @@ describe('transacoes.vue', () => {
 
     // O filtro começa em "Todos" — precisa mudar de fato pro watch disparar.
     await wrapper.findAll('button.pill')[1].trigger('click') // "Entradas"
+    await settle()
 
     expect(wrapper.find('.bulk-toolbar').exists()).toBe(false)
   })
@@ -292,7 +317,104 @@ describe('transacoes.vue', () => {
     await wrapper.findAll('button').find(button => button.text().includes('Carregar mais lançamentos'))!.trigger('click')
     expect(mockFetchMore).toHaveBeenCalledOnce()
     await wrapper.findAll('button.pill')[1].trigger('click')
+    await settle()
     expect(mockFetchTransactions).toHaveBeenLastCalledWith(expect.objectContaining({ type: 'credit' }), { progressive: true })
   })
 
+
+  // UX-09 (parte 1): recorte combinável com os filtros que a API já aceita,
+  // guardado na URL para voltar/avançar restaurar o que estava na tela. A URL
+  // leva só ids e valores fixos, nunca texto de lançamento.
+  describe('filtros de movimento na URL (UX-09)', () => {
+    function lastFilters() {
+      return mockFetchTransactions.mock.calls.at(-1)?.[0]
+    }
+
+    it('aplica o recorte que vem na URL', async () => {
+      await mountSuspended(Transacoes, { route: '/transacoes?mes=2026-07&tipo=debit&conta=2&situacao=previsto' })
+      await settle()
+
+      expect(lastFilters()).toEqual({ year: 2026, month: 7, type: 'debit', account_id: 2, status: 'previsto' })
+    })
+
+    it('ignora valores inválidos da URL', async () => {
+      await mountSuspended(Transacoes, { route: '/transacoes?mes=junho&tipo=xyz&conta=abc&situacao=perdido' })
+      await settle()
+
+      expect(lastFilters()).toEqual({ year: 2026, month: 8 })
+    })
+
+    it('escolher a conta grava na URL, busca no servidor e mostra um chip removível', async () => {
+      const wrapper = await mountSuspended(Transacoes, { route: '/transacoes' })
+      await settle()
+
+      await wrapper.get('select[aria-label="Conta"]').setValue('1')
+      await settle()
+
+      expect(wrapper.vm.$router.currentRoute.value.query.conta).toBe('1')
+      expect(lastFilters()).toEqual(expect.objectContaining({ account_id: 1 }))
+      const chip = wrapper.get('[data-testid="filter-chip-conta"]')
+      expect(chip.text()).toContain('Nubank')
+
+      await chip.get('button').trigger('click')
+      await settle()
+
+      expect(wrapper.vm.$router.currentRoute.value.query.conta).toBeUndefined()
+      expect(lastFilters()).not.toHaveProperty('account_id')
+    })
+
+    it('situação combina com tipo e conta', async () => {
+      const wrapper = await mountSuspended(Transacoes, { route: '/transacoes?tipo=credit&conta=2' })
+      await settle()
+
+      await wrapper.get('select[aria-label="Situação"]').setValue('efetivado')
+      await settle()
+
+      expect(lastFilters()).toEqual(expect.objectContaining({ type: 'credit', account_id: 2, status: 'efetivado' }))
+    })
+
+    it('"Limpar filtros" remove tipo, conta e situação e mantém o mês', async () => {
+      const wrapper = await mountSuspended(Transacoes, { route: '/transacoes?mes=2026-07&tipo=debit&conta=2&situacao=previsto' })
+      await settle()
+
+      await wrapper.findAll('button').find((b) => b.text().includes('Limpar filtros'))!.trigger('click')
+      await settle()
+
+      expect(wrapper.vm.$router.currentRoute.value.query).toEqual({ mes: '2026-07' })
+      expect(lastFilters()).toEqual({ year: 2026, month: 7 })
+    })
+
+    it('sem filtro ativo, não mostra chips nem "Limpar filtros"', async () => {
+      const wrapper = await mountSuspended(Transacoes, { route: '/transacoes' })
+      await settle()
+
+      expect(wrapper.find('[data-testid^="filter-chip-"]').exists()).toBe(false)
+      expect(wrapper.findAll('button').some((b) => b.text().includes('Limpar filtros'))).toBe(false)
+    })
+
+    it('voltar no histórico do navegador restaura o recorte anterior', async () => {
+      const wrapper = await mountSuspended(Transacoes, { route: '/transacoes?conta=1' })
+      await settle()
+      await wrapper.get('select[aria-label="Conta"]').setValue('2')
+      await settle()
+
+      await wrapper.vm.$router.push({ query: { conta: '1' } })
+      await settle()
+
+      expect(lastFilters()).toEqual(expect.objectContaining({ account_id: 1 }))
+      expect((wrapper.get('select[aria-label="Conta"]').element as HTMLSelectElement).value).toBe('1')
+    })
+
+    it('trocar a conta limpa a seleção do lote', async () => {
+      const wrapper = await mountSuspended(Transacoes, { route: '/transacoes' })
+      await settle()
+      await wrapper.find('.tx-checkbox').trigger('click')
+      expect(wrapper.find('.bulk-toolbar').exists()).toBe(true)
+
+      await wrapper.get('select[aria-label="Conta"]').setValue('1')
+      await settle()
+
+      expect(wrapper.find('.bulk-toolbar').exists()).toBe(false)
+    })
+  })
 })
