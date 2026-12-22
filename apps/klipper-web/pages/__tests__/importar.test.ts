@@ -6,7 +6,7 @@
  */
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest'
 import { ref, nextTick } from 'vue'
-import type { VueWrapper } from '@vue/test-utils'
+import { flushPromises, type VueWrapper } from '@vue/test-utils'
 import { mountSuspended, mockNuxtImport } from '@nuxt/test-utils/runtime'
 import Importar from '../importar.vue'
 
@@ -14,7 +14,7 @@ const mockOpen = vi.fn()
 const mockAccounts = ref<{ id: number; name: string }[]>([])
 const mockPreview = ref<unknown>(null)
 const mockConfirmImport = vi.fn()
-const mockUploadFile = vi.fn()
+const mockFetchImports = vi.fn()
 const mockPreviewFile = vi.fn()
 const mockPreviewCsvFile = vi.fn()
 
@@ -40,7 +40,7 @@ mockNuxtImport('useImport', () => () => ({
   preview: mockPreview,
   isLoading: ref(false),
   error: ref(null),
-  uploadFile: mockUploadFile,
+  fetchImports: mockFetchImports,
   previewFile: mockPreviewFile,
   previewCsvFile: mockPreviewCsvFile,
   confirmImport: mockConfirmImport,
@@ -54,6 +54,7 @@ describe('importar.vue — conta de destino obrigatória', () => {
     vi.clearAllMocks()
     mockAccounts.value = []
     mockPreview.value = null
+    mockFetchImports.mockResolvedValue([])
   })
 
   afterEach(() => {
@@ -132,7 +133,6 @@ describe('importar.vue — conta de destino obrigatória', () => {
 
     await vm.handleUpload()
     expect(mockPreviewCsvFile).toHaveBeenCalledWith(expect.any(File), 7)
-    expect(mockUploadFile).not.toHaveBeenCalled()
 
     mockPreview.value = {
       adapter: 'csv',
@@ -149,5 +149,45 @@ describe('importar.vue — conta de destino obrigatória', () => {
     expect(mockConfirmImport).toHaveBeenCalledWith([
       expect.objectContaining({ token: 'csv-token', kind: 'transfer' }),
     ], 7)
+  })
+
+  // UX-10: o histórico vem do log de auditoria que cada importação já grava.
+  describe('importações anteriores (UX-10)', () => {
+    const lot = (overrides: object) => ({ id: 1, status: 'success', created_at: '2026-12-22T12:00:00Z', record_count: 5, metadata: {}, ...overrides })
+
+    it('mostra origem, conta e resultado de cada lote', async () => {
+      mockAccounts.value = [{ id: 7, name: 'Conta corrente' }]
+      mockFetchImports.mockResolvedValue([
+        lot({ metadata: { source: 'itau_fatura', account_id: 7, imported: 12, duplicates: 3, errors: 1, transaction_ids: [1] } }),
+      ])
+      wrapper = await mountSuspended(Importar)
+      await flushPromises()
+
+      const row = wrapper.get('[data-testid="import-lot"]').text()
+      expect(row).toContain('Fatura Itaú (cartão de crédito)')
+      expect(row).toContain('Conta corrente')
+      expect(row).toContain('22/12/2026')
+      expect(row).toContain('12 importados · 3 duplicados · 1 com erro')
+    })
+
+    it('lote antigo diz que a origem não foi registrada, sem inventar contagem', async () => {
+      mockFetchImports.mockResolvedValue([lot({ id: 1 }), lot({ id: 2, status: 'failure', record_count: 0 })])
+      wrapper = await mountSuspended(Importar)
+      await flushPromises()
+
+      const [old, failed] = wrapper.findAll('[data-testid="import-lot"]').map((row) => row.text())
+      expect(old).toContain('Origem não registrada')
+      expect(old).toContain('5 linhas processadas')
+      expect(failed).toContain('Falhou')
+    })
+
+    it('falha ao carregar o histórico é dita e não impede importar', async () => {
+      mockFetchImports.mockRejectedValue(new Error('offline'))
+      wrapper = await mountSuspended(Importar)
+      await flushPromises()
+
+      expect(wrapper.text()).toContain('Não foi possível carregar as importações anteriores')
+      expect(wrapper.find('.drop-zone').exists()).toBe(true)
+    })
   })
 })

@@ -1,7 +1,7 @@
 class CsvImportService
   require "csv"
 
-  ImportResult = Struct.new(:imported, :duplicates, :errors, keyword_init: true)
+  ImportResult = PdfImportService::ImportResult
   PreviewResult = Struct.new(:adapter, :rows, :warnings, :error, keyword_init: true) do
     def error?
       error.present?
@@ -28,11 +28,11 @@ class CsvImportService
     rows = CSV.parse(content, headers: true, encoding: "UTF-8", col_sep: detect_col_sep(content))
     columns = map_columns(rows.headers)
     unless columns
-      return ImportResult.new(imported: 0, duplicates: 0,
+      return ImportResult.new(source: "csv", transaction_ids: [], duplicates: 0,
                                errors: [ "CSV sem colunas reconhecidas (data/descrição/valor)" ])
     end
 
-    imported = 0
+    transaction_ids = []
     duplicates = 0
     errors = []
     ordinals = Hash.new(0)
@@ -44,13 +44,13 @@ class CsvImportService
       elsif result[:duplicate]
         duplicates += 1
       else
-        imported += 1
+        transaction_ids << result[:id]
       end
     end
 
-    ImportResult.new(imported: imported, duplicates: duplicates, errors: errors)
+    ImportResult.new(source: "csv", transaction_ids: transaction_ids, duplicates: duplicates, errors: errors)
   rescue CSV::MalformedCSVError => e
-    ImportResult.new(imported: 0, duplicates: 0, errors: [ "CSV inválido: #{e.message}" ])
+    ImportResult.new(source: "csv", transaction_ids: [], duplicates: 0, errors: [ "CSV inválido: #{e.message}" ])
   end
 
   def preview
@@ -72,7 +72,7 @@ class CsvImportService
 
     PreviewResult.new(
       adapter: "csv",
-      rows: BankImport::PreviewSerializer.new(@user, account_id: @account_id).serialize(preview_rows),
+      rows: BankImport::PreviewSerializer.new(@user, account_id: @account_id, source: "csv").serialize(preview_rows),
       warnings:
     )
   rescue CSV::MalformedCSVError => e
@@ -112,7 +112,7 @@ class CsvImportService
     )
     return { duplicate: true } if outcome == BankImport::TransactionWriter::DUPLICATE
 
-    { ok: true }
+    { id: outcome.id }
   rescue IncompleteRowError
     { error: "Dados incompletos" }
   rescue Date::Error

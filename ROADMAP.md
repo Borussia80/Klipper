@@ -10,8 +10,8 @@ Uma demanda por PR, conforme [processo](CLAUDE-process.md). Antes de implementar
 
 | Ordem | Entrega | Estado na referência | Critério de encerramento |
 |---|---|---|---|
-| 1 | Consolidação documental ([#275](https://github.com/Borussia80/Klipper/pull/275)) | Fecha com merge e CI da main | Uma fonte de prioridade, arquivos históricos identificados e catálogos sem perda de proveniência; CI e aprovação antes do merge. |
-| 2 | UX-10 — rastreabilidade das importações | Pendente | Comprovar vinculação da origem e do lote de cada lançamento; avaliar FIN-008 e reaproveitar persistência antes de propor migração. |
+| 1 | Consolidação documental ([#275](https://github.com/Borussia80/Klipper/pull/275)) | Integrada em `4776e88` | Uma fonte de prioridade, arquivos históricos identificados e catálogos sem perda de proveniência; CI e aprovação antes do merge. |
+| 2 | UX-10 — rastreabilidade das importações ([#276](https://github.com/Borussia80/Klipper/pull/276)) | Fecha com merge e CI da main | Lote no `AuditLog` existente (origem, conta, resultado, lançamentos), sem migração; atende FIN-008. Desfazer lote e o modelo `import_batch` (spec 06, I-8a a I-12) seguem em D5. |
 | 3 | PR 10 — UX-12, UX-16, PERF-10 | A verificar | Componentes só diante de duplicação concreta, alternativa acessível aos gráficos, medição de assets/PWA. Encerrar sem código quando a evidência justificar. |
 | 4 | Documentação e design system | Direção visual aprovada; produção pendente | README de apresentação, arquitetura real, tokens e estados documentados a partir do código; sem reintroduzir roadmaps paralelos. |
 | 5 | Migração Nuxt 4 | Prioritária após a trilha de auditoria; PR próprio | Confirmar escopo de cada app e compatibilidades, lockfiles, testes, build, PWA, proxy e deploy. #215 foi encerrado sem merge; #212 é proposta separada do institucional. |
@@ -22,7 +22,7 @@ Uma demanda por PR, conforme [processo](CLAUDE-process.md). Antes de implementar
 
 ## Auditoria UX/UI e performance de dezembro
 
-**22/30 integrados** (13 UX + 9 PERF); integração não equivale a homologação integral. O PR 9d (#273) foi integrado em 22/12/2026, complementa UX-09 e não aumenta a contagem. Evidências de entrega relatadas nos PRs:
+**23/30 integrados** (14 UX + 9 PERF); integração não equivale a homologação integral. O PR 9d (#273) foi integrado em 22/12/2026, complementa UX-09 e não aumenta a contagem. Evidências de entrega relatadas nos PRs:
 
 | PR integrado | IDs |
 |---|---|
@@ -36,10 +36,10 @@ Uma demanda por PR, conforme [processo](CLAUDE-process.md). Antes de implementar
 | [#265](https://github.com/Borussia80/Klipper/pull/265) | PERF-08 |
 | [#267](https://github.com/Borussia80/Klipper/pull/267) | UX-07, 11 |
 | [#269](https://github.com/Borussia80/Klipper/pull/269), [#271](https://github.com/Borussia80/Klipper/pull/271), [#273](https://github.com/Borussia80/Klipper/pull/273) | UX-09 |
+| [#276](https://github.com/Borussia80/Klipper/pull/276) | UX-10 |
 
 | ID restante | Próxima análise / evidência |
 |---|---|
-| UX-10 | Rastreabilidade de importações (ordem 2). |
 | UX-12 | Duplicação real de componentes/estados (ordem 3). |
 | UX-16 | Acessibilidade dos gráficos e alternativa tabular (ordem 3). |
 | PERF-06 | Parcial: agregação SQL existente; medir consultas por conta. |

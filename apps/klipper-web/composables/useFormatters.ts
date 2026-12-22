@@ -8,6 +8,8 @@ const monthLong = new Intl.DateTimeFormat('pt-BR', { month: 'long' })
 const dayMonth = new Intl.DateTimeFormat('pt-BR', { day: '2-digit', month: 'short' })
 const fullDate = new Intl.DateTimeFormat('pt-BR', { day: '2-digit', month: '2-digit', year: 'numeric' })
 
+const dateTime = new Intl.DateTimeFormat('pt-BR', { dateStyle: 'short', timeStyle: 'short' })
+
 const brl = new Intl.NumberFormat('pt-BR', {
   style: 'currency',
   currency: 'BRL',
@@ -78,6 +80,11 @@ export function useFormatters() {
     return fullDate.format(parseISODate(iso))
   }
 
+  // Instante com fuso (created_at), não date-only.
+  function formatDateTime(iso: string): string {
+    return dateTime.format(new Date(iso))
+  }
+
   // O mês pode não ser o de hoje: o painel mostra o último mês com movimento.
   function currentMonthLabel(date: Date = new Date()): string {
     const abbr = monthShort.format(date).replace(/\.$/, '')
@@ -114,6 +121,7 @@ export function useFormatters() {
     deltaSign,
     formatDayMonth,
     formatFullDate,
+    formatDateTime,
     currentMonthLabel,
     fmtMonthFull,
     daysLeftInMonth,

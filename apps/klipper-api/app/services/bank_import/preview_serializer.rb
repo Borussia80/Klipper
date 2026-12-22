@@ -1,8 +1,9 @@
 module BankImport
   class PreviewSerializer
-    def initialize(user, account_id:)
+    def initialize(user, account_id:, source: nil)
       @user = user
       @account_id = account_id
+      @source = source
     end
 
     def serialize(rows)
@@ -71,7 +72,7 @@ module BankImport
         metadata: row.metadata,
         suggested_member_id: suggestions[row.metadata[:cardholder]],
         own_transfer:,
-        token: RowSigner.sign(canonical)
+        token: RowSigner.sign(canonical.merge(source: @source))
       )
     end
   end

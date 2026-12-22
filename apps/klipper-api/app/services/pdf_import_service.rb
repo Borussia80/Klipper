@@ -15,7 +15,9 @@ class PdfImportService
     end
   end
 
-  ImportResult = Struct.new(:imported, :duplicates, :errors, keyword_init: true)
+  ImportResult = Struct.new(:source, :transaction_ids, :duplicates, :errors, keyword_init: true) do
+    def imported = transaction_ids.size
+  end
 
   def initialize(user, account_id: nil)
     @user = user
@@ -37,7 +39,7 @@ class PdfImportService
     result = adapter_class.new(pages).parse
     PreviewResult.new(
       adapter: adapter_class.adapter_key,
-      rows: BankImport::PreviewSerializer.new(@user, account_id: @account_id).serialize(result.rows),
+      rows: BankImport::PreviewSerializer.new(@user, account_id: @account_id, source: adapter_class.adapter_key).serialize(result.rows),
       warnings: result.warnings.map { |warning| serialize_warning(warning) }
     )
   rescue Timeout::Error
@@ -51,7 +53,7 @@ class PdfImportService
   end
 
   def confirm(rows)
-    imported = 0
+    transaction_ids = []
     duplicates = 0
     errors = []
     ordinals = Hash.new(0)
@@ -61,13 +63,13 @@ class PdfImportService
       if outcome == BankImport::TransactionWriter::DUPLICATE
         duplicates += 1
       else
-        imported += 1
+        transaction_ids << outcome.id
       end
     rescue => e
       errors << "Linha #{index + 1}: #{e.message}"
     end
 
-    ImportResult.new(imported: imported, duplicates: duplicates, errors: errors)
+    ImportResult.new(source: @source, transaction_ids: transaction_ids, duplicates: duplicates, errors: errors)
   end
 
   private
@@ -75,6 +77,7 @@ class PdfImportService
   def import_row(row, ordinals)
     row = row.with_indifferent_access
     signed = BankImport::RowSigner.verify!(row[:token])
+    @source ||= signed[:source]
 
     BankImport::TransactionWriter.new(@user, account_id: @account_id, ordinals: ordinals).write!(
       description: signed[:description],

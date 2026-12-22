@@ -12,7 +12,7 @@
       <template v-if="preview">
         <div style="background:var(--sf);border:1px solid var(--bd2);border-radius:8px;padding:12px 14px;margin-bottom:16px">
           <div style="font-size:11px;font-weight:600;color:var(--t3);text-transform:uppercase;letter-spacing:.06em;margin-bottom:2px">Layout detectado</div>
-          <div style="font-size:13px;color:var(--t1)">{{ adapterLabel(preview.adapter) }}</div>
+          <div style="font-size:13px;color:var(--t1)">{{ importSourceLabel(preview.adapter) }}</div>
         </div>
 
         <div v-if="preview.warnings.length" role="alert" style="background:var(--ald);border:1px solid var(--alert);border-radius:8px;padding:10px 14px;font-size:12px;color:var(--alert);margin-bottom:16px">
@@ -169,6 +169,18 @@
           <span v-if="isLoading" class="btn-spinner" aria-hidden="true" />
           {{ isLoading ? 'Processando…' : 'Analisar arquivo' }}
         </button>
+
+        <section v-if="lots.length || lotsError" aria-labelledby="import-lots-title" style="margin-top:28px">
+          <h2 id="import-lots-title" style="font-size:12px;font-weight:600;color:var(--t2);margin-bottom:8px">Importações anteriores</h2>
+          <div v-if="lotsError" role="alert" style="font-size:12px;color:var(--alert)">Não foi possível carregar as importações anteriores.</div>
+          <ul v-else tabindex="0" aria-labelledby="import-lots-title" style="list-style:none;margin:0;padding:0;max-height:320px;overflow-y:auto;border:1px solid var(--bd2);border-radius:8px">
+            <li v-for="lot in lots" :key="lot.id" data-testid="import-lot" style="padding:10px 12px;border-bottom:1px solid var(--bd2);font-size:11px;color:var(--t3)">
+              <div style="font-size:12px;color:var(--t1)">{{ importSourceLabel(lot.metadata.source) }}</div>
+              <div>Lote {{ lot.id }} · {{ formatDateTime(lot.created_at) }}<template v-if="lot.metadata.account_id"> · {{ accountName(lot.metadata.account_id) }}</template></div>
+              <div :style="{ color: lot.status === 'failure' ? 'var(--alert)' : 'var(--t2)' }">{{ lotResult(lot) }}</div>
+            </li>
+          </ul>
+        </section>
       </template>
 
       <!-- RESULT STATE -->
@@ -207,7 +219,7 @@
 </template>
 
 <script setup lang="ts">
-import type { PreviewResponse, PreviewRow } from '~/composables/useImport'
+import type { ImportLot, PreviewResponse, PreviewRow } from '~/composables/useImport'
 
 definePageMeta({ layout: 'app' })
 
@@ -215,8 +227,8 @@ const router = useRouter()
 const { accounts, fetchAccounts } = useAccounts()
 const { open } = useModal()
 const { members, fetchMembers } = useMembers()
-const { result, preview, isLoading, error, previewFile, previewCsvFile, confirmImport, reset } = useImport()
-const { formatFullDate } = useFormatters()
+const { result, preview, isLoading, error, previewFile, previewCsvFile, confirmImport, fetchImports, reset } = useImport()
+const { formatFullDate, formatDateTime } = useFormatters()
 
 const fileInputRef = ref<HTMLInputElement | null>(null)
 const selectedFile = ref<File | null>(null)
@@ -249,9 +261,32 @@ const groupedRows = computed<RowGroup[]>(() => {
   return groups
 })
 
+const lots = ref<ImportLot[]>([])
+const lotsError = ref(false)
+
+async function loadLots() {
+  try {
+    lots.value = await fetchImports()
+    lotsError.value = false
+  } catch {
+    lotsError.value = true
+  }
+}
+
+function accountName(id: number): string {
+  return accounts.value.find((account) => account.id === id)?.name ?? 'Conta não encontrada'
+}
+
+function lotResult({ status, record_count, metadata }: ImportLot): string {
+  if (status === 'failure') return 'Falhou: nenhum lançamento importado'
+  if (metadata.imported === undefined) return `${record_count} linhas processadas`
+  return `${metadata.imported} importados · ${metadata.duplicates} duplicados · ${metadata.errors} com erro`
+}
+
 onMounted(() => {
   fetchAccounts()
   fetchMembers()
+  loadLots()
 })
 
 watch(preview, (value: PreviewResponse | null) => {
@@ -312,6 +347,7 @@ async function handleConfirm() {
   if (!checkedRows.value.length) return
   const rows = checkedRows.value.map((row: PreviewRow) => transferRows.value.includes(row.token) ? { ...row, kind: 'transfer' as const } : row)
   await confirmImport(rows, selectedAccountId.value)
+  loadLots()
 }
 
 function handleReset() {
@@ -331,15 +367,6 @@ function formatBytes(bytes: number): string {
   if (bytes < 1024) return `${bytes} B`
   if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(1)} KB`
   return `${(bytes / (1024 * 1024)).toFixed(1)} MB`
-}
-
-function adapterLabel(adapter: string): string {
-  const labels: Record<string, string> = {
-    csv: 'CSV',
-    itau_extrato: 'Extrato Itaú (conta-corrente)',
-    itau_fatura: 'Fatura Itaú (cartão de crédito)',
-  }
-  return labels[adapter] ?? adapter
 }
 
 function warningLocation(adapter: string, page: number): string {

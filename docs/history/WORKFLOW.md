@@ -38,6 +38,25 @@ Os artefatos em [reports/](../../reports/) são mantidos pelo workflow, **não e
 | `open` (18) | FIN-001, ARCH-004, SEC-003, ARCH-005, ARCH-008, SEC-005, ARCH-009, FIN-005, SEC-006, FIN-008, ARCH-011, ARCH-013, ARCH-014, ARCH-015, FIN-010, FIN-011, FIN-012, FIN-013 |
 | `resolved` (14) | ARCH-001, FIN-002, SEC-001, ARCH-002, SEC-002, FIN-003, ARCH-003, ARCH-006, ARCH-007, SEC-004, ARCH-010, FIN-007, FIN-009, ARCH-012 |
 
+### Achados exclusivos dos relatórios não integrados (22/12/2026)
+
+Comparação do registro dos 10 PRs automáticos com o de `main` pela chave natural. Os IDs **colidem** (`SEC-007` e `ARCH-016` nomeiam achados diferentes em cada PR); use a causa. Nenhum PR foi fechado. #263 e #272 não têm achado nem ADR exclusivo.
+
+| Causa | Origem (commit) | Conferência no código |
+|---|---|---|
+| Dados pessoais e financeiros (`own_cpf_mask`, `amount`, `description`) sem filtro no log de parâmetros | #257 SEC-007 (`58266c3`), #259 SEC-007 (`53adb0b`) | Procede. #276 filtra só `rows` da importação; o restante está em aberto. |
+| Troca de senha/e-mail e exclusão de conta sem limite de tentativas de `current_password` | #268 SEC-008 (`3b84e6f`) | Procede: fora do `rack_attack.rb`. |
+| `auth/refresh` sem limite por IP | #261 SEC-007 (`86755a8`) | Procede: fora do `rack_attack.rb`. |
+| Backup de produção sem agendamento verificável | #266 SEC-007 (`51a5d06`, com ADR próprio), #268 SEC-007 | Já em "Operação segura" no roadmap. |
+| Uma consulta por orçamento na recorrência (`BudgetEngine`) | #259 ARCH-018 | A medir, com PERF-06/11/12. |
+| `BudgetCategoryCard`: limiares de estouro sem teste | #259 ARCH-016, #274 ARCH-016 (`2c3fb34`) | A verificar. |
+| `login.vue` sem teste de página | #257 ARCH-016, #259 ARCH-017, #268 ARCH-016 | A verificar. |
+| `TransfersController`: caminhos de erro sem request spec | #251 ARCH-016 (`3a615fb`) | A verificar. |
+| `useCountUp` e `ReimbursementCoverageCard` sem teste | #259 ARCH-019, ARCH-020 | A verificar; baixo impacto. |
+| Predicado de filtro repetido em `transacoes.vue` | #270 ARCH-016 (`0b9d26a`) | Intencional: oculta da lista local o lançamento criado fora do recorte; coberto por teste no #271. |
+
+ADRs só nesses PRs: ARCH-008 e ARCH-014 (#261 e #274, propostas equivalentes) e backup (#266). O ADR proposto [005](../adrs/proposed/ADR-2026-09-17-005.md) (FIN-008) previa coluna nova em `transactions`; o #276 atendeu ao objetivo sem migração.
+
 A reconciliação dos achados é uma demanda do roadmap; o catálogo não muda estados do registro.
 
 ## PRs abertos na referência da consolidação

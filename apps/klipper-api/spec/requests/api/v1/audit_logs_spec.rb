@@ -31,6 +31,16 @@ RSpec.describe "Audit Logs API", type: :request do
       expect(ids).not_to include(other_log.id)
     end
 
+    it "filtra por event_type sem sair do próprio usuário" do
+      importacao = create(:audit_log, user: user, event_type: "IMPORT_DATA")
+      create(:audit_log, user: user, event_type: "EXPORT_DATA")
+      create(:audit_log, user: create(:user), event_type: "IMPORT_DATA")
+
+      get "/api/v1/audit_logs?event_type=IMPORT_DATA", headers: headers
+
+      expect(json_response.map { |l| l[:id] }).to eq([ importacao.id ])
+    end
+
     it "returns logs ordered by most recent first" do
       freeze_time
 
