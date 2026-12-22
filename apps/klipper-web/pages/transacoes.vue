@@ -37,16 +37,16 @@
          fixos, para voltar/avançar restaurar a tela sem expor texto de lançamento. -->
     <div class="filter-bar">
       <div class="filter-pills" role="group" aria-label="Tipo">
-        <button :class="['pill', activeFilter === 'all' ? 'on' : '']" :aria-pressed="activeFilter === 'all'" @click="setType('all')">Todos</button>
-        <button :class="['pill', activeFilter === 'credit' ? 'on' : '']" :aria-pressed="activeFilter === 'credit'" @click="setType('credit')">Entradas</button>
-        <button :class="['pill', activeFilter === 'debit' ? 'on' : '']" :aria-pressed="activeFilter === 'debit'" @click="setType('debit')">Saídas</button>
+        <button :class="['pill', activeFilter === 'all' ? 'on' : '']" :aria-pressed="activeFilter === 'all'" @click="updateQuery({ tipo: undefined })">Todos</button>
+        <button :class="['pill', activeFilter === 'credit' ? 'on' : '']" :aria-pressed="activeFilter === 'credit'" @click="updateQuery({ tipo: 'credit' })">Entradas</button>
+        <button :class="['pill', activeFilter === 'debit' ? 'on' : '']" :aria-pressed="activeFilter === 'debit'" @click="updateQuery({ tipo: 'debit' })">Saídas</button>
       </div>
       <div class="sel-wrap filter-select">
         <select
           class="fi fi-sel"
           aria-label="Conta"
           :value="accountFilter === undefined ? '' : String(accountFilter)"
-          @change="setAccount(($event.target as HTMLSelectElement).value)"
+          @change="updateQuery({ conta: ($event.target as HTMLSelectElement).value })"
         >
           <option value="">Todas as contas</option>
           <option v-for="account in accounts" :key="account.id" :value="String(account.id)">{{ account.name }}</option>
@@ -57,16 +57,32 @@
           class="fi fi-sel"
           aria-label="Situação"
           :value="statusFilter ?? ''"
-          @change="setStatus(($event.target as HTMLSelectElement).value)"
+          @change="updateQuery({ situacao: ($event.target as HTMLSelectElement).value })"
         >
           <option value="">Todas as situações</option>
           <option v-for="option in STATUS_OPTIONS" :key="option.value" :value="option.value">{{ option.label }}</option>
         </select>
       </div>
+      <div class="sel-wrap filter-select">
+        <select
+          class="fi fi-sel"
+          aria-label="Categoria"
+          :value="categoryFilter === undefined ? '' : String(categoryFilter)"
+          @change="updateQuery({ categoria: ($event.target as HTMLSelectElement).value })"
+        >
+          <option value="">Todas as categorias</option>
+          <option v-for="category in categories" :key="category.id" :value="String(category.id)">{{ category.name }}</option>
+        </select>
+      </div>
+      <!-- O termo vai só para a API (que o filtra do log), nunca para a URL da página. -->
+      <form role="search" class="filter-select filter-search" @submit.prevent="searchTerm = searchDraft.trim()">
+        <input v-model="searchDraft" class="fi" type="search" aria-label="Buscar na descrição" placeholder="Buscar na descrição">
+        <button class="btn btn-g" type="submit">Buscar</button>
+      </form>
       <div v-if="activeChips.length" class="filter-chips">
         <span v-for="chip in activeChips" :key="chip.key" class="filter-chip" :data-testid="`filter-chip-${chip.key}`">
           {{ chip.label }}
-          <button type="button" class="filter-chip-remove" :aria-label="`Remover filtro ${chip.label}`" @click="updateQuery({ [chip.key]: undefined })">×</button>
+          <button type="button" class="filter-chip-remove" :aria-label="`Remover filtro ${chip.label}`" @click="chip.remove">×</button>
         </span>
         <button type="button" class="bulk-link" @click="clearFilters">Limpar filtros</button>
       </div>
@@ -171,6 +187,7 @@ definePageMeta({ layout: 'app' })
 const { open } = useModal()
 const { transactions, isLoading, error, fetchTransactions, fetchMore, nextCursor, isLoadingMore, deleteTransaction } = useTransactions()
 const { accounts, fetchAccounts } = useAccounts()
+const { categories, fetchCategories } = useCategories()
 const router = useRouter()
 // Rota atual lida do próprio router: reage na hora a cada mudança de query
 // nesta mesma página, inclusive voltar/avançar do navegador.
@@ -204,25 +221,36 @@ const activeFilter = computed<TypeFilter>(() => {
   const value = queryValue('tipo')
   return value === 'credit' || value === 'debit' ? value : 'all'
 })
-const accountFilter = computed<number | undefined>(() => {
-  const value = queryValue('conta')
+function idFromQuery(name: string): number | undefined {
+  const value = queryValue(name)
   return value && /^[1-9]\d*$/.test(value) ? Number(value) : undefined
-})
+}
+const accountFilter = computed(() => idFromQuery('conta'))
+const categoryFilter = computed(() => idFromQuery('categoria'))
+// Termo aplicado (só muda no Enter ou em Buscar) e o rascunho do campo.
+const searchTerm = ref('')
+const searchDraft = ref('')
 const statusFilter = computed<StatusFilter | undefined>(() => {
   const value = queryValue('situacao')
   return STATUS_OPTIONS.find((option) => option.value === value)?.value
 })
 
 const activeChips = computed(() => {
-  const chips: { key: 'tipo' | 'conta' | 'situacao'; label: string }[] = []
-  if (activeFilter.value !== 'all') chips.push({ key: 'tipo', label: activeFilter.value === 'credit' ? 'Entradas' : 'Saídas' })
+  const chips: { key: string; label: string; remove: () => void }[] = []
+  const dropQuery = (key: string) => () => updateQuery({ [key]: undefined })
+  if (activeFilter.value !== 'all') chips.push({ key: 'tipo', label: activeFilter.value === 'credit' ? 'Entradas' : 'Saídas', remove: dropQuery('tipo') })
   if (accountFilter.value !== undefined) {
     const name = accounts.value.find((account) => account.id === accountFilter.value)?.name ?? `Conta ${accountFilter.value}`
-    chips.push({ key: 'conta', label: `Conta: ${name}` })
+    chips.push({ key: 'conta', label: `Conta: ${name}`, remove: dropQuery('conta') })
   }
   if (statusFilter.value) {
-    chips.push({ key: 'situacao', label: STATUS_OPTIONS.find((option) => option.value === statusFilter.value)!.label })
+    chips.push({ key: 'situacao', label: STATUS_OPTIONS.find((option) => option.value === statusFilter.value)!.label, remove: dropQuery('situacao') })
   }
+  if (categoryFilter.value !== undefined) {
+    const name = categories.value.find((category) => category.id === categoryFilter.value)?.name ?? `Categoria ${categoryFilter.value}`
+    chips.push({ key: 'categoria', label: `Categoria: ${name}`, remove: dropQuery('categoria') })
+  }
+  if (searchTerm.value) chips.push({ key: 'busca', label: `Busca: ${searchTerm.value}`, remove: clearSearch })
   return chips
 })
 
@@ -239,21 +267,18 @@ function updateQuery(changes: Record<string, string | undefined>) {
   return router.push({ query })
 }
 
-function setType(value: TypeFilter) {
-  updateQuery({ tipo: value === 'all' ? undefined : value })
-}
-function setAccount(value: string) {
-  updateQuery({ conta: value || undefined })
-}
-function setStatus(value: string) {
-  updateQuery({ situacao: value || undefined })
+function clearSearch() {
+  searchTerm.value = ''
+  searchDraft.value = ''
 }
 function clearFilters() {
-  updateQuery({ tipo: undefined, conta: undefined, situacao: undefined })
+  clearSearch()
+  updateQuery({ tipo: undefined, conta: undefined, situacao: undefined, categoria: undefined })
 }
 
 onMounted(() => {
   fetchAccounts().catch(() => {})
+  fetchCategories().catch(() => {})
   fetchSelectedMonth()
 })
 
@@ -267,6 +292,8 @@ function fetchSelectedMonth() {
     ...(activeFilter.value !== 'all' ? { type: activeFilter.value } : {}),
     ...(accountFilter.value !== undefined ? { account_id: accountFilter.value } : {}),
     ...(statusFilter.value ? { status: statusFilter.value } : {}),
+    ...(categoryFilter.value !== undefined ? { category_id: categoryFilter.value } : {}),
+    ...(searchTerm.value ? { q: searchTerm.value } : {}),
   }, { progressive: true })
 }
 
@@ -277,18 +304,20 @@ function changeMonth(offset: number) {
 
 // A seleção não sobrevive à troca de recorte — linhas que somem da tela não
 // podem continuar marcadas para uma exclusão em lote que o usuário não vê mais.
-watch([monthKey, activeFilter, accountFilter, statusFilter], () => {
+watch([monthKey, activeFilter, accountFilter, statusFilter, categoryFilter, searchTerm], () => {
   selectedIds.value = []
   fetchSelectedMonth()
 })
 
 const filteredTransactions = computed(() => {
-  const month = `${selectedMonth.value.getFullYear()}-${String(selectedMonth.value.getMonth() + 1).padStart(2, '0')}`
+  const term = searchTerm.value.toLocaleLowerCase('pt-BR')
   return transactions.value.filter(t =>
-    t.occurred_on.startsWith(month) &&
+    t.occurred_on.startsWith(monthKey.value) &&
     (activeFilter.value === 'all' || t.transaction_type === activeFilter.value) &&
     (accountFilter.value === undefined || t.account_id === accountFilter.value) &&
-    (!statusFilter.value || t.status === statusFilter.value))
+    (!statusFilter.value || t.status === statusFilter.value) &&
+    (categoryFilter.value === undefined || t.category_id === categoryFilter.value) &&
+    (!term || t.description.toLocaleLowerCase('pt-BR').includes(term)))
 })
 watch(filteredTransactions, (rows: Transaction[]) => {
   const visible = new Set(rows.map(t => t.id))
@@ -406,6 +435,7 @@ function confirmDeleteBulk() {
   border-bottom: 1px solid var(--bd);
 }
 .filter-select { flex: 1 1 160px; max-width: 240px; }
+.filter-search { display: flex; gap: 6px; max-width: 360px; }
 .filter-chips { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; flex-basis: 100%; }
 .filter-chip {
   display: inline-flex;
@@ -430,6 +460,7 @@ function confirmDeleteBulk() {
 @media (max-width: 768px) {
   .filter-pills { flex-basis: 100%; }
   .filter-select { max-width: none; }
+  .filter-search { flex-basis: 100%; }
   .filter-chip-remove { min-width: 44px; min-height: 44px; }
   .filter-chips .bulk-link { min-height: 44px; }
   /* No celular o "Lançar" da navegação inferior é o CTA; aqui fica só o ícone. */

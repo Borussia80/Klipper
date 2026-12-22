@@ -14,6 +14,9 @@ module Api
         txns = txns.where(transaction_type: params[:type]) if params[:type]
         txns = txns.where(kind: params[:kind]) if params[:kind]
         txns = txns.where(status: params[:status]) if params[:status]
+        txns = txns.where(category_id: params[:category_id]) if params[:category_id]
+        # % e _ do termo viram texto; o valor vai como bind, nunca interpolado no SQL.
+        txns = txns.where("transactions.description ILIKE ?", "%#{Transaction.sanitize_sql_like(params[:q])}%") if params[:q].present?
         return unless valid_cursor?
 
         render json: paginate_by_cursor(txns.order(occurred_on: :desc, id: :desc))
