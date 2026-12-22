@@ -7,7 +7,7 @@
  */
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest'
 import { ref } from 'vue'
-import { flushPromises } from '@vue/test-utils'
+import { enableAutoUnmount, flushPromises } from '@vue/test-utils'
 import { mountSuspended, mockNuxtImport } from '@nuxt/test-utils/runtime'
 import Transacoes from '../transacoes.vue'
 
@@ -91,6 +91,10 @@ function lastConfirmDeleteCallback() {
   const call = mockOpen.mock.calls.findLast(([name]) => name === 'confirm-delete')
   return call?.[1].onConfirm as () => Promise<void>
 }
+
+// Página de um teste anterior ainda montada reagiria à mesma rota e somaria
+// chamadas às contagens.
+enableAutoUnmount(afterEach)
 
 // O filtro navega pela URL; a navegação do router só termina depois de uma
 // volta do event loop, então flushPromises sozinho não basta.
@@ -480,6 +484,35 @@ describe('transacoes.vue', () => {
       await settle()
 
       expect(lastFilters()).toEqual({ year: 2026, month: 8 })
+    })
+
+    it('"Limpar filtros" com busca e outros filtros faz uma consulta só', async () => {
+      const wrapper = await mountSuspended(Transacoes, { route: '/transacoes?categoria=10' })
+      await settle()
+      await wrapper.get('input[type="search"]').setValue('uber')
+      await wrapper.get('form[role="search"]').trigger('submit')
+      await settle()
+      mockFetchTransactions.mockClear()
+
+      await wrapper.findAll('button').find((b) => b.text().includes('Limpar filtros'))!.trigger('click')
+      await settle()
+
+      expect(mockFetchTransactions).toHaveBeenCalledTimes(1)
+    })
+
+    it('"Limpar filtros" funciona só com a busca ativa', async () => {
+      const wrapper = await mountSuspended(Transacoes, { route: '/transacoes' })
+      await settle()
+      await wrapper.get('input[type="search"]').setValue('uber')
+      await wrapper.get('form[role="search"]').trigger('submit')
+      await settle()
+      mockFetchTransactions.mockClear()
+
+      await wrapper.findAll('button').find((b) => b.text().includes('Limpar filtros'))!.trigger('click')
+      await settle()
+
+      expect(mockFetchTransactions).toHaveBeenCalledTimes(1)
+      expect(lastFilters()).not.toHaveProperty('q')
     })
 
     it('mudar a busca limpa a seleção do lote', async () => {

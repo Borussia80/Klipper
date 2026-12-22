@@ -33,6 +33,7 @@ describe('useApi', () => {
     retryStatusCodes?: number[]
     retryDelay?: (ctx: { options: { retry?: number } }) => number
     timeout?: number
+    onRequest?: (ctx: { options: { headers: Headers } }) => void
   }
   let mockRawFetch: ReturnType<typeof vi.fn> & { raw: ReturnType<typeof vi.fn> }
 
@@ -276,6 +277,19 @@ describe('useApi', () => {
 
       expect(mockRawFetch).toHaveBeenNthCalledWith(2, '/api/v1/auth/refresh', { method: 'POST', retry: 0 })
     })
+  })
+
+  // O ofetch entrega `Headers`: espalhá-lo como objeto perde todos os
+  // cabeçalhos da chamada, sem erro.
+  it('acrescenta o token sem descartar os cabeçalhos da chamada', () => {
+    mockToken.value = 'jwt'
+    useApi()
+    const options = { headers: new Headers({ 'X-Search': 'termo' }) }
+
+    capturedConfig.onRequest!({ options })
+
+    expect(new Headers(options.headers).get('Authorization')).toBe('Bearer jwt')
+    expect(new Headers(options.headers).get('X-Search')).toBe('termo')
   })
 
   it('configures exponential retries for a waking API', () => {

@@ -5,6 +5,7 @@ module Api
       PER_PAGE_MAX = 200
 
       before_action :set_transaction, only: %i[show update destroy restore]
+      before_action :load_search_term, only: :index
 
       def index
         txns = current_user.transactions.kept.includes(:account, :category)
@@ -15,12 +16,24 @@ module Api
         txns = txns.where(kind: params[:kind]) if params[:kind]
         txns = txns.where(status: params[:status]) if params[:status]
         txns = txns.where(category_id: params[:category_id]) if params[:category_id]
-        # % e _ do termo viram texto; o valor vai como bind, nunca interpolado no SQL.
-        txns = txns.where("transactions.description ILIKE ?", "%#{Transaction.sanitize_sql_like(params[:q])}%") if params[:q].present?
+        # % e _ do termo viram texto; o ActiveRecord escapa o valor.
+        txns = txns.where("transactions.description ILIKE ?", "%#{Transaction.sanitize_sql_like(@search_term)}%") if @search_term.present?
         return unless valid_cursor?
 
         render json: paginate_by_cursor(txns.order(occurred_on: :desc, id: :desc))
+      rescue Date::Error
+        render_error("Período inválido", status: :bad_request)
       end
+
+      # O termo é texto de lançamento: vem percent-encoded em cabeçalho, porque
+      # proxies e hosts registram a query string.
+      def load_search_term
+        @search_term = URI.decode_uri_component(request.headers["X-Search"].to_s)
+        raise ArgumentError if !@search_term.valid_encoding? || @search_term.include?("\0") || @search_term.length > 255
+      rescue ArgumentError
+        render_error("Busca inválida", status: :bad_request)
+      end
+      private :load_search_term
 
       def valid_cursor?
         return true unless params[:cursor].present?

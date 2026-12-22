@@ -287,6 +287,25 @@ describe('useTransactions', () => {
         expect((call[1] as { query: object }).query).toMatchObject({ year: 2026, month: 6 })
       }
     })
+
+    // A Vercel e o Render podem registrar a query string; o termo é texto de
+    // lançamento e vai em cabeçalho, codificado porque cabeçalho não leva acento.
+    it('envia a busca no cabeçalho, nunca na query, também ao carregar mais', async () => {
+      mockApiFetch.raw
+        .mockResolvedValueOnce(pagina([makeTx({ id: 1 })], { 'X-Next-Cursor': 'cursor-1' }))
+        .mockResolvedValueOnce(pagina([makeTx({ id: 2 })]))
+
+      const { fetchTransactions, fetchMore } = useTransactions()
+      await fetchTransactions({ year: 2026, q: 'Farmácia ☕' }, { progressive: true })
+      await fetchMore()
+
+      expect(mockApiFetch.raw).toHaveBeenCalledTimes(2)
+      for (const [, options] of mockApiFetch.raw.mock.calls as [string, { query: object; headers: HeadersInit }][]) {
+        expect(options.query).not.toHaveProperty('q')
+        expect(options.query).toMatchObject({ year: 2026 })
+        expect(new Headers(options.headers).get('X-Search')).toBe('Farm%C3%A1cia%20%E2%98%95')
+      }
+    })
   })
 
   // ── totalDebits ────────────────────────────────────────────────────────────
