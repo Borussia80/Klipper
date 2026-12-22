@@ -6,6 +6,11 @@ RSpec.describe "Transactions API", type: :request do
   let(:account)  { create(:account, user: user) }
   let(:category) { create(:category, user: user, icon: "food") }
 
+  # O termo viaja percent-encoded no cabeçalho, como o frontend envia.
+  def search_headers(term)
+    headers.merge("X-Search" => URI.encode_uri_component(term))
+  end
+
   describe "GET /api/v1/transactions" do
     let!(:june_txn) do
       create(:transaction, user: user, account: account, category: category,
@@ -68,7 +73,7 @@ RSpec.describe "Transactions API", type: :request do
     it "busca por trecho da descrição sem diferenciar maiúsculas" do
       farmacia = create(:transaction, user: user, account: account, category: category, description: "Farmácia Pague Menos")
 
-      get "/api/v1/transactions?q=#{CGI.escape("pague")}", headers: headers
+      get "/api/v1/transactions", headers: search_headers("FARMÁCIA pague")
 
       expect(json_response.map { |t| t[:id] }).to eq([ farmacia.id ])
     end
@@ -77,20 +82,20 @@ RSpec.describe "Transactions API", type: :request do
       literal = create(:transaction, user: user, account: account, category: category, description: "Desconto 10%_off")
       create(:transaction, user: user, account: account, category: category, description: "Desconto 10 reais")
 
-      get "/api/v1/transactions?q=#{CGI.escape("10%_")}", headers: headers
+      get "/api/v1/transactions", headers: search_headers("10%_")
 
       expect(json_response.map { |t| t[:id] }).to eq([ literal.id ])
     end
 
     it "não quebra com aspas e barra invertida na busca" do
-      get "/api/v1/transactions?q=#{CGI.escape("O'Brien \\ \"x\"")}", headers: headers
+      get "/api/v1/transactions", headers: search_headers("O'Brien \\ \"x\"")
 
       expect(response).to have_http_status(:ok)
       expect(json_response).to eq([])
     end
 
     it "ignora busca vazia" do
-      get "/api/v1/transactions?q=", headers: headers
+      get "/api/v1/transactions", headers: search_headers(" ")
 
       expect(json_response.length).to eq(2)
     end
@@ -106,11 +111,11 @@ RSpec.describe "Transactions API", type: :request do
       create(:transaction, user: user, account: account, category: other_category,
         description: "Uber outro mês", occurred_on: Date.new(2026, 5, 10))
 
-      query = "year=2026&month=6&category_id=#{other_category.id}&q=uber&per_page=1"
-      get "/api/v1/transactions?#{query}", headers: headers
+      query = "year=2026&month=6&category_id=#{other_category.id}&per_page=1"
+      get "/api/v1/transactions?#{query}", headers: search_headers("uber")
       first_page = json_response.map { |t| t[:id] }
       cursor = response.headers["X-Next-Cursor"]
-      get "/api/v1/transactions?#{query}&cursor=#{CGI.escape(cursor)}", headers: headers
+      get "/api/v1/transactions?#{query}&cursor=#{CGI.escape(cursor)}", headers: search_headers("uber")
 
       expect(first_page + json_response.map { |t| t[:id] }).to eq([ alvo_novo.id, alvo_antigo.id ])
       expect(response.headers["X-Next-Cursor"]).to eq("")
@@ -125,23 +130,54 @@ RSpec.describe "Transactions API", type: :request do
       get "/api/v1/transactions?category_id=#{categoria_alheia.id}", headers: headers
       expect(json_response).to eq([])
 
-      get "/api/v1/transactions?q=segredo", headers: headers
+      get "/api/v1/transactions", headers: search_headers("segredo")
       expect(json_response).to eq([])
     end
 
-    # O termo de busca é texto de lançamento: não pode ficar no log da API,
-    # nem na linha "Started GET" nem em "Parameters".
+    it "aceita o termo no limite de 255 caracteres e recusa acima dele" do
+      get "/api/v1/transactions", headers: search_headers("á" * 255)
+      expect(response).to have_http_status(:ok)
+
+      get "/api/v1/transactions", headers: search_headers("á" * 256)
+      expect(response).to have_http_status(:bad_request)
+    end
+
+    # Byte nulo e UTF-8 inválido derrubariam a consulta no Postgres com 500.
+    { "percent-encoding quebrado" => "%ZZ", "UTF-8 inválido" => "%FF", "byte nulo" => "a%00b" }.each do |caso, valor|
+      it "responde 400, e não 500, a termo com #{caso}" do
+        get "/api/v1/transactions", headers: headers.merge("X-Search" => valor)
+
+        expect(response).to have_http_status(:bad_request)
+        expect(json_response[:error]).to eq("Filtro inválido")
+      end
+    end
+
+    it "responde 400, e não 500, a mês inexistente" do
+      get "/api/v1/transactions?year=2026&month=13", headers: headers
+
+      expect(response).to have_http_status(:bad_request)
+    end
+
+    # A URL é a mesma com ou sem busca: cache compartilhado entregaria a
+    # resposta de um termo para outro.
+    it "não permite cache compartilhado da resposta" do
+      get "/api/v1/transactions", headers: search_headers("uber")
+
+      expect(response.headers["Cache-Control"]).to include("private", "max-age=0", "must-revalidate")
+    end
+
+    # O termo é texto de lançamento: não pode ficar no log da API. O `q` antigo
+    # segue filtrado porque uma aba com o frontend anterior ainda o envia.
     it "não grava o termo de busca no log" do
       io = StringIO.new
       captura = ActiveSupport::Logger.new(io, level: :info)
       Rails.logger.broadcast_to(captura)
 
-      get "/api/v1/transactions?q=#{CGI.escape("remédio controlado")}", headers: headers
+      get "/api/v1/transactions?q=ficticio-antigo", headers: search_headers("ficticio-novo")
 
       expect(response).to have_http_status(:ok)
       expect(io.string).to include("/api/v1/transactions")
-      expect(io.string).not_to include("rem%C3%A9dio")
-      expect(io.string).not_to include("remédio")
+      expect(io.string).not_to include("ficticio")
     ensure
       Rails.logger.stop_broadcasting_to(captura)
     end

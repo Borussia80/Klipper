@@ -482,6 +482,35 @@ describe('transacoes.vue', () => {
       expect(lastFilters()).toEqual({ year: 2026, month: 8 })
     })
 
+    it('"Limpar filtros" com busca e outros filtros faz uma consulta só', async () => {
+      const wrapper = await mountSuspended(Transacoes, { route: '/transacoes?categoria=10' })
+      await settle()
+      await wrapper.get('input[type="search"]').setValue('uber')
+      await wrapper.get('form[role="search"]').trigger('submit')
+      await settle()
+      mockFetchTransactions.mockClear()
+
+      await wrapper.findAll('button').find((b) => b.text().includes('Limpar filtros'))!.trigger('click')
+      await settle()
+
+      expect(mockFetchTransactions).toHaveBeenCalledTimes(1)
+    })
+
+    it('"Limpar filtros" funciona só com a busca ativa', async () => {
+      const wrapper = await mountSuspended(Transacoes, { route: '/transacoes' })
+      await settle()
+      await wrapper.get('input[type="search"]').setValue('uber')
+      await wrapper.get('form[role="search"]').trigger('submit')
+      await settle()
+      mockFetchTransactions.mockClear()
+
+      await wrapper.findAll('button').find((b) => b.text().includes('Limpar filtros'))!.trigger('click')
+      await settle()
+
+      expect(mockFetchTransactions).toHaveBeenCalledTimes(1)
+      expect(lastFilters()).not.toHaveProperty('q')
+    })
+
     it('mudar a busca limpa a seleção do lote', async () => {
       const wrapper = await mountSuspended(Transacoes, { route: '/transacoes' })
       await settle()
