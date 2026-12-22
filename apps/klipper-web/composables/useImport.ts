@@ -33,31 +33,42 @@ export interface PreviewResponse {
   warnings: PreviewWarning[]
 }
 
+// Lote de importação: o registro IMPORT_DATA do log de auditoria. Os anteriores
+// ao UX-10 têm `metadata` vazio.
+export interface ImportLot {
+  id: number
+  status: 'success' | 'failure'
+  created_at: string
+  record_count: number
+  metadata: {
+    source?: string | null
+    account_id?: number
+    imported?: number
+    duplicates?: number
+    errors?: number
+    transaction_ids?: number[]
+  }
+}
+
+const SOURCE_LABELS: Record<string, string> = {
+  csv: 'CSV',
+  itau_extrato: 'Extrato Itaú (conta-corrente)',
+  itau_fatura: 'Fatura Itaú (cartão de crédito)',
+  nubank_fatura: 'Fatura Nubank (cartão de crédito)',
+  santander_extrato: 'Extrato Santander',
+  btg_extrato: 'Extrato BTG',
+}
+
+export function importSourceLabel(source?: string | null): string {
+  return source ? SOURCE_LABELS[source] ?? source : 'Origem não registrada'
+}
+
 export function useImport() {
   const { apiFetch } = useApi()
   const result = ref<ImportResult | null>(null)
   const preview = ref<PreviewResponse | null>(null)
   const isLoading = ref(false)
   const error = ref<string | null>(null)
-
-  async function uploadFile(file: File, accountId?: number) {
-    isLoading.value = true
-    error.value = null
-    result.value = null
-    try {
-      const body = new FormData()
-      body.append('file', file)
-      if (accountId) body.append('account_id', String(accountId))
-      result.value = await apiFetch<ImportResult>('/api/v1/imports', {
-        method: 'POST',
-        body,
-      })
-    } catch {
-      error.value = 'Erro ao processar arquivo. Verifique o formato e tente novamente.'
-    } finally {
-      isLoading.value = false
-    }
-  }
 
   async function previewFile(file: File, accountId?: number) {
     isLoading.value = true
@@ -116,11 +127,15 @@ export function useImport() {
     }
   }
 
+  function fetchImports() {
+    return apiFetch<ImportLot[]>('/api/v1/audit_logs', { query: { event_type: 'IMPORT_DATA' } })
+  }
+
   function reset() {
     result.value = null
     preview.value = null
     error.value = null
   }
 
-  return { result, preview, isLoading, error, uploadFile, previewFile, previewCsvFile, confirmImport, reset }
+  return { result, preview, isLoading, error, previewFile, previewCsvFile, confirmImport, fetchImports, reset }
 }

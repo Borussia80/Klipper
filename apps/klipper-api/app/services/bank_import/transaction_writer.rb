@@ -32,21 +32,24 @@ module BankImport
       # em nenhum orçamento (spec 03, L-5).
       category = %w[card_payment transfer].include?(kind) ? nil : AutoCategorizerService.call(description, @user)
 
-      @user.transactions.create!(
-        description: description,
-        amount: amount.abs,
-        transaction_type: tx_type,
-        kind: kind,
-        occurred_on: occurred_on,
-        category: category,
-        account_id: @account_id,
-        installment_number: installment_number,
-        installment_total: installment_total,
-        notes: notes,
-        member_id: member_id,
-        dedupe_hash: hash,
-        external_id: external_id
-      )
+      # Savepoint: a duplicata de uma corrida não invalida a transação do lote.
+      Transaction.transaction(requires_new: true) do
+        @user.transactions.create!(
+          description: description,
+          amount: amount.abs,
+          transaction_type: tx_type,
+          kind: kind,
+          occurred_on: occurred_on,
+          category: category,
+          account_id: @account_id,
+          installment_number: installment_number,
+          installment_total: installment_total,
+          notes: notes,
+          member_id: member_id,
+          dedupe_hash: hash,
+          external_id: external_id
+        )
+      end
     rescue ActiveRecord::RecordNotUnique
       DUPLICATE
     end

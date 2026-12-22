@@ -562,17 +562,6 @@ RSpec.describe "Api::V1::Imports", type: :request do
       expect(log.metadata.to_json).not_to match(/FICTICIA|99\/99/)
     end
 
-    it "o PDF registra o layout reconhecido como origem" do
-      with_pdf_fixture("itau_extrato.pdf") do
-        file = Rack::Test::UploadedFile.new(pdf_fixture_path("itau_extrato.pdf").to_s, "application/pdf")
-        post "/api/v1/imports/preview", params: { file: }, headers: auth_headers
-      end
-      post "/api/v1/imports/confirm",
-           params: { rows: JSON.parse(response.body)["rows"], account_id: account.id }, headers: auth_headers
-
-      expect(AuditLog.last.metadata["source"]).to eq("itau_extrato")
-    end
-
     it "não deixa lançamento sem lote: se o registro falha, nada é importado" do
       rows = [ signed_row(occurred_on: "2026-06-25", description: "FICTICIO", amount: "-37.50") ]
       allow(AuditLog).to receive(:create!).and_raise(ActiveRecord::StatementInvalid)

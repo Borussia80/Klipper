@@ -38,6 +38,15 @@ RSpec.describe PdfImportService do
       expect(queries.grep(/FROM "transactions"/).size).to eq(1)
     end
 
+    it "leva o layout reconhecido e os lançamentos criados do preview ao resultado do confirm (UX-10)" do
+      stub_pdf_rows([ parsed_row(description: "COMPRA FICTICIA", amount: "-10.00") ])
+
+      result = service.confirm(service.preview(StringIO.new("fake")).rows)
+
+      expect(result.source).to eq("itau_extrato")
+      expect(result.transaction_ids).to eq(user.transactions.ids)
+    end
+
     it "keeps own_transfer nil and preserves the preview when no identity is registered" do
       stub_pdf_rows([ parsed_row(description: "PIX TRANSF Jose Teste Da Silva", amount: "-500.00") ])
 

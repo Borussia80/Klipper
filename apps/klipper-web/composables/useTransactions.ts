@@ -14,6 +14,8 @@ export interface Transaction {
   status?: 'previsto' | 'efetivado' | 'conciliado'
   deleted_at?: string | null
   transfer_pair_id?: string | null
+  /** Só o importador grava; ausente em lançamento manual. */
+  dedupe_hash?: string | null
 }
 
 export interface TransactionFilters {

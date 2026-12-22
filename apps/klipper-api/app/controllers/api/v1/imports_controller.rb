@@ -19,18 +19,9 @@ module Api
 
         checksum = compute_checksum(file)
 
-        result = CsvImportService.new(
-          @current_user,
-          file,
-          account_id: params[:account_id]
-        ).call
-
-        total = result.imported + result.duplicates
-        status = result.errors.empty? ? "success" : (total.positive? ? "success" : "failure")
-
-        record_import_audit(status: status, record_count: total, checksum: checksum)
-
-        render json: { imported: result.imported, duplicates: result.duplicates, errors: result.errors }, status: :ok
+        import_batch(checksum: checksum) do
+          CsvImportService.new(@current_user, file, account_id: params[:account_id]).call
+        end
       rescue BankImport::FileGuard::InvalidFile => e
         record_import_audit(status: "failure", record_count: 0)
         render json: { error: e.message }, status: :unprocessable_entity
@@ -80,30 +71,44 @@ module Api
           return render json: { error: "Conta de destino obrigatória" }, status: :unprocessable_entity
         end
 
-        result = PdfImportService.new(@current_user, account_id: params[:account_id]).confirm(confirm_rows)
-
-        total = result.imported + result.duplicates
-        status = result.errors.empty? ? "success" : (total.positive? ? "success" : "failure")
-
-        record_import_audit(status: status, record_count: total)
-
-        render json: { imported: result.imported, duplicates: result.duplicates, errors: result.errors }, status: :ok
+        import_batch do
+          PdfImportService.new(@current_user, account_id: params[:account_id]).confirm(confirm_rows)
+        end
       end
 
       private
+
+      # O AuditLog é o registro do lote: é imutável, e grava na mesma transação
+      # dos lançamentos para nenhum ficar sem origem (UX-10).
+      def import_batch(checksum: nil)
+        result = AuditLog.transaction do
+          yield.tap do |r|
+            total = r.imported + r.duplicates
+            record_import_audit(
+              status: r.errors.empty? || total.positive? ? "success" : "failure",
+              record_count: total, checksum: checksum,
+              metadata: { source: r.source, account_id: params[:account_id].to_i, imported: r.imported,
+                          duplicates: r.duplicates, errors: r.errors.size, transaction_ids: r.transaction_ids }
+            )
+          end
+        end
+
+        render json: { imported: result.imported, duplicates: result.duplicates, errors: result.errors }, status: :ok
+      end
 
       def confirm_rows
         permitted = params.permit(rows: [ :occurred_on, :description, :amount, :installment_number, :installment_total, :page, :member_id, :kind, :token ])[:rows] || []
         permitted.map(&:to_h)
       end
 
-      def record_import_audit(status:, record_count:, checksum: nil)
+      def record_import_audit(status:, record_count:, checksum: nil, metadata: {})
         AuditLog.create!(
           user: @current_user,
           event_type: "IMPORT_DATA",
           status: status,
           record_count: record_count,
-          checksum: checksum
+          checksum: checksum,
+          metadata: metadata
         )
       end
 

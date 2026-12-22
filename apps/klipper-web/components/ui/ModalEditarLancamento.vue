@@ -114,6 +114,10 @@
       aria-label="Data do lançamento"
     />
 
+    <!-- Origem (UX-10) -->
+    <p class="flbl">Origem</p>
+    <p data-testid="transaction-origin" aria-live="polite" style="font-size:13px;color:var(--t2);margin:0 0 24px">{{ origin }}</p>
+
     <!-- Validation error -->
     <div
       v-if="error"
@@ -151,12 +155,37 @@ const {
   validate, isValid, buildPayload, fillFrom,
 } = useLancamentoForm()
 
+const { fetchImports } = useImport()
+const { formatDateTime } = useFormatters()
+
 const isLoading = ref(false)
+const origin = ref('')
+
+async function loadOrigin(transaction: Transaction) {
+  if (!transaction.dedupe_hash) {
+    origin.value = 'Lançado manualmente'
+    return
+  }
+  origin.value = 'Consultando…'
+  let text: string
+  try {
+    const lot = (await fetchImports()).find(({ metadata }) => metadata.transaction_ids?.includes(transaction.id))
+    text = lot
+      ? `${importSourceLabel(lot.metadata.source)} · Lote ${lot.id} · ${formatDateTime(lot.created_at)}`
+      : 'Importado, lote não registrado'
+  } catch {
+    text = 'Não foi possível consultar a origem'
+  }
+  // Outro lançamento pode ter sido aberto enquanto a consulta corria.
+  if (props.transaction?.id === transaction.id) origin.value = text
+}
 
 watch(
   () => props.transaction,
   (transaction: Transaction | null) => {
-    if (transaction) fillFrom(transaction)
+    if (!transaction) return
+    fillFrom(transaction)
+    loadOrigin(transaction)
   },
   { immediate: true },
 )
