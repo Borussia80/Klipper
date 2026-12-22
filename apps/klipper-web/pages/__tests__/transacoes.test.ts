@@ -70,6 +70,16 @@ mockNuxtImport('useAccounts', () => () => ({
   fetchAccounts: mockFetchAccounts,
 }))
 
+const mockCategories = ref([
+  { id: 10, name: 'Mercado' },
+  { id: 11, name: 'Saúde' },
+])
+const mockFetchCategories = vi.fn()
+mockNuxtImport('useCategories', () => () => ({
+  categories: mockCategories,
+  fetchCategories: mockFetchCategories,
+}))
+
 mockNuxtImport('useToast', () => () => ({
   addToast: mockAddToast,
   removeToast: vi.fn(),
@@ -101,6 +111,7 @@ describe('transacoes.vue', () => {
     mockError.value = null
     mockDeleteTransaction.mockResolvedValue(undefined)
     mockFetchAccounts.mockResolvedValue(undefined)
+    mockFetchCategories.mockResolvedValue(undefined)
     // Os filtros navegam pela URL; sem sessão, o middleware global de auth
     // redirecionaria toda navegação do teste para /login.
     document.cookie = 'klipper_token=token-de-teste; path=/'
@@ -415,6 +426,92 @@ describe('transacoes.vue', () => {
       await settle()
 
       expect(wrapper.find('.bulk-toolbar').exists()).toBe(false)
+    })
+
+    // UX-09 (parte 2): categoria vai para a URL como id; o texto da busca vai
+    // só para a API, nunca para a URL da página.
+    it('categoria grava o id na URL, busca no servidor e vira chip', async () => {
+      const wrapper = await mountSuspended(Transacoes, { route: '/transacoes' })
+      await settle()
+
+      await wrapper.get('select[aria-label="Categoria"]').setValue('11')
+      await settle()
+
+      expect(wrapper.vm.$router.currentRoute.value.query.categoria).toBe('11')
+      expect(lastFilters()).toEqual(expect.objectContaining({ category_id: 11 }))
+      expect(wrapper.get('[data-testid="filter-chip-categoria"]').text()).toContain('Saúde')
+    })
+
+    it('busca por Enter vai à API e não aparece na URL', async () => {
+      const wrapper = await mountSuspended(Transacoes, { route: '/transacoes?conta=1' })
+      await settle()
+
+      await wrapper.get('input[type="search"]').setValue('Farmácia')
+      await wrapper.get('form[role="search"]').trigger('submit')
+      await settle()
+
+      expect(lastFilters()).toEqual(expect.objectContaining({ account_id: 1, q: 'Farmácia' }))
+      expect(wrapper.vm.$router.currentRoute.value.fullPath).not.toContain('Farm')
+      expect(wrapper.get('[data-testid="filter-chip-busca"]').text()).toContain('Farmácia')
+    })
+
+    it('remover o chip da busca refaz a consulta sem o termo', async () => {
+      const wrapper = await mountSuspended(Transacoes, { route: '/transacoes' })
+      await settle()
+      await wrapper.get('input[type="search"]').setValue('uber')
+      await wrapper.get('form[role="search"]').trigger('submit')
+      await settle()
+
+      await wrapper.get('[data-testid="filter-chip-busca"] button').trigger('click')
+      await settle()
+
+      expect(lastFilters()).not.toHaveProperty('q')
+      expect((wrapper.get('input[type="search"]').element as HTMLInputElement).value).toBe('')
+    })
+
+    it('"Limpar filtros" também limpa a busca e a categoria', async () => {
+      const wrapper = await mountSuspended(Transacoes, { route: '/transacoes?categoria=10' })
+      await settle()
+      await wrapper.get('input[type="search"]').setValue('uber')
+      await wrapper.get('form[role="search"]').trigger('submit')
+      await settle()
+
+      await wrapper.findAll('button').find((b) => b.text().includes('Limpar filtros'))!.trigger('click')
+      await settle()
+
+      expect(lastFilters()).toEqual({ year: 2026, month: 8 })
+    })
+
+    it('mudar a busca limpa a seleção do lote', async () => {
+      const wrapper = await mountSuspended(Transacoes, { route: '/transacoes' })
+      await settle()
+      await wrapper.find('.tx-checkbox').trigger('click')
+
+      await wrapper.get('input[type="search"]').setValue('mercado')
+      await wrapper.get('form[role="search"]').trigger('submit')
+      await settle()
+
+      expect(wrapper.find('.bulk-toolbar').exists()).toBe(false)
+    })
+
+    // Um lançamento criado ou restaurado entra na lista local mesmo fora do
+    // recorte; a tela só mostra o que bate com os filtros ativos.
+    it('a lista mostra só o que bate com categoria e busca, sem diferenciar maiúsculas', async () => {
+      mockTransactions.value = [
+        { ...transaction, id: 30, category_id: 11, description: 'Farmácia Central' },
+        { ...transaction, id: 31, category_id: 11, description: 'Consulta' },
+        { ...transaction, id: 32, category_id: 10, description: 'FARMÁCIA do mercado' },
+      ]
+      const wrapper = await mountSuspended(Transacoes, { route: '/transacoes?categoria=11' })
+      await settle()
+      await wrapper.get('input[type="search"]').setValue('farmácia')
+      await wrapper.get('form[role="search"]').trigger('submit')
+      await settle()
+
+      const text = wrapper.text()
+      expect(text).toContain('Farmácia Central')
+      expect(text).not.toContain('Consulta')
+      expect(text).not.toContain('FARMÁCIA do mercado')
     })
   })
 })

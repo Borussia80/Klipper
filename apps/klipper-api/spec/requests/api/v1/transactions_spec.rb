@@ -53,6 +53,98 @@ RSpec.describe "Transactions API", type: :request do
       get "/api/v1/transactions"
       expect(response).to have_http_status(:unauthorized)
     end
+
+    # UX-09: categoria e busca por descrição no próprio index, combináveis com
+    # os demais filtros e com o cursor.
+    it "filtra por category_id" do
+      other_category = create(:category, user: user)
+      other = create(:transaction, user: user, account: account, category: other_category)
+
+      get "/api/v1/transactions?category_id=#{other_category.id}", headers: headers
+
+      expect(json_response.map { |t| t[:id] }).to eq([ other.id ])
+    end
+
+    it "busca por trecho da descrição sem diferenciar maiúsculas" do
+      farmacia = create(:transaction, user: user, account: account, category: category, description: "Farmácia Pague Menos")
+
+      get "/api/v1/transactions?q=#{CGI.escape("pague")}", headers: headers
+
+      expect(json_response.map { |t| t[:id] }).to eq([ farmacia.id ])
+    end
+
+    it "trata % e _ da busca como texto, não como curinga" do
+      literal = create(:transaction, user: user, account: account, category: category, description: "Desconto 10%_off")
+      create(:transaction, user: user, account: account, category: category, description: "Desconto 10 reais")
+
+      get "/api/v1/transactions?q=#{CGI.escape("10%_")}", headers: headers
+
+      expect(json_response.map { |t| t[:id] }).to eq([ literal.id ])
+    end
+
+    it "não quebra com aspas e barra invertida na busca" do
+      get "/api/v1/transactions?q=#{CGI.escape("O'Brien \\ \"x\"")}", headers: headers
+
+      expect(response).to have_http_status(:ok)
+      expect(json_response).to eq([])
+    end
+
+    it "ignora busca vazia" do
+      get "/api/v1/transactions?q=", headers: headers
+
+      expect(json_response.length).to eq(2)
+    end
+
+    it "combina categoria, busca, mês e cursor" do
+      other_category = create(:category, user: user)
+      alvo_novo = create(:transaction, user: user, account: account, category: other_category,
+        description: "Uber trabalho", occurred_on: Date.new(2026, 6, 20))
+      alvo_antigo = create(:transaction, user: user, account: account, category: other_category,
+        description: "Uber casa", occurred_on: Date.new(2026, 6, 2))
+      create(:transaction, user: user, account: account, category: category,
+        description: "Uber outra categoria", occurred_on: Date.new(2026, 6, 10))
+      create(:transaction, user: user, account: account, category: other_category,
+        description: "Uber outro mês", occurred_on: Date.new(2026, 5, 10))
+
+      query = "year=2026&month=6&category_id=#{other_category.id}&q=uber&per_page=1"
+      get "/api/v1/transactions?#{query}", headers: headers
+      first_page = json_response.map { |t| t[:id] }
+      cursor = response.headers["X-Next-Cursor"]
+      get "/api/v1/transactions?#{query}&cursor=#{CGI.escape(cursor)}", headers: headers
+
+      expect(first_page + json_response.map { |t| t[:id] }).to eq([ alvo_novo.id, alvo_antigo.id ])
+      expect(response.headers["X-Next-Cursor"]).to eq("")
+    end
+
+    it "não devolve lançamentos de outro usuário pela categoria nem pela busca" do
+      intruso = create(:user)
+      categoria_alheia = create(:category, user: intruso)
+      create(:transaction, user: intruso, account: create(:account, user: intruso),
+        category: categoria_alheia, description: "Segredo alheio")
+
+      get "/api/v1/transactions?category_id=#{categoria_alheia.id}", headers: headers
+      expect(json_response).to eq([])
+
+      get "/api/v1/transactions?q=segredo", headers: headers
+      expect(json_response).to eq([])
+    end
+
+    # O termo de busca é texto de lançamento: não pode ficar no log da API,
+    # nem na linha "Started GET" nem em "Parameters".
+    it "não grava o termo de busca no log" do
+      io = StringIO.new
+      captura = ActiveSupport::Logger.new(io, level: :info)
+      Rails.logger.broadcast_to(captura)
+
+      get "/api/v1/transactions?q=#{CGI.escape("remédio controlado")}", headers: headers
+
+      expect(response).to have_http_status(:ok)
+      expect(io.string).to include("/api/v1/transactions")
+      expect(io.string).not_to include("rem%C3%A9dio")
+      expect(io.string).not_to include("remédio")
+    ensure
+      Rails.logger.stop_broadcasting_to(captura)
+    end
   end
 
   describe "GET /api/v1/transactions — paginação por cursor" do
