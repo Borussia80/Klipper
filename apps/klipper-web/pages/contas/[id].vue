@@ -7,7 +7,10 @@
       <label>Até <input v-model="to" type="date" :min="from" required /></label>
       <button class="btn btn-g" type="submit" :disabled="loading">Aplicar período</button>
     </form>
-    <div v-if="error" role="alert" class="error">{{ error }}</div>
+    <div v-if="error" role="alert" class="error">
+      {{ error }}
+      <button class="btn btn-g retry" type="button" :disabled="loading" @click="loadHistory()">Tentar novamente</button>
+    </div>
     <UiSkeletonCard v-if="loading && !history" />
     <template v-else-if="history">
       <p class="eyebrow">Histórico de saldo</p>
@@ -19,7 +22,7 @@
       <div v-if="!history.entries.length" class="empty">Não há movimentos efetivados neste período.</div>
       <ol v-else class="history-list">
         <li v-for="entry in history.entries" :key="entry.id">
-          <span>{{ entry.description }} · {{ entry.occurred_on }}</span>
+          <span>{{ entry.description }} · {{ formatFullDate(entry.occurred_on) }}</span>
           <span class="mono" :class="Number(entry.delta) >= 0 ? 'income' : 'expense'">
             {{ Number(entry.delta) >= 0 ? '+' : '−' }} {{ formatBRL(Math.abs(Number(entry.delta))) }}
           </span>
@@ -39,7 +42,7 @@ import type { Account, BalanceHistory, BalanceHistoryEntry } from '~/composables
 definePageMeta({ layout: 'app' })
 const route = useRoute()
 const { accounts, fetchBalanceHistory } = useAccounts()
-const { formatBRL } = useFormatters()
+const { formatBRL, formatFullDate } = useFormatters()
 const history = ref<BalanceHistory | null>(null)
 const error = ref<string | null>(null)
 const id = Number(route.params.id)
@@ -99,6 +102,7 @@ onUnmounted(() => { version++ })
 .history-period button { min-height:44px; }
 
 .back-link { color: var(--blue); font-size: 13px; text-decoration: none; }
+.retry { display: block; min-height: 44px; margin-top: 10px; }
 h1 { color: var(--t1); font-size: 24px; margin: 4px 0 18px; }
 .eyebrow { color: var(--t3); font-size: 11px; margin: 18px 0 0; text-transform: uppercase; letter-spacing: .08em; }
 .balance-card { background: var(--sf); border: 1px solid var(--bd2); border-radius: var(--r); display: grid; gap: 6px; padding: 18px; }

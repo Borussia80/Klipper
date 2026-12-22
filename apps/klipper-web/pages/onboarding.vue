@@ -22,10 +22,12 @@
           Passo {{ currentStep }} de 3
         </div>
 
-        <!-- ═══ STEP 1 — Conectar banco ═══ -->
+        <!-- ═══ STEP 1 — Bancos (conta manual) ═══ -->
+        <!-- UX-07: o Klipper não conecta em banco. Cada banco escolhido vira uma
+             conta manual, e o extrato entra pelo importador de PDF/CSV. -->
         <template v-if="currentStep === 1">
-          <h1 style="font-size:22px;font-weight:300;letter-spacing:-.02em;color:var(--t1);margin-bottom:6px">Conecte sua conta bancária</h1>
-          <div style="font-size:13px;color:var(--t3);margin-bottom:24px">Klipper lê os dados, nunca movimenta</div>
+          <h1 style="font-size:22px;font-weight:300;letter-spacing:-.02em;color:var(--t1);margin-bottom:6px">Quais bancos você usa?</h1>
+          <div style="font-size:13px;color:var(--t3);margin-bottom:24px">Cada banco escolhido vira uma conta manual. Você lança os movimentos ou importa o extrato em PDF ou CSV.</div>
 
           <!-- Bank grid -->
           <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:20px">
@@ -45,17 +47,17 @@
             </div>
           </div>
 
-          <!-- Import OFX/CSV — chega no Sprint 2 (adapters de import) -->
+          <!-- Cria as contas escolhidas e leva ao importador, que já existe. -->
           <button
             class="btn"
-            style="width:100%;height:40px;background:transparent;border:1px solid var(--bd2);color:var(--t3);font-size:12px;margin-bottom:24px;cursor:not-allowed;opacity:.6"
-            disabled
-            title="Em breve — importe seu extrato depois do onboarding, em /importar"
+            style="width:100%;height:44px;background:transparent;border:1px solid var(--bd2);color:var(--t2);font-size:12px;margin-bottom:24px"
+            :disabled="isFinishing"
+            @click="finish('/importar')"
           >
             <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
               <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/>
             </svg>
-            Importar extrato (em breve)
+            Importar extrato (PDF ou CSV)
           </button>
 
           <!-- Actions -->
@@ -76,38 +78,17 @@
         <!-- ═══ STEP 2 — Investimentos ═══ -->
         <template v-else-if="currentStep === 2">
           <h1 style="font-size:22px;font-weight:300;letter-spacing:-.02em;color:var(--t1);margin-bottom:6px">Seus investimentos</h1>
-          <div style="font-size:13px;color:var(--t3);margin-bottom:24px">Importamos seu extrato da B3</div>
+          <div style="font-size:13px;color:var(--t3);margin-bottom:24px">Cadastre suas posições manualmente, agora ou depois, na tela Investimentos.</div>
 
-          <!-- Import de investimentos — chega no Sprint 2, não fake-interativo -->
-          <div
-            style="border:2px dashed var(--bd2);border-radius:12px;padding:48px 24px;text-align:center;margin-bottom:20px;opacity:.6"
+          <!-- UX-07: sem promessa de importação da B3 ou conexão com corretora. -->
+          <button
+            class="btn"
+            style="width:100%;height:44px;background:transparent;border:1px solid var(--bd2);color:var(--t2);font-size:12px;margin-bottom:24px"
+            :disabled="isFinishing"
+            @click="finish('/investimentos')"
           >
-            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="color:var(--t3);margin:0 auto 10px;display:block">
-              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/>
-            </svg>
-            <div style="font-size:13px;color:var(--t2);margin-bottom:4px">Importação de extrato B3 em breve</div>
-            <div style="font-size:12px;color:var(--t3)">Você pode cadastrar seus investimentos depois, em /investimentos</div>
-          </div>
-
-          <!-- Alt actions -->
-          <div style="display:flex;gap:10px;margin-bottom:24px">
-            <button
-              class="btn"
-              style="flex:1;height:40px;background:transparent;border:1px solid var(--bd2);color:var(--t3);font-size:12px;cursor:not-allowed;opacity:.6"
-              disabled
-              title="Em breve"
-            >
-              Conectar com corretora
-            </button>
-            <button
-              class="btn"
-              style="flex:1;height:40px;background:transparent;border:1px solid var(--bd2);color:var(--t3);font-size:12px;cursor:not-allowed;opacity:.6"
-              disabled
-              title="Em breve — cadastre em /investimentos"
-            >
-              Adicionar manualmente
-            </button>
-          </div>
+            Cadastrar investimentos agora
+          </button>
 
           <!-- Actions -->
           <div style="display:flex;justify-content:space-between">
@@ -158,7 +139,7 @@
           <!-- Actions -->
           <div style="display:flex;justify-content:space-between">
             <button class="btn" style="background:transparent;border:1px solid var(--bd2);color:var(--t3);height:40px" @click="prev">← Voltar</button>
-            <button class="btn btn-p" style="height:40px;padding:0 20px;font-size:12px" :disabled="isFinishing" @click="finish">
+            <button class="btn btn-p" style="height:40px;padding:0 20px;font-size:12px" :disabled="isFinishing" @click="finish()">
               <span v-if="isFinishing" class="btn-spinner" />
               <span v-else>Começar a usar Klipper →</span>
             </button>
@@ -224,7 +205,9 @@ function prev() {
   if (currentStep.value > 1) currentStep.value--
 }
 
-async function finish() {
+// Conclui criando as contas e o orçamento escolhidos; o destino muda conforme
+// o caminho que a pessoa escolheu (painel, importador ou investimentos).
+async function finish(destination = '/dashboard') {
   isFinishing.value = true
   try {
     const bankNames = banks
@@ -233,7 +216,7 @@ async function finish() {
     const goal = goals.find((g) => g.id === selectedGoal.value) ?? null
 
     await completeOnboarding({ bankNames, goal, savingsGoal: savingsGoal.value })
-    await navigateTo('/dashboard')
+    await navigateTo(destination)
   } catch {
     addToast('Não foi possível concluir o onboarding. Tente novamente.', 'alert')
   } finally {
