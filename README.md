@@ -3,7 +3,7 @@
 Sistema pessoal de gestão financeira e patrimonial. Matemática ancora. Narrativa sem
 evidência não altera decisão. Código sem teste não entra.
 
-**Stack:** Nuxt 3.21 (Vue 3, SPA/PWA) · Rails 8 (PostgreSQL, JWT) · Vercel · Render · Neon
+**Stack:** Nuxt 3.21 (Vue 3, SPA/PWA) · Rails 8 (PostgreSQL, JWT) · Vercel (web) · Render (API) · Neon (PostgreSQL, conforme configuração documentada)
 
 **Produção:** https://klipper.quebec.com.br · **Repo:** https://github.com/Borussia80/Klipper
 
@@ -18,7 +18,7 @@ apps/
   quebec-web/     ← Nuxt 3.21 — landing page institucional
 ```
 
-Cada app tem seu próprio `package.json`/`Gemfile` e roda independente.
+Cada app tem seu próprio `package.json`/`Gemfile` e roda independente. O frontend Klipper usa o proxy Nitro/Vercel `/api/**` na mesma origem para a API Rails no Render. O Quebec institucional é uma aplicação separada. Nuxt 4 é uma migração planejada, não a arquitetura atual.
 
 ---
 
@@ -38,7 +38,7 @@ bin/rails server -p 3001
 
 # Frontend, em outro terminal
 cd apps/klipper-web
-npm install
+npm ci
 npm run dev          # http://localhost:3000
 ```
 
@@ -79,9 +79,7 @@ Refactor, F.I.R.S.T., SRP). Código sem teste correspondente não entra.
 
 ## CI/CD
 
-GitHub Actions (`.github/workflows/ci.yml`) roda em todo push/PR: Brakeman + Bundler
-Audit (segurança Ruby) → RuboCop (lint) → RSpec (backend). Deploy é automático a partir
-de merge em `main`:
+GitHub Actions ([CI](.github/workflows/ci.yml)) valida os apps afetados: segurança Ruby, lint e RSpec no backend; testes, typecheck, build e auditoria de dependências conforme o app web. Deploy é automático a partir de merge em `main`:
 
 - **Frontend** (`klipper-web`, `quebec-web`) → Vercel, `target: production`
 - **Backend** (`klipper-api`) → Render (`apps/klipper-api/render.yaml`), Postgres em Neon
@@ -99,9 +97,8 @@ hook — só roda em planos pagos).
 |---|---|
 | Contexto de sessão / arquitetura | `CLAUDE.md` |
 | Processo de desenvolvimento (TDD, F.I.R.S.T., SRP) | `CLAUDE-process.md` |
-| Roadmap consolidado e índice dos planos | [`ROADMAP.md`](ROADMAP.md) |
-| Histórico de produto e segurança | `ROADMAP_KLIPPER_WEALTH_OS.md` |
-| Auditoria de 14/09/2026 (histórico) | `PLANO_EXECUCAO_KLIPPER_2026-09-14.md` |
+| **Única fila de trabalho e prioridades** | [`ROADMAP.md`](ROADMAP.md) |
+| Histórico de workflow, backlogs e relatórios | [Catálogo](docs/history/WORKFLOW.md) |
 | Feature Kakebo — especificação do ciclo mensal | `docs/KAKEBO.md` |
 | Auditorias de segurança | `docs/security/` |
 | ADRs | `docs/adrs/` |

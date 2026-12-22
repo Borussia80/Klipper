@@ -1,5 +1,8 @@
 # 01 — Linha de base do domínio no Klipper
 
+> **Arquivo histórico — não usar como fila de execução ou status vigente.** Consulte o [roadmap único](../../ROADMAP.md) e o [catálogo do workflow](../history/WORKFLOW.md). Evidências, limitações e decisões originais foram preservadas.
+
+
 Lido em 2026-10-17, `main` em `dc4c5de`. Stack real: **Nuxt 3.21** (SPA/PWA, não Nuxt 4) + **Rails 8.1** + PostgreSQL.
 Fuso da aplicação: `config.time_zone = "America/Sao_Paulo"`.
 

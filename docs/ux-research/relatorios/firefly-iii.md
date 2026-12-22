@@ -1,5 +1,8 @@
 # Firefly III — relatório ação → reação
 
+> **Arquivo histórico — não usar como fila de execução ou status vigente.** Consulte o [roadmap único](../../../ROADMAP.md) e o [catálogo do workflow](../../history/WORKFLOW.md). Evidências, limitações e decisões originais foram preservadas.
+
+
 - Licença / classe (12): AGPL-3.0 · UX observável / caixa-preta, conforme roteiro do lote.
 - Versão ou commit: não observado.
 - Ambiente: servidor local previsto na porta 4104 sem resposta; demo pública não observável sem navegador.

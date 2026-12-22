@@ -1,5 +1,8 @@
 # 04 — Modelo de dados proposto
 
+> **Arquivo histórico — não usar como fila de execução ou status vigente.** Consulte o [roadmap único](../../ROADMAP.md) e o [catálogo do workflow](../history/WORKFLOW.md). Evidências, limitações e decisões originais foram preservadas.
+
+
 ## Decisão: lançamento simples com pares, não partidas dobradas
 
 | Critério | Partidas dobradas (ledger: `entries` + `postings`, Σ = 0) | Lançamento simples + par de transferência |

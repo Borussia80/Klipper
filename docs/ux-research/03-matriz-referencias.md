@@ -1,5 +1,8 @@
 # 03 — Matriz de referências
 
+> **Arquivo histórico — não usar como fila de execução ou status vigente.** Consulte o [roadmap único](../../ROADMAP.md) e o [catálogo do workflow](../history/WORKFLOW.md). Evidências, limitações e decisões originais foram preservadas.
+
+
 Legenda das fontes: **S** = Sure (visual, sala limpa) · **C** = Cashew (fluxo mobile, sala limpa) ·
 **E** = ezBookkeeping (estrutura, MIT). Itens de S e C marcados *[a observar]* dependem da sessão de observação
 (ver inventários); a decisão de design não espera por eles, mas pode ser ajustada depois.

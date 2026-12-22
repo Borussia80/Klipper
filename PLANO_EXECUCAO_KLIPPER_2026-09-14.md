@@ -1,5 +1,8 @@
 # Plano de Execução Klipper
 
+> **Arquivo histórico — não usar como fila de execução ou status vigente.** Consulte o [roadmap único](ROADMAP.md) e o [catálogo do workflow](docs/history/WORKFLOW.md). Evidências, limitações e decisões originais foram preservadas.
+
+
 > **Consulta histórica:** o acompanhamento consolidado está em [ROADMAP.md](ROADMAP.md). Status e prioridades deste documento refletem a data da análise; confirme no código antes de executar.
 
 **Base:** auditoria de 14 set 2026  

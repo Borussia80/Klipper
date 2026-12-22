@@ -1,5 +1,8 @@
 # Tally — relatório ação → reação
 
+> **Arquivo histórico — não usar como fila de execução ou status vigente.** Consulte o [roadmap único](../../../ROADMAP.md) e o [catálogo do workflow](../../history/WORKFLOW.md). Evidências, limitações e decisões originais foram preservadas.
+
+
 - Licença / classe (12): MIT; leitura técnica separada de UX observável.
 - Versão ou commit: Tally 1.5.1, `9fa59f674605c164cd9b4db6be2ad3bf6313df04`.
 - Ambiente: `app/src/main/assets` servido em `http://127.0.0.1:4178/`; `index.html` respondeu HTTP 200. Acesso à automação de navegador indisponível.

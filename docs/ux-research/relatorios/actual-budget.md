@@ -1,5 +1,8 @@
 # Actual Budget — relatório ação → reação
 
+> **Arquivo histórico — não usar como fila de execução ou status vigente.** Consulte o [roadmap único](../../../ROADMAP.md) e o [catálogo do workflow](../../history/WORKFLOW.md). Evidências, limitações e decisões originais foram preservadas.
+
+
 - Licença / classe (12): MIT · técnica/dados de execução
 - Versão ou commit: `8fba0e87cf7a4cda6ab5ea8012477bd7051f6ebc` (MIT confirmado em `LICENSE.txt`)
 - Ambiente: servidor oficial local, porta 4105, orçamento de demonstração descartável

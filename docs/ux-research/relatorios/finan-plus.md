@@ -1,5 +1,8 @@
 # Finan+ — relatório ação → reação
 
+> **Arquivo histórico — não usar como fila de execução ou status vigente.** Consulte o [roadmap único](../../../ROADMAP.md) e o [catálogo do workflow](../../history/WORKFLOW.md). Evidências, limitações e decisões originais foram preservadas.
+
+
 - Licença / classe (12): GNU GPL-3.0-or-later conforme fonte pública; documentação, sem execução.
 - Versão ou commit: F-Droid lista 1.11.0 (20), adicionada em 2026-11-06.
 - Ambiente: sem execução; app Android.

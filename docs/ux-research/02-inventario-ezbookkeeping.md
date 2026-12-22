@@ -1,5 +1,8 @@
 # 02 — Inventário: ezBookkeeping
 
+> **Arquivo histórico — não usar como fila de execução ou status vigente.** Consulte o [roadmap único](../../ROADMAP.md) e o [catálogo do workflow](../history/WORKFLOW.md). Evidências, limitações e decisões originais foram preservadas.
+
+
 **Licença:** MIT — `Copyright (c) 2020-2026 MaysWind (i@mayswind.net)`. Código **pode** ser lido e portado com
 atribuição.
 **Versão estudada:** branch `main`, commit `ff168cf1b2138ee9f42cbe490640fff28ea06892` (consultado em 2026-10-17

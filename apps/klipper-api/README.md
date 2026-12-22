@@ -1,24 +1,7 @@
-# README
+# Klipper API
 
-This README would normally document whatever steps are necessary to get the
-application up and running.
+API JSON em Rails 8, com JWT e PostgreSQL, consumida pelo frontend Nuxt através do proxy de mesma origem. Deploy de produção no Render.
 
-Things you may want to cover:
+Use o [README raiz](../../README.md) para preparar o ambiente e executar RSpec; [processo](../../CLAUDE-process.md) para TDD; [specs de domínio](../../docs/domain-research/03-specs/) para regras financeiras.
 
-* Ruby version
-
-* System dependencies
-
-* Configuration
-
-* Database creation
-
-* Database initialization
-
-* How to run the test suite
-
-* Services (job queues, cache servers, search engines, etc.)
-
-* Deployment instructions
-
-* ...
+O [roadmap único](../../ROADMAP.md) concentra todas as prioridades do monorepo. Relatórios e backlogs anteriores estão no [histórico do workflow](../../docs/history/WORKFLOW.md).

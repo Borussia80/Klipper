@@ -1,5 +1,8 @@
 # ezBookkeeping — relatório ação → reação
 
+> **Arquivo histórico — não usar como fila de execução ou status vigente.** Consulte o [roadmap único](../../../ROADMAP.md) e o [catálogo do workflow](../../history/WORKFLOW.md). Evidências, limitações e decisões originais foram preservadas.
+
+
 - Licença / classe (12): MIT · técnica/dados de execução
 - Versão ou commit: `3dcc316e1fb6a190d6a0dd13fbe4052d17b9315c` (MIT confirmado em `LICENSE`)
 - Ambiente: container local, porta 4101

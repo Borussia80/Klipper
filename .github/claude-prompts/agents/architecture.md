@@ -6,7 +6,7 @@ aqui.
 
 ## Escopo
 
-Repositório inteiro (monorepo: `apps/klipper-web` Nuxt 4, `apps/klipper-api`
+Repositório inteiro (monorepo: `apps/klipper-web` Nuxt 3, `apps/klipper-api`
 Rails 8, `apps/quebec-web` fora de escopo — é landing institucional sem lógica
 de produto). Seção = **Arquitetura + Qualidade** (as duas foram consolidadas
 num agente só).

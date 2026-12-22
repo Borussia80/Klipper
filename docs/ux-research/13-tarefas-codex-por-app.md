@@ -1,5 +1,8 @@
 # 13 — Tarefas do Codex: estudo por app (ação → reação)
 
+> **Arquivo histórico — não usar como fila de execução ou status vigente.** Consulte o [roadmap único](../../ROADMAP.md) e o [catálogo do workflow](../history/WORKFLOW.md). Evidências, limitações e decisões originais foram preservadas.
+
+
 **Status:** fila de trabalho — criada em 2026-10-20, **não iniciar antes de ser liberada pelo Roberto**.
 **Branch:** `codex/ux-live-research` (só documentação; nenhum código do Klipper muda nesta fila).
 **Objetivo:** fechar as células `N`/`P` da [matriz 11](11-matriz-de-avaliacao.md) e dar evidência aos requisitos
