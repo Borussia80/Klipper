@@ -148,7 +148,7 @@ RSpec.describe "Transactions API", type: :request do
         get "/api/v1/transactions", headers: headers.merge("X-Search" => valor)
 
         expect(response).to have_http_status(:bad_request)
-        expect(json_response[:error]).to eq("Filtro inválido")
+        expect(json_response[:error]).to eq("Busca inválida")
       end
     end
 
