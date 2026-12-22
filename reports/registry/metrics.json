@@ -41,6 +41,11 @@
         "date": "2026-11-19T23:34:04.614Z",
         "commit": "92b87fef5abd2e1242a68dd5cdc298e17585aad6",
         "score": 70
+      },
+      {
+        "date": "2026-12-22T12:22:53.733Z",
+        "commit": "4776e88b8dd09cd203b55a88df14108db3de2c53",
+        "score": 70
       }
     ],
     "finance": [
@@ -88,6 +93,11 @@
         "date": "2026-11-19T23:34:04.614Z",
         "commit": "92b87fef5abd2e1242a68dd5cdc298e17585aad6",
         "score": 58
+      },
+      {
+        "date": "2026-12-22T12:22:53.733Z",
+        "commit": "4776e88b8dd09cd203b55a88df14108db3de2c53",
+        "score": 45
       }
     ],
     "security": [
@@ -130,6 +140,11 @@
         "date": "2026-11-19T23:34:04.614Z",
         "commit": "92b87fef5abd2e1242a68dd5cdc298e17585aad6",
         "score": 85
+      },
+      {
+        "date": "2026-12-22T12:22:53.733Z",
+        "commit": "4776e88b8dd09cd203b55a88df14108db3de2c53",
+        "score": 82
       }
     ]
   }
