@@ -65,6 +65,23 @@ RSpec.describe BankImport::TransactionWriter, type: :service do
       expect(result).to eq(described_class::DUPLICATE)
     end
 
+    # O lote é gravado numa transação só; no Postgres, uma violação de índice
+    # sem savepoint invalidaria todas as linhas seguintes.
+    it "a duplicate from a race does not abort the surrounding import transaction" do
+      account = create(:account, user: user)
+      row = { occurred_on: Date.new(2026, 6, 25), description: "Loja X", amount: BigDecimal("-10.00") }
+      allow(AutoCategorizerService).to receive(:call) do
+        create(:transaction, user: user, account: account,
+          external_id: BankImport::ExternalId.for_row(row, account_key: account.id.to_s, ordinal: 1))
+        nil
+      end
+
+      Transaction.transaction do
+        expect(described_class.new(user, account_id: account.id).write!(**row)).to eq(described_class::DUPLICATE)
+        expect(user.transactions.count).to eq(1)
+      end
+    end
+
     it "leaves external_id nil without an account" do
       tx = described_class.new(user).write!(
         description: "Loja X", amount: BigDecimal("-10.00"), occurred_on: Date.new(2026, 6, 25)

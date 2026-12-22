@@ -524,4 +524,80 @@ RSpec.describe "Api::V1::Imports", type: :request do
       expect(log.status).to eq("failure")
     end
   end
+
+  # UX-10 / FIN-008: cada lançamento importado precisa levar ao lote que o criou.
+  describe "rastreabilidade do lote (UX-10)" do
+    def import_csv(content = csv_content)
+      file = Rack::Test::UploadedFile.new(StringIO.new(content), "text/csv", original_filename: "extrato.csv")
+      post "/api/v1/imports/csv_preview", params: { file:, account_id: account.id }, headers: auth_headers
+      post "/api/v1/imports/confirm",
+           params: { rows: JSON.parse(response.body)["rows"], account_id: account.id }, headers: auth_headers
+      AuditLog.last
+    end
+
+    it "o lote registra origem, conta, resultado e os lançamentos criados" do
+      expect(import_csv.metadata).to eq(
+        "source" => "csv", "account_id" => account.id, "imported" => 3, "duplicates" => 0, "errors" => 0,
+        "transaction_ids" => user.transactions.order(:id).ids
+      )
+    end
+
+    it "reimportar gera lote só com duplicados e não muda o vínculo original" do
+      first = import_csv
+      second = import_csv
+
+      expect(second.metadata).to include("imported" => 0, "duplicates" => 3, "transaction_ids" => [])
+      expect(first.reload.metadata["transaction_ids"]).to match_array(user.transactions.ids)
+    end
+
+    it "o CSV direto registra o mesmo lote, com falha parcial contada e sem conteúdo do extrato" do
+      file = Rack::Test::UploadedFile.new(
+        StringIO.new("#{csv_content}99/99/2026,LINHA FICTICIA RUIM,-1.00\n"), "text/csv", original_filename: "e.csv"
+      )
+      post "/api/v1/imports", params: { file:, account_id: account.id }, headers: auth_headers
+
+      log = AuditLog.last
+      expect(log.metadata).to include("source" => "csv", "imported" => 3, "errors" => 1,
+                                      "transaction_ids" => user.transactions.order(:id).ids)
+      expect(log.metadata.to_json).not_to match(/FICTICIA|99\/99/)
+    end
+
+    it "o PDF registra o layout reconhecido como origem" do
+      with_pdf_fixture("itau_extrato.pdf") do
+        file = Rack::Test::UploadedFile.new(pdf_fixture_path("itau_extrato.pdf").to_s, "application/pdf")
+        post "/api/v1/imports/preview", params: { file: }, headers: auth_headers
+      end
+      post "/api/v1/imports/confirm",
+           params: { rows: JSON.parse(response.body)["rows"], account_id: account.id }, headers: auth_headers
+
+      expect(AuditLog.last.metadata["source"]).to eq("itau_extrato")
+    end
+
+    it "não deixa lançamento sem lote: se o registro falha, nada é importado" do
+      rows = [ signed_row(occurred_on: "2026-06-25", description: "FICTICIO", amount: "-37.50") ]
+      allow(AuditLog).to receive(:create!).and_raise(ActiveRecord::StatementInvalid)
+
+      expect {
+        begin
+          post "/api/v1/imports/confirm", params: { rows:, account_id: account.id }, headers: auth_headers
+        rescue ActiveRecord::StatementInvalid
+          nil
+        end
+      }.not_to change(Transaction, :count)
+    end
+
+    it "não grava as linhas do extrato no log da API" do
+      io = StringIO.new
+      captura = ActiveSupport::Logger.new(io, level: :info)
+      Rails.logger.broadcast_to(captura)
+      rows = [ signed_row(occurred_on: "2026-06-25", description: "FICTICIO", amount: "-37.51") ]
+
+      post "/api/v1/imports/confirm", params: { rows:, account_id: account.id }, headers: auth_headers
+
+      expect(io.string).to include("/api/v1/imports/confirm")
+      expect(io.string).not_to match(/FICTICIO|37\.51/)
+    ensure
+      Rails.logger.stop_broadcasting_to(captura)
+    end
+  end
 end

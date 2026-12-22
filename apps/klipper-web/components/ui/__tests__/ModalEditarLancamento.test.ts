@@ -13,6 +13,7 @@ import type { Transaction } from '~/composables/useTransactions'
 
 const mockAddToast = vi.fn()
 const mockUpdateTransaction = vi.fn()
+const mockFetchImports = vi.fn()
 const mockFetchAccounts = vi.fn()
 const mockFetchCategories = vi.fn()
 const mockFetchMembers = vi.fn()
@@ -36,6 +37,10 @@ mockNuxtImport('useCategories', () => () => ({
 mockNuxtImport('useMembers', () => () => ({
   members: ref([{ id: 9, name: 'Portador Sintético' }]),
   fetchMembers: mockFetchMembers,
+}))
+
+mockNuxtImport('useImport', () => () => ({
+  fetchImports: mockFetchImports,
 }))
 
 mockNuxtImport('useTransactions', () => () => ({
@@ -178,5 +183,43 @@ describe('ModalEditarLancamento', () => {
 
     await body.find('button.cta').trigger('click')
     await vi.waitFor(() => expect(mockAddToast).toHaveBeenCalledWith(message, 'alert'))
+  })
+
+  // UX-10: do lançamento até o lote que o criou.
+  describe('origem do lançamento', () => {
+    const origin = () => body.get('[data-testid="transaction-origin"]').text()
+
+    it('identifica o lote de um lançamento importado', async () => {
+      mockFetchImports.mockResolvedValue([
+        { id: 8, created_at: '2026-12-20T12:00:00Z', metadata: { source: 'csv', transaction_ids: [7] } },
+        { id: 9, created_at: '2026-12-22T12:00:00Z', metadata: { source: 'itau_extrato', transaction_ids: [41, 42] } },
+      ])
+      await mountModal({ open: true, transaction: makeTransaction({ dedupe_hash: 'abc' }) })
+
+      await vi.waitFor(() => expect(origin()).toContain('Lote 9'))
+      expect(origin()).toContain('Extrato Itaú (conta-corrente)')
+      expect(origin()).toContain('22/12/2026')
+    })
+
+    it('lançamento manual não consulta o histórico', async () => {
+      await mountModal({ open: true, transaction: makeTransaction() })
+
+      expect(origin()).toContain('Lançado manualmente')
+      expect(mockFetchImports).not.toHaveBeenCalled()
+    })
+
+    it('importado antes do registro de lotes é dito como tal', async () => {
+      mockFetchImports.mockResolvedValue([{ id: 8, created_at: '2026-12-20T12:00:00Z', metadata: {} }])
+      await mountModal({ open: true, transaction: makeTransaction({ dedupe_hash: 'abc' }) })
+
+      await vi.waitFor(() => expect(origin()).toContain('lote não registrado'))
+    })
+
+    it('falha na consulta não vira "manual" nem "não registrado"', async () => {
+      mockFetchImports.mockRejectedValue(new Error('offline'))
+      await mountModal({ open: true, transaction: makeTransaction({ dedupe_hash: 'abc' }) })
+
+      await vi.waitFor(() => expect(origin()).toContain('Não foi possível consultar'))
+    })
   })
 })
