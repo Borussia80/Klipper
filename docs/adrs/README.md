@@ -8,7 +8,8 @@ um serviço.
 
 Um ADR em `proposed/` é **só uma proposta**: `status: proposed` no
 front-matter, nunca `accepted`. A decisão de aceitar, rejeitar ou adaptar é
-sempre humana. Ao aceitar uma proposta, mova o arquivo para fora de
+sempre humana. O pipeline só cria arquivos em `proposed/`; ADR escrito por
+pessoa ou outro agente vai direto em `docs/adrs/`, que o pipeline não toca. Ao aceitar uma proposta, mova o arquivo para fora de
 `proposed/` (ex: `docs/adrs/ADR-<data>-<seq>.md`) e atualize o `status`.
 
 Cada ADR referencia o Finding ID que o originou (ex: `finding: ARCH-018`),

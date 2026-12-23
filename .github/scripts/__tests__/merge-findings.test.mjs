@@ -11,12 +11,13 @@ import { fileURLToPath } from 'node:url';
 
 const SCRIPT = path.join(path.dirname(fileURLToPath(import.meta.url)), '..', 'merge-findings.mjs');
 
-function runMerge({ runFindings, registryFindings, commit = 'aaa111', date = '2026-09-18T00:00:00.000Z' }) {
+function runMerge({ runFindings, registryFindings, agents = ['architecture', 'security', 'finance'], commit = 'aaa111', date = '2026-09-18T00:00:00.000Z' }) {
   const dir = mkdtempSync(path.join(tmpdir(), 'merge-findings-'));
   const runPath = path.join(dir, 'run.json');
   const registryPath = path.join(dir, 'findings.json');
   writeFileSync(runPath, JSON.stringify({
     meta: { date, commit, branch: 'main' },
+    sections: agents.map((agent) => ({ agent })),
     findings: runFindings,
   }));
   writeFileSync(registryPath, JSON.stringify({ schema_version: '1.0.0', findings: registryFindings }));
@@ -132,17 +133,57 @@ test('não reutiliza o número de um ID absorvido num finding novo', () => {
   assert.deepEqual(ids, ['FIN-005', 'FIN-007'], 'FIN-006 foi absorvido e não pode ser reemitido');
 });
 
-test('degrada em duas etapas o finding que o run não viu', () => {
-  const primeiro = runMerge({
-    registryFindings: [registryEntry({ natural_key: 'defect-sumido' })],
-    runFindings: [finding({ natural_key: 'outro-defect' })],
-  });
-  const sumido = primeiro.registry.findings.find((f) => f.natural_key === 'defect-sumido');
-  assert.equal(sumido.status, 'not_seen_last_run');
+// Os agentes não são determinísticos: sumir do relatório não prova correção.
+test('ausência repetida nunca encerra o finding', () => {
+  let entry = registryEntry({ natural_key: 'defect-sumido' });
+  for (let i = 0; i < 3; i += 1) {
+    [entry] = runMerge({ registryFindings: [entry], runFindings: [] }).registry.findings;
+    assert.equal(entry.status, 'not_seen_last_run');
+  }
+});
 
-  const segundo = runMerge({
-    registryFindings: [primeiro.registry.findings.find((f) => f.natural_key === 'defect-sumido')],
-    runFindings: [finding({ natural_key: 'outro-defect' })],
+for (const [caso, agents] of [
+  ['modo Fast, sem runtime nem ux', ['architecture', 'security', 'finance']],
+  ['execução parcial, só com segurança', ['security']],
+]) {
+  test(`não marca como não visto o que nenhum analista procurou: ${caso}`, () => {
+    const { registry } = runMerge({
+      agents,
+      registryFindings: [
+        registryEntry({ id: 'UX-001', category: 'ux', natural_key: 'defect-ux' }),
+        registryEntry({ id: 'SEC-001', category: 'security', natural_key: 'defect-sec' }),
+      ],
+      runFindings: [],
+    });
+    assert.deepEqual(registry.findings.map((f) => f.status), ['open', 'not_seen_last_run']);
   });
-  assert.equal(segundo.registry.findings.find((f) => f.natural_key === 'defect-sumido').status, 'resolved');
+}
+
+test('modo Deep procura em todas as categorias', () => {
+  const { registry } = runMerge({
+    agents: ['architecture', 'security', 'finance', 'runtime', 'ux'],
+    registryFindings: [registryEntry({ id: 'UX-001', category: 'ux' })],
+    runFindings: [],
+  });
+  assert.equal(registry.findings[0].status, 'not_seen_last_run');
+});
+
+test('resolvido só permanece com evidência em resolution', () => {
+  const { registry } = runMerge({
+    registryFindings: [
+      registryEntry({ id: 'FIN-001', natural_key: 'com-evidencia', status: 'resolved', resolution: '#283: spec budgets_spec.rb' }),
+      registryEntry({ id: 'FIN-002', natural_key: 'sem-evidencia', status: 'resolved' }),
+    ],
+    runFindings: [],
+  });
+  assert.deepEqual(registry.findings.map((f) => f.status), ['resolved', 'not_seen_last_run']);
+  assert.equal(registry.findings[0].resolution, '#283: spec budgets_spec.rb');
+});
+
+test('resolvido que reaparece volta a aberto', () => {
+  const { registry } = runMerge({
+    registryFindings: [registryEntry({ status: 'resolved', resolution: '#1' })],
+    runFindings: [finding()],
+  });
+  assert.equal(registry.findings[0].status, 'open');
 });

@@ -163,7 +163,7 @@ jobs:
           ref: ${{ needs.guard.outputs.commit }}
 
       # Há um só PR de relatório. Continua do que ele já acumulou; sem PR aberto, da main atual.
-      # Dos ADRs, traz só os que o PR criou, para não desfazer edições feitas na main.
+      # ADRs têm um dono por pasta: o pipeline só cria em docs/adrs/proposed; o resto é da main.
       - name: Herdar o registro acumulado
         env:
           GH_TOKEN: ${{ github.token }}
@@ -174,7 +174,8 @@ jobs:
           git checkout FETCH_HEAD -- reports
           if [ -n "$PR" ]; then
             gh api --paginate "repos/$GITHUB_REPOSITORY/pulls/$PR/files" \
-              --jq '.[].filename | select(startswith("docs/adrs/"))' | xargs -r git checkout FETCH_HEAD --
+              --jq '.[] | select(.status == "added") | .filename | select(startswith("docs/adrs/proposed/"))' \
+              | xargs -r git checkout FETCH_HEAD --
           fi
 
       - name: Baixar todos os partials
@@ -280,5 +281,5 @@ jobs:
             consolidado.
           add-paths: |
             reports/**
-            docs/adrs/**
+            docs/adrs/proposed/**
           labels: reports-automation
