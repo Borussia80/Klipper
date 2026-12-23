@@ -18,6 +18,36 @@ Catálogo de proveniência e backlogs substituídos. **Não é um roadmap nem um
 
 Os IDs acima conservam o namespace original (ex.: SEC-01 histórico não é SEC-001 do registro automatizado). Ao revalidar um achado, registrar ID de origem, relação com demanda vigente, evidência e destino: integrado, duplicado, refutado, postergado ou a verificar.
 
+## Sequência de execução substituída em 22/12/2026
+
+Roadmap anterior preservado no [snapshot `513f1e7`](https://github.com/Borussia80/Klipper/blob/513f1e7bed63abccf72ec4ccf79d5657121d13be/ROADMAP.md). Motivo: após a recuperação da CI no #278, Roberto priorizou segurança, dados e domínio antes de interface e migração. A migração para Nuxt 4 deixou de ser automática.
+
+| Ordem anterior | Destino na sequência vigente |
+|---|---|
+| 1 — Consolidação documental ([#275](https://github.com/Borussia80/Klipper/pull/275)) | Concluída em `4776e88`. |
+| 2 — UX-10 ([#276](https://github.com/Borussia80/Klipper/pull/276)) | Concluída em `e006252`: lote no `AuditLog` (origem, conta, resultado, lançamentos), sem migração; atende FIN-008. Desfazer lote e o modelo `import_batch` (spec 06, I-8a a I-12) seguem em D5. |
+| 3 — PR 10: UX-12, UX-16, PERF-10 | UX-12 e UX-16 na etapa 6; PERF-10 medido na 4 e otimizado na 7, se comprovado. |
+| 4 — Documentação e design system | Design system na etapa 6; documentação e README na 8. |
+| 5 — Migração Nuxt 4 | Substituída pela comparação da etapa 4 e execução na 5. #215 foi encerrado sem merge; #212 é proposta separada do institucional. |
+| 6 — Jornada integrada e operação segura | Isolamento, backup e restauração na etapa 2; jornada na 9. |
+| 7 — Evolução financeira e de produto | Verificação do existente na etapa 3; evolução na 10. |
+| Medições PERF-06/11/12/14 | Etapa 4; otimização na 7. |
+| Reconciliação dos achados automáticos | Etapa 1. |
+
+## Supabase Preview
+
+Investigado em 22/12/2026, só com leitura e sem consultar dados ou credenciais. **Conclusão: integração legada, fora da arquitetura operacional.**
+
+| Evidência | O que mostra |
+|---|---|
+| Neon | O projeto `klipper-production` ativou às 01:49:51 UTC de 23/12, junto com a subida da API no deploy do #278 (Puma às 01:49:56), que executa `db:prepare`. |
+| Render e Vercel | Nenhum Postgres no Render; no projeto web da Vercel, a única variável é o endereço da API. |
+| Código | Nenhuma referência a Supabase na `main`, salvo uma menção histórica em `klipper-resumo-design.html`. |
+| Origem | Usado pela stack anterior (`supabase-js`, FastAPI, Streamlit); documentação removida em `e7f1c3f`, de 15/09/2026. |
+| Check | Vem do aplicativo Supabase no GitHub, não da CI. Passou até `e006252` e falhou em `513f1e7` por conexão recusada ao banco legado. A causa da recusa não foi determinada. |
+
+**Não verificado:** se o projeto legado ainda guarda dados. A decisão está nas etapas 2 e 4 do roadmap. Nada foi alterado.
+
 ## Relatórios e acervo de pesquisa
 
 - [Baseline de domínio](../domain-research/01-baseline-klipper.md), [catálogo funcional](../domain-research/02-catalogo-funcionalidades.md) e [modelo de dados](../domain-research/04-modelo-dados.md): referência de pesquisa, conferir implementação.
@@ -57,7 +87,9 @@ Comparação do registro dos 10 PRs automáticos com o de `main` pela chave natu
 
 ADRs só nesses PRs: ARCH-008 e ARCH-014 (#261 e #274, propostas equivalentes) e backup (#266). O ADR proposto [005](../adrs/proposed/ADR-2026-09-17-005.md) (FIN-008) previa coluna nova em `transactions`; o #276 atendeu ao objetivo sem migração.
 
-A reconciliação dos achados é uma demanda do roadmap; o catálogo não muda estados do registro.
+Relatórios posteriores a esta comparação, ainda não analisados: [#277](https://github.com/Borussia80/Klipper/pull/277) e [#279](https://github.com/Borussia80/Klipper/pull/279), este gerado sobre `513f1e7`.
+
+A reconciliação dos achados é a etapa 1 do roadmap; o catálogo não muda estados do registro.
 
 ## PRs abertos na referência da consolidação
 
@@ -67,9 +99,9 @@ Snapshot de 22/12/2026 após #273 e criação de #274: 18 PRs abertos (10 relat�
 |---|---|---|
 | Evidência de segurança | [#264](https://github.com/Borussia80/Klipper/pull/264) | Arquivo `docs/security/audit-2026-12-21.md` ainda não integrado. Scan estático: 0 achados reportáveis em `c157c374690e1e5f720ea15f88108ad2e963e8e7`; sem execução, validação dinâmica ou configuração de produção. |
 | Relatórios automáticos | [#274](https://github.com/Borussia80/Klipper/pull/274), [#272](https://github.com/Borussia80/Klipper/pull/272), [#270](https://github.com/Borussia80/Klipper/pull/270), [#268](https://github.com/Borussia80/Klipper/pull/268), [#266](https://github.com/Borussia80/Klipper/pull/266), [#263](https://github.com/Borussia80/Klipper/pull/263), [#261](https://github.com/Borussia80/Klipper/pull/261), [#259](https://github.com/Borussia80/Klipper/pull/259), [#257](https://github.com/Borussia80/Klipper/pull/257), [#251](https://github.com/Borussia80/Klipper/pull/251) | Comparar commits e achados; preservar descobertas únicas antes de decidir fechamento. Não aplicar relatório antigo sobre código recente. |
-| Dependências | [#250](https://github.com/Borussia80/Klipper/pull/250), [#249](https://github.com/Borussia80/Klipper/pull/249), [#244](https://github.com/Borussia80/Klipper/pull/244), [#242](https://github.com/Borussia80/Klipper/pull/242), [#214](https://github.com/Borussia80/Klipper/pull/214), [#212](https://github.com/Borussia80/Klipper/pull/212), [#210](https://github.com/Borussia80/Klipper/pull/210) | Reavaliar compatibilidade, relevância e sobreposição com migração Nuxt 4. |
+| Dependências | [#250](https://github.com/Borussia80/Klipper/pull/250), [#249](https://github.com/Borussia80/Klipper/pull/249), [#244](https://github.com/Borussia80/Klipper/pull/244), [#242](https://github.com/Borussia80/Klipper/pull/242), [#214](https://github.com/Borussia80/Klipper/pull/214), [#212](https://github.com/Borussia80/Klipper/pull/212), [#210](https://github.com/Borussia80/Klipper/pull/210) | Reavaliar compatibilidade e relevância: #250, #249 e #244 na etapa 2; #242, #214, #212 e #210 conforme a decisão de frontend da etapa 4. |
 
-Decisões anteriores: [#273](https://github.com/Borussia80/Klipper/pull/273) integrado em `2c3fb34` (privacidade da busca; aceite operacional dos logs pendente no roadmap); [#209](https://github.com/Borussia80/Klipper/pull/209) substituído pelo [#260](https://github.com/Borussia80/Klipper/pull/260); [#215](https://github.com/Borussia80/Klipper/pull/215) fechado sem merge. Não reabrir por automatismo. A regra de reconciliação, responsáveis e fechamento de relatórios está no roadmap único.
+Decisões anteriores: [#278](https://github.com/Borussia80/Klipper/pull/278) integrado em `513f1e7` (`pdf-reader` 2.17.0 e `domutils` 4.1.2; homologação com PDFs reais pendente no roadmap); [#273](https://github.com/Borussia80/Klipper/pull/273) integrado em `2c3fb34` (privacidade da busca; aceite operacional dos logs pendente no roadmap); [#209](https://github.com/Borussia80/Klipper/pull/209) substituído pelo [#260](https://github.com/Borussia80/Klipper/pull/260); [#215](https://github.com/Borussia80/Klipper/pull/215) fechado sem merge. Não reabrir por automatismo. A regra de reconciliação, responsáveis e fechamento de relatórios está no roadmap único.
 
 ## Referências que continuam ativas
 

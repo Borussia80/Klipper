@@ -1,24 +1,83 @@
 # Klipper — Roadmap
 
-**Referência de consolidação:** 22/12/2026 · `main` [`2c3fb34`](https://github.com/Borussia80/Klipper/commit/2c3fb345121e68279cf563bb28f98712fa723da2).
+**Referência:** 22/12/2026 · `main` [`513f1e7`](https://github.com/Borussia80/Klipper/commit/513f1e7bed63abccf72ec4ccf79d5657121d13be).
 
 Este é o **único roadmap operacional** do monorepo. [README](README.md) apresenta o projeto; [histórico do workflow](docs/history/WORKFLOW.md) cataloga os planos substituídos, auditorias, registros de achados e PRs. Specs, ADRs e protocolos continuam normativos em seus respectivos escopos.
 
+## Direcionamento estratégico
+
+Primeiro confiança (dados seguros, recuperáveis e corretos), depois simplicidade, depois aparência e velocidade, e só então funcionalidade nova.
+
+- **Método:** Ponytail Full em toda demanda, conforme o [processo](CLAUDE-process.md).
+- **Preservar:** Rails, PostgreSQL, identidade visual e funcionalidades existentes.
+- **Frontend e infraestrutura:** nenhuma migração é automática, nem a do Nuxt 4. A escolha sai da [etapa 4](#etapa-4--decisão-de-frontend-e-infraestrutura).
+- **Capacitor:** compatibilidade futura é critério de avaliação; não implementar agora.
+
 ## Sequência de execução
 
-Uma demanda por PR, conforme [processo](CLAUDE-process.md). Antes de implementar, conferir o código e a CI de `main`; aproveitar o existente e só produzir código quando necessário. Concluir o PR atual antes de abrir o próximo.
+Uma demanda por PR, conforme [processo](CLAUDE-process.md). Antes de implementar, conferir o código e a CI de `main`; aproveitar o existente e só produzir código quando necessário. Concluir o PR atual antes de abrir o próximo. Uma etapa pode ter vários PRs ou nenhum, se a evidência mostrar que já está atendida. A ordem anterior e sua correspondência estão no [histórico](docs/history/WORKFLOW.md#sequência-de-execução-substituída-em-22122026).
 
-| Ordem | Entrega | Estado na referência | Critério de encerramento |
+| Etapa | Escopo | Estado | Critério de encerramento |
 |---|---|---|---|
-| 1 | Consolidação documental ([#275](https://github.com/Borussia80/Klipper/pull/275)) | Integrada em `4776e88` | Uma fonte de prioridade, arquivos históricos identificados e catálogos sem perda de proveniência; CI e aprovação antes do merge. |
-| 2 | UX-10 — rastreabilidade das importações ([#276](https://github.com/Borussia80/Klipper/pull/276)) | Integrada em `e006252` | Lote no `AuditLog` existente (origem, conta, resultado, lançamentos), sem migração; atende FIN-008. Desfazer lote e o modelo `import_batch` (spec 06, I-8a a I-12) seguem em D5. |
-| 3 | PR 10 — UX-12, UX-16, PERF-10 | A verificar | Componentes só diante de duplicação concreta, alternativa acessível aos gráficos, medição de assets/PWA. Encerrar sem código quando a evidência justificar. |
-| 4 | Documentação e design system | Direção visual aprovada; produção pendente | README de apresentação, arquitetura real, tokens e estados documentados a partir do código; sem reintroduzir roadmaps paralelos. |
-| 5 | Migração Nuxt 4 | Prioritária após a trilha de auditoria; PR próprio | Confirmar escopo de cada app e compatibilidades, lockfiles, testes, build, PWA, proxy e deploy. #215 foi encerrado sem merge; #212 é proposta separada do institucional. |
-| 6 | Jornada integrada e operação segura | Aceite ainda não comprovado | Desktop, mobile real, teclado, acessibilidade, isolamento entre usuários, lançamento/contas/painel/exportação, backup e restauração. |
-| 7 | Evolução financeira e de produto | Reconciliar com código | Respeitar dependências e critérios de domínio abaixo; autorização de produto antes de ampliar escopo. |
+| 0 | Recuperação da CI ([#278](https://github.com/Borussia80/Klipper/pull/278)) | Concluída em `513f1e7` | CI da `main` verde e deployments de API e web confirmados. |
+| 1 | Reconciliação dos relatórios acumulados | Próxima | Cada achado dos PRs automáticos com causa, evidência e destino (integrado, duplicado, refutado, postergado); PRs substituídos encerrados com aprovação. Inclui #264, `reports/registry/findings.json` e os IDs históricos. |
+| 2 | Segurança, privacidade e recuperação de dados | A iniciar | Itens da [etapa 2](#etapa-2--segurança-privacidade-e-recuperação) resolvidos ou aceitos com justificativa; restauração comprovada em banco isolado. |
+| 3 | Integridade do motor financeiro | A iniciar | D0–D8 verificados contra as specs com cenários sintéticos; idempotência da importação; achados FIN reconciliados; correção só com falha reproduzida. |
+| 4 | Diagnóstico arquitetural e baseline de performance | A iniciar | ADR com a decisão de frontend e infraestrutura; achados ARCH reconciliados; medições de PERF-06/10/11/12/14 registradas, sem otimizar. |
+| 5 | Simplificação arquitetural aprovada | Depende da 4 | Só o que o ADR aceito autorizar, em PRs reversíveis, sem perda funcional ou visual. |
+| 6 | Consolidação de UX/UI e Design System | Direção visual aprovada | UX-12 e UX-16; tokens e estados documentados a partir do código; componentes só diante de duplicação concreta. |
+| 7 | Otimização de performance comprovada | Depende da 4 | Só gargalos medidos na etapa 4, com antes e depois. |
+| 8 | Documentação definitiva e README | Depende da 5 e da 6 | README de apresentação e arquitetura real; sem reintroduzir roadmaps paralelos. |
+| 9 | Homologação integral | Aceite ainda não comprovado | Itens da [etapa 9](#etapa-9--homologação-integral) com evidência. |
+| 10 | Evolução funcional | Reconciliar com código | Respeitar dependências e critérios de domínio abaixo; autorização de produto antes de ampliar escopo. |
 
-**Medições e triagem:** PERF-06/11/12/14 e a reconciliação dos achados automáticos devem ocorrer com dados sintéticos e ambiente apropriado. Não iniciar PR especulativo. Risco financeiro ou de segurança confirmado tem precedência sobre a sequência; registrar evidência e reordenar aqui, sem abrir uma fila concorrente.
+**Medições e triagem:** PERF-06/10/11/12/14 e a reconciliação dos achados automáticos devem ocorrer com dados sintéticos e ambiente apropriado. Não iniciar PR especulativo. Risco financeiro ou de segurança confirmado tem precedência sobre a sequência; registrar evidência e reordenar aqui, sem abrir uma fila concorrente.
+
+### Etapa 2 — segurança, privacidade e recuperação
+
+| Item | Evidência / critério |
+|---|---|
+| Backup e restauração | A `main` não tem backup automático desde 08/12, quando `backup-db.yml` foi removido (`92a62da`); restou só `scripts/backup/create-encrypted-backup.sh`. O Neon de produção guarda 6 horas de histórico, lido em 22/12. Não há prova de outro backup. Exigido pela [operação segura](docs/alpha/01-operacao-segura.md): cópia diária, 30 dias de retenção e restauração testada. |
+| Log de parâmetros | `amount`, `description` e `own_cpf_mask` sem filtro (relatórios #257, #259). |
+| `current_password` | Troca de senha/e-mail e exclusão de conta sem limite de tentativas (#268). |
+| `auth/refresh` | Sem limite por IP (#261). |
+| Privacidade da busca | [Aceite operacional pendente](#privacidade-da-busca--acompanhamento-após-273) do #273. |
+| Isolamento entre usuários | Verificar por recurso, com duas contas fictícias. |
+| Projeto Supabase legado | Fora da produção (ver etapa 4). Verificar se ainda guarda dados pessoais ou financeiros antes de decidir por arquivar ou apagar; nenhuma exclusão sem autorização. |
+| Nuxt 3 sem suporte | [Fim da vida em 31/07/2026](https://nuxt.com/docs/3.x/community/roadmap): não recebe mais correção de segurança. Até a etapa 5, falha sem correção para a 3.x tem precedência sobre a sequência. |
+| Dependências abertas | #250, #249, #244: avaliar por segurança. As ligadas ao Nuxt (#242, #214, #212, #210) aguardam a etapa 4. |
+
+### Etapa 4 — decisão de frontend e infraestrutura
+
+São duas decisões independentes. O resultado é um ADR com recomendação, custo, riscos e reversão, submetido à aprovação; nenhuma alternativa está escolhida.
+
+**Fatos verificados em `513f1e7`:** `klipper-web` é SPA (`ssr: false`) com 15 páginas, 41 componentes e 26 composables; não usa `useFetch` nem `useAsyncData`. Depende do Nuxt para rotas, `navigateTo`, `useState`, `useCookie`, fontes, PWA e testes (45 dos 70 arquivos de teste usam `mountSuspended`). O Nitro ainda faz duas coisas em produção: o proxy `/api/**`, que mantém o cookie de refresh na mesma origem, e o nonce do CSP. `quebec-web` tem `ssr: true` e é avaliado à parte.
+
+| Frontend | A favor | Contra / a medir |
+|---|---|---|
+| Manter o Nuxt, na versão 4 | Menor mudança de código e testes; preserva rotas, PWA e CSP. | Cada versão tem suporte só até seis meses após a seguinte; ferramental de servidor para uma SPA. Permanecer na versão 3 não é opção de longo prazo: sem suporte desde 31/07/2026. |
+| Vue 3 com Vite | Menos dependências e build estático; componentes Vue reaproveitáveis. | Reescrever rotas, estado, cookies, fontes, PWA e boa parte dos testes; substituir proxy e nonce fora do Nitro. |
+
+| Infraestrutura | A favor | Contra / a medir |
+|---|---|---|
+| Manter Vercel, Render e Neon | Em operação; nenhum trabalho. | Três provedores e proxy entre origens; latência e reinício do plano gratuito a medir. |
+| Consolidar (ex.: Rails servindo o build estático) | Mesma origem sem proxy; menos provedores e segredos. | Perde CDN e previews da Vercel; acopla os deploys; exige novo CSP. |
+
+**Critérios:** segurança e prazo de suporte, integridade e disponibilidade, esforço incluindo testes, dependências e linhas removidas, desempenho medido, custo mensal, reversibilidade e compatibilidade com Capacitor.
+
+**Capacitor (só avaliar):** o app empacotado precisa de build estático e roda em origem própria, sem o proxy. Rever então o cookie de refresh `SameSite=Lax`, o CORS, o CSP por nonce e o service worker. Nenhuma decisão deve impedir esse caminho.
+
+**Achados catalogados para a revisão:**
+
+- **Supabase Preview:** integração legada, fora da produção. O check falhou em `513f1e7` por conexão recusada; não é job da CI. Evidências no [histórico](docs/history/WORKFLOW.md#supabase-preview). Desligar a integração depende de autorização e da verificação da etapa 2.
+- **Versão do PostgreSQL:** produção no 18, CI e ambientes locais no 16. Avaliar alinhamento.
+- **Agentes de auditoria:** os prompts em `.github/claude-prompts/agents/` ainda citam o `backup-db.yml` removido.
+
+### Etapa 9 — homologação integral
+
+Desktop, mobile real, teclado, acessibilidade, lançamento/contas/painel/exportação, além dos itens de "Homologação" nas tabelas abaixo. Isolamento e restauração são comprovados na etapa 2 e repetidos aqui na jornada completa.
+
+**Homologação pendente do `pdf-reader` 2.17.0:** o #278 foi validado só com PDFs sintéticos. Quando houver acesso aos extratos reais, rodar as specs com PDF real (12 puladas na CI) e reimportar um extrato já importado de cada banco, inclusive Santander, que não tem spec com PDF real; esperado: nenhum lançamento novo. Pode ser antecipada quando os arquivos estiverem acessíveis. Até lá, evitar reimportar extratos antigos.
 
 ## Auditoria UX/UI e performance de dezembro
 
@@ -40,17 +99,15 @@ Uma demanda por PR, conforme [processo](CLAUDE-process.md). Antes de implementar
 
 | ID restante | Próxima análise / evidência |
 |---|---|
-| UX-12 | Duplicação real de componentes/estados (ordem 3). |
-| UX-16 | Acessibilidade dos gráficos e alternativa tabular (ordem 3). |
-| PERF-06 | Parcial: agregação SQL existente; medir consultas por conta. |
-| PERF-10 | Medir assets/PWA (ordem 3). |
-| PERF-11 | Medir custo de auditoria nos relatórios em Postgres. |
-| PERF-12 | EXPLAIN e volume realista antes de criar índices. |
-| PERF-14 | Baseline de produção, sem dados financeiros identificáveis. |
+| UX-12 | Duplicação real de componentes/estados (etapa 6). |
+| UX-16 | Acessibilidade dos gráficos e alternativa tabular (etapa 6). |
+| PERF-06 | Parcial: agregação SQL existente; medir consultas por conta (etapa 4). |
+| PERF-10 | Medir assets/PWA (etapa 4). |
+| PERF-11 | Medir custo de auditoria nos relatórios em Postgres (etapa 4). |
+| PERF-12 | EXPLAIN e volume realista antes de criar índices (etapa 4; índice só na 7). |
+| PERF-14 | Baseline de produção, sem dados financeiros identificáveis (etapa 4). |
 
-**Segurança das dependências:** a CI de `main` ficou vermelha por avisos novos em `pdf-reader` (2.16.0) e `domutils` (3.2.2). A correção está no [#278](https://github.com/Borussia80/Klipper/pull/278), com precedência sobre a ordem 3, e fecha com merge e CI da main. O `overrides` de `domutils` nos dois frontends é temporário: remover quando a árvore do Nuxt resolver `domutils` 4.1.0 ou superior sem ele, com auditoria e build verdes.
-
-**Homologação pendente do `pdf-reader` 2.17.0:** o #278 foi validado só com PDFs sintéticos. Quando houver acesso aos extratos reais, rodar as specs com PDF real (12 puladas na CI) e reimportar um extrato já importado de cada banco, inclusive Santander, que não tem spec com PDF real; esperado: nenhum lançamento novo.
+**Segurança das dependências:** a CI de `main` ficou vermelha por avisos novos em `pdf-reader` (2.16.0) e `domutils` (3.2.2). Corrigida no [#278](https://github.com/Borussia80/Klipper/pull/278), com CI da `main` e deployments confirmados. O `overrides` de `domutils` nos dois frontends é temporário: remover quando a árvore do Nuxt resolver `domutils` 4.1.0 ou superior sem ele, com auditoria e build verdes.
 
 **Initializer do `pdf-reader` temporário** (`apps/klipper-api/config/initializers/pdf_reader.rb`): remover quando a homologação com PDFs reais mostrar as mesmas descrições sem ele, ou quando a identidade dos lançamentos já importados e o reconhecimento dos layouts do Itaú deixarem de depender dos espaços. Reavaliar a cada atualização da gem, porque ele usa um método interno.
 
@@ -64,7 +121,7 @@ O termo passou ao cabeçalho `X-Search`, com validação e filtro de logs Rails;
 
 ## Domínio, operação e produto
 
-Status anteriores são hipóteses a reconciliar, não uma declaração de conformidade. As dependências aprovadas permanecem no [plano de domínio](docs/domain-research/05-plano-implementacao.md) e nas [specs](docs/domain-research/03-specs/). D1 precede D0; módulo P somente após D1–D8 e os cenários P0. O plano de UX preserva os [critérios das jornadas](docs/ux-research/06-plano-implementacao.md), subordinados ao domínio.
+Verificar o que já existe é da etapa 3; ampliar é da etapa 10. Status anteriores são hipóteses a reconciliar, não uma declaração de conformidade. As dependências aprovadas permanecem no [plano de domínio](docs/domain-research/05-plano-implementacao.md) e nas [specs](docs/domain-research/03-specs/). D1 precede D0; módulo P somente após D1–D8 e os cenários P0. O plano de UX preserva os [critérios das jornadas](docs/ux-research/06-plano-implementacao.md), subordinados ao domínio.
 
 | Frente | Situação / evidência necessária |
 |---|---|
@@ -78,8 +135,8 @@ Status anteriores são hipóteses a reconciliar, não uma declaração de confor
 | C-17 | [Recursos livres](docs/domain-research/03-specs/02-contas-saldos-patrimonio.md), depende de D2/D4. |
 | Provisionamento | [Spec 21](docs/domain-research/03-specs/21-provisionamento-voluntario.md), depende de C-17/D4. |
 | Receita futura | [Spec 22](docs/domain-research/03-specs/22-comprometimento-da-receita-futura.md), depende de D4 e specs 05/19/21. |
-| Operação segura | [Alfa](docs/alpha/01-operacao-segura.md) e [acesso mobile](docs/alpha/03-acesso-mobile.md): não declarar liberação sem validação no aparelho e restauração comprovada. A falha de configuração de backup de novembro é evidência histórica, não estado atual confirmado. |
-| Dívida e segurança | Reconciliar IDs históricos e `reports/registry/findings.json` com o código/PRs atualizados; deduplicar por causa, registrar resolução com evidência. |
+| Operação segura | [Alfa](docs/alpha/01-operacao-segura.md) e [acesso mobile](docs/alpha/03-acesso-mobile.md): não declarar liberação sem validação no aparelho e restauração comprovada. A falha de configuração de backup de novembro é evidência histórica; o estado atual está na etapa 2. |
+| Dívida e segurança | Etapa 1. Reconciliar IDs históricos e `reports/registry/findings.json` com o código/PRs atualizados; deduplicar por causa, registrar resolução com evidência. |
 
 ## Reconciliação de demandas herdadas
 
@@ -87,8 +144,8 @@ As seguintes verificações migram para as frentes acima, sem duplicar IDs nem p
 
 | IDs de origem | Destino e critério de revalidação |
 |---|---|
-| UX-R1/R4 | PR 10 (UX-12): verificar duplicação e estados carregando/vazio/erro/sessão/offline; nenhuma ausência de dado apresentada como zero. |
-| UX-R2/R6 | Homologação (ordem 6): contraste sobre fundo real, débito/crédito sem depender de cor, labels, erro anunciado e retorno de foco de modal; apresentar evidência e corrigir apenas falhas reproduzíveis. |
+| UX-R1/R4 | Etapa 6 (UX-12): verificar duplicação e estados carregando/vazio/erro/sessão/offline; nenhuma ausência de dado apresentada como zero. |
+| UX-R2/R6 | Homologação (etapa 9): contraste sobre fundo real, débito/crédito sem depender de cor, labels, erro anunciado e retorno de foco de modal; apresentar evidência e corrigir apenas falhas reproduzíveis. |
 | UX-R3 | Integrado historicamente: rótulos Entradas/Saídas; conferir regressão na jornada. |
 | UX-R5 | Homologação: tarefa completa em 320/375/414 px e aparelho real (criar, editar, excluir em lote, importar/confirmar PDF, navegar relatórios), inclusive teclado virtual. |
 | UX-R7 | Homologação: confirmar invalidação após mutação e consistência entre telas do mesmo recurso; sem abstração nova sem falha. |
@@ -98,7 +155,7 @@ As seguintes verificações migram para as frentes acima, sem duplicar IDs nem p
 | UR-7 | D4: manter cartão como conta e conferir ciclo de fatura, limite e vencimento, conforme regras de domínio vigentes. |
 | Lacunas 1/1.5, 2/3/5 | Implementações históricas: validar PDF/dedupe em D5; portador, natureza e ranking de dívida na evolução de domínio, sem recriar o existente. |
 | Lacunas 6/7 | Módulo P: runway/projeção e avaliação de carteira dependem de dados confiáveis; verificar specs 12/18. |
-| Bugs históricos | Investimentos: valor calculado e variação não inventada; orçamento: diferenciar sem limite de 0%; configurações: tokens definidos. Revalidar no PR 10/homologação conforme escopo. Alerta de reembolso: não ampliar o fluxo recusado; se ainda exibido, distinguir janela e mês. |
+| Bugs históricos | Investimentos: valor calculado e variação não inventada; orçamento: diferenciar sem limite de 0%; configurações: tokens definidos. Revalidar nas etapas 6 e 9, conforme escopo. Alerta de reembolso: não ampliar o fluxo recusado; se ainda exibido, distinguir janela e mês. |
 | Lacuna 4 | Não reabrir fluxo operacional de reembolsos; preservar regras existentes e decisão de produto. |
 | OBS-1, FIN-1–3, UX-1–5, SEC-01–25; C1–C3, A1–A6, M1–M6, B1–B3 | Triagem de dívida/segurança: reconciliar com código, evidência e registro automatizado; elevar somente achado confirmado, preservando disposição histórica. |
 

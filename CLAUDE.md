@@ -6,7 +6,8 @@
 ## IDENTIDADE
 
 **Klipper** — Wealth Operating System pessoal de Roberto Milet.
-Stack: **SPA/PWA Nuxt 3.21.11 (Vercel) + API Rails 8 (PostgreSQL)**
+Stack: **SPA/PWA Nuxt 3.21.11 (Vercel) + API Rails 8 (Render) + PostgreSQL (Neon)**
+Supabase é legado e está fora da produção; não usar como referência.
 Prod: PWA em Vercel · Repo: https://github.com/Borussia80/Klipper
 Local: `/home/rmilet/Base/01-Projetos/11.01-Klipper`
 
@@ -21,11 +22,20 @@ apps/
 
 ---
 
+## DIREÇÃO VIGENTE
+
+- **Método:** Ponytail Full em toda demanda (`CLAUDE-process.md`).
+- **Ordem:** etapas 0 a 10 do `ROADMAP.md`. Não antecipar etapa sem autorização.
+- **Preservar:** Rails, PostgreSQL, identidade visual e funcionalidades existentes.
+- **Sem migração automática:** Nuxt 4, Vue 3 com Vite e consolidação de infraestrutura só após o ADR da etapa 4. Capacitor é critério de avaliação, não tarefa.
+
+---
+
 ## ARQUIVOS COMPLEMENTARES — carregue só o necessário
 
 | Se a tarefa envolve… | Carregue |
 |---|---|
-| Novo arquivo ou novo teste | `CLAUDE-process.md` |
+| Qualquer mudança: método, testes e indicadores da entrega | `CLAUDE-process.md` |
 | Planejamento, próxima tarefa ou estado de uma trilha | `ROADMAP.md` — única fonte de prioridades; specs/ADRs para requisitos |
 | Backlogs anteriores, histórico de auditoria e PRs | `docs/history/WORKFLOW.md` — catálogo histórico, não fila |
 
