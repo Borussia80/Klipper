@@ -39,7 +39,7 @@
       "id": "FIN-001",
       "category": "finance",
       "natural_key": "instrument-readout-mislabeled-budget-ratio",
-      "status": "open",
+      "status": "not_seen_last_run",
       "component": null,
       "adr": null,
       "first_seen": {
@@ -404,11 +404,11 @@
         "date": "2026-09-16T12:59:00.473Z"
       },
       "last_seen": {
-        "commit": "92b87fef5abd2e1242a68dd5cdc298e17585aad6",
+        "commit": "683d9286779d99c5f2deaabc31f920d2013e098d",
         "branch": "main",
-        "date": "2026-11-19T23:34:04.614Z"
+        "date": "2026-12-23T12:53:22.410Z"
       },
-      "occurrences": 8,
+      "occurrences": 9,
       "severity_history": [
         {
           "date": "2026-09-16T12:59:00.473Z",
@@ -449,9 +449,14 @@
           "date": "2026-11-19T23:34:04.614Z",
           "commit": "92b87fef5abd2e1242a68dd5cdc298e17585aad6",
           "severity": "medium"
+        },
+        {
+          "date": "2026-12-23T12:53:22.410Z",
+          "commit": "683d9286779d99c5f2deaabc31f920d2013e098d",
+          "severity": "medium"
         }
       ],
-      "description": "De quatro modais financeiros sem nenhuma cobertura identificados na auditoria anterior, dois (ModalNovaConta, ModalEditarCartao) já ganharam teste de montagem; ModalNovoMembro e ModalEditarReembolso continuam sem nenhum teste. ModalMount.vue também não tem teste, mas é só um dispatcher condicional sem lógica própria — risco residual bem menor que os outros dois.",
+      "description": "De quatro modais financeiros sem cobertura identificados originalmente, dois (ModalNovaConta, ModalEditarCartao) já têm teste de montagem; ModalNovoMembro e ModalEditarReembolso continuam sem nenhum teste — sem mudança desde a última auditoria.",
       "recommendation": "Adicionar testes de montagem para ModalNovoMembro e ModalEditarReembolso seguindo o padrão já usado em ModalNovoLancamento.test.ts; ModalMount pode ficar de fora por não ter lógica a cobrir.",
       "impact": 6,
       "frequency": 4,
@@ -473,11 +478,11 @@
         "date": "2026-09-16T12:59:00.473Z"
       },
       "last_seen": {
-        "commit": "92b87fef5abd2e1242a68dd5cdc298e17585aad6",
+        "commit": "683d9286779d99c5f2deaabc31f920d2013e098d",
         "branch": "main",
-        "date": "2026-11-19T23:34:04.614Z"
+        "date": "2026-12-23T12:53:22.410Z"
       },
-      "occurrences": 8,
+      "occurrences": 9,
       "severity_history": [
         {
           "date": "2026-09-16T12:59:00.473Z",
@@ -518,10 +523,15 @@
           "date": "2026-11-19T23:34:04.614Z",
           "commit": "92b87fef5abd2e1242a68dd5cdc298e17585aad6",
           "severity": "low"
+        },
+        {
+          "date": "2026-12-23T12:53:22.410Z",
+          "commit": "683d9286779d99c5f2deaabc31f920d2013e098d",
+          "severity": "low"
         }
       ],
-      "description": "Ambos os frontends (klipper-web e quebec-web) continuam com dependências moderate/low desatualizadas — incluindo o próprio Nuxt, dependência direta de produção — que o gate de CI aceita por design (só bloqueia high/critical), então o portão fica verde sem que a dívida seja corrigida.",
-      "recommendation": "Rodar `npm audit fix`/atualizar `nuxt` e as devDependencies transitivas listadas (seroval, node-forge, esbuild, js-beautify) em ambos apps/klipper-web e apps/quebec-web; revisitar se o apetite de risco justifica baixar `audit-level` para `moderate` no CI agora que a lista de moderate é maior do que quando SEC-003 foi aberto.",
+      "description": "Ambos os frontends continuam com dependências moderate/low desatualizadas (nuxt incluso), sem bloquear o CI por desenho do gate (só high/critical).",
+      "recommendation": "Rodar `npm audit fix`/atualizar nuxt e as devDependencies transitivas (seroval, node-forge, esbuild, js-beautify, minimatch, css-what) em klipper-web e quebec-web; revisitar se baixar audit-level para moderate no CI ainda faz sentido dado o volume atual de moderate.",
       "impact": 2,
       "frequency": 3,
       "reach": 3,
@@ -542,11 +552,11 @@
         "date": "2026-09-16T12:59:00.473Z"
       },
       "last_seen": {
-        "commit": "92b87fef5abd2e1242a68dd5cdc298e17585aad6",
+        "commit": "683d9286779d99c5f2deaabc31f920d2013e098d",
         "branch": "main",
-        "date": "2026-11-19T23:34:04.614Z"
+        "date": "2026-12-23T12:53:22.410Z"
       },
-      "occurrences": 8,
+      "occurrences": 9,
       "severity_history": [
         {
           "date": "2026-09-16T12:59:00.473Z",
@@ -587,9 +597,14 @@
           "date": "2026-11-19T23:34:04.614Z",
           "commit": "92b87fef5abd2e1242a68dd5cdc298e17585aad6",
           "severity": "medium"
+        },
+        {
+          "date": "2026-12-23T12:53:22.410Z",
+          "commit": "683d9286779d99c5f2deaabc31f920d2013e098d",
+          "severity": "medium"
         }
       ],
-      "description": "De quatro páginas centrais do Wealth OS sem nenhum teste de página identificadas na auditoria anterior, três (dashboard, contas, orçamento) já foram corrigidas; só portadores.vue continua sem teste de página.",
+      "description": "De quatro páginas centrais do Wealth OS sem teste de página identificadas originalmente, três (dashboard, contas, orçamento) já foram corrigidas; só portadores.vue continua sem teste de página — sem mudança desde a última auditoria.",
       "recommendation": "Adicionar teste de página para portadores.vue seguindo o padrão já usado em contas.test.ts e orcamento.test.ts.",
       "impact": 4,
       "frequency": 3,
@@ -722,11 +737,11 @@
         "date": "2026-09-16T23:22:35.676Z"
       },
       "last_seen": {
-        "commit": "92b87fef5abd2e1242a68dd5cdc298e17585aad6",
+        "commit": "683d9286779d99c5f2deaabc31f920d2013e098d",
         "branch": "main",
-        "date": "2026-11-19T23:34:04.614Z"
+        "date": "2026-12-23T12:53:22.410Z"
       },
-      "occurrences": 7,
+      "occurrences": 8,
       "severity_history": [
         {
           "date": "2026-09-16T23:22:35.676Z",
@@ -762,9 +777,14 @@
           "date": "2026-11-19T23:34:04.614Z",
           "commit": "92b87fef5abd2e1242a68dd5cdc298e17585aad6",
           "severity": "medium"
+        },
+        {
+          "date": "2026-12-23T12:53:22.410Z",
+          "commit": "683d9286779d99c5f2deaabc31f920d2013e098d",
+          "severity": "medium"
         }
       ],
-      "description": "ModalNovoLancamento e ModalEditarLancamento compartilham a lógica de formulário via useLancamentoForm, mas o template de apresentação e o CSS scoped inteiro continuam duplicados quase byte a byte entre os dois arquivos — sem mudança desde a última auditoria.",
+      "description": "ModalNovoLancamento e ModalEditarLancamento continuam duplicando template de apresentação e CSS scoped quase inteiro, apesar de já compartilharem a lógica de formulário via useLancamentoForm — sem mudança desde a última auditoria.",
       "recommendation": "Extrair o template e o <style scoped> comuns para um componente de apresentação único (ex: LancamentoFormFields.vue), parametrizado por modo create/edit, deixando cada modal responsável só por título, CTA e chamada de submit.",
       "impact": 4,
       "frequency": 3,
@@ -835,11 +855,11 @@
         "date": "2026-09-16T23:22:35.676Z"
       },
       "last_seen": {
-        "commit": "92b87fef5abd2e1242a68dd5cdc298e17585aad6",
+        "commit": "683d9286779d99c5f2deaabc31f920d2013e098d",
         "branch": "main",
-        "date": "2026-11-19T23:34:04.614Z"
+        "date": "2026-12-23T12:53:22.410Z"
       },
-      "occurrences": 7,
+      "occurrences": 8,
       "severity_history": [
         {
           "date": "2026-09-16T23:22:35.676Z",
@@ -875,10 +895,15 @@
           "date": "2026-11-19T23:34:04.614Z",
           "commit": "92b87fef5abd2e1242a68dd5cdc298e17585aad6",
           "severity": "low"
+        },
+        {
+          "date": "2026-12-23T12:53:22.410Z",
+          "commit": "683d9286779d99c5f2deaabc31f920d2013e098d",
+          "severity": "low"
         }
       ],
-      "description": "PATCH /api/v1/password_resets/:token — a redenção do token de reset de senha, única rota de autenticação pública sem exigir token válido previamente — continua sem qualquer rate limiting, ao contrário de sign_in, sign_up e da criação do próprio reset.",
-      "recommendation": "Adicionar uma regra de throttle dedicada no Rack::Attack para `req.patch? && req.path.start_with?(\"/api/v1/password_resets/\")`, por IP, espelhando a regra `auth/ip` existente em rack_attack.rb:3.",
+      "description": "A redenção do token de reset de senha (PATCH /api/v1/password_resets/:token) continua sem qualquer rate limiting, ao contrário de sign_in/sign_up/criação do reset.",
+      "recommendation": "Adicionar uma regra de throttle dedicada no Rack::Attack para `req.patch? && req.path.start_with?(\"/api/v1/password_resets/\")`, por IP, espelhando a regra `auth/ip` já existente.",
       "impact": 3,
       "frequency": 2,
       "reach": 2,
@@ -890,7 +915,7 @@
       "id": "FIN-004",
       "category": "finance",
       "natural_key": "dashboard-hero-spent-ratio-conflates-no-income-with-zero",
-      "status": "not_seen_last_run",
+      "status": "resolved",
       "component": null,
       "adr": null,
       "first_seen": {
@@ -958,11 +983,11 @@
         "date": "2026-09-17T03:45:43.333Z"
       },
       "last_seen": {
-        "commit": "92b87fef5abd2e1242a68dd5cdc298e17585aad6",
+        "commit": "683d9286779d99c5f2deaabc31f920d2013e098d",
         "branch": "main",
-        "date": "2026-11-19T23:34:04.614Z"
+        "date": "2026-12-23T12:53:22.410Z"
       },
-      "occurrences": 6,
+      "occurrences": 7,
       "severity_history": [
         {
           "date": "2026-09-17T03:45:43.333Z",
@@ -993,15 +1018,20 @@
           "date": "2026-11-19T23:34:04.614Z",
           "commit": "92b87fef5abd2e1242a68dd5cdc298e17585aad6",
           "severity": "medium"
+        },
+        {
+          "date": "2026-12-23T12:53:22.410Z",
+          "commit": "683d9286779d99c5f2deaabc31f920d2013e098d",
+          "severity": "medium"
         }
       ],
-      "description": "O composable de focus trap compartilhado por todos os modais do app (Escape para fechar, Tab/Shift+Tab no limite da lista focável, restauração de foco ao gatilho) continua sem nenhuma cobertura de teste, direta ou indireta — sem mudança desde a última auditoria.",
-      "recommendation": "Adicionar um teste de montagem para BaseModal.vue (ou para useFocusTrap.ts isoladamente com jsdom) cobrindo: Escape emite close, Tab no último elemento focável volta ao primeiro (e vice-versa com Shift+Tab), e o foco retorna ao elemento que disparou a abertura ao fechar.",
-      "impact": 6,
+      "description": "O ciclo de Tab/Shift+Tab no limite da lista focável (useFocusTrap.ts) permanece sem cobertura; a auditoria anterior cobria também Escape e restauração de foco como lacunas, mas BaseModal.test.ts passou a testar esses dois casos nesta revisão — o residual é só o wrap-around de Tab.",
+      "recommendation": "Adicionar um teste (BaseModal.test.ts ou useFocusTrap.test.ts isolado com jsdom) cobrindo: Tab no último elemento focável volta ao primeiro, e Shift+Tab no primeiro volta ao último.",
+      "impact": 5,
       "frequency": 4,
-      "reach": 7,
-      "effort": 3,
-      "priority_score": 56,
+      "reach": 6,
+      "effort": 2,
+      "priority_score": 60,
       "adr_candidate": false
     },
     {
@@ -1017,11 +1047,11 @@
         "date": "2026-09-17T03:45:43.333Z"
       },
       "last_seen": {
-        "commit": "92b87fef5abd2e1242a68dd5cdc298e17585aad6",
+        "commit": "683d9286779d99c5f2deaabc31f920d2013e098d",
         "branch": "main",
-        "date": "2026-11-19T23:34:04.614Z"
+        "date": "2026-12-23T12:53:22.410Z"
       },
-      "occurrences": 7,
+      "occurrences": 8,
       "severity_history": [
         {
           "date": "2026-09-17T03:45:43.333Z",
@@ -1057,10 +1087,15 @@
           "date": "2026-11-19T23:34:04.614Z",
           "commit": "92b87fef5abd2e1242a68dd5cdc298e17585aad6",
           "severity": "critical"
+        },
+        {
+          "date": "2026-12-23T12:53:22.410Z",
+          "commit": "683d9286779d99c5f2deaabc31f920d2013e098d",
+          "severity": "critical"
         }
       ],
-      "description": "BtgExtratoAdapter propaga o sinal de 'Movimentação R$' sob uma suposição documentada como não verificada contra nenhum débito real, e nenhum teste trava esse sinal, violando a regra de cálculo financeiro sem cobertura de borda.",
-      "recommendation": "Obter um extrato BTG real com ao menos um débito e travar o sinal esperado em spec; até lá, deixar explícito no código/CI que esse adapter é risco aceito e não usar seu output sem revisão manual em relatórios de patrimônio.",
+      "description": "BtgExtratoAdapter propaga o sinal de 'Movimentação R$' para o patrimônio (saldo de conta de investimento) sob uma suposição que o próprio código admite nunca ter sido verificada contra um débito real, e nenhum teste trava esse sinal — violação direta da regra de cálculo financeiro sem cobertura de caso real/borda.",
+      "recommendation": "Obter um extrato BTG real com ao menos um débito e travar o sinal esperado em spec; até lá, sinalizar explicitamente que esse adapter é risco aceito e não usar seu output sem revisão manual em relatórios de patrimônio.",
       "impact": 7,
       "frequency": 3,
       "reach": 4,
@@ -1120,11 +1155,11 @@
         "date": "2026-09-17T09:59:23.653Z"
       },
       "last_seen": {
-        "commit": "92b87fef5abd2e1242a68dd5cdc298e17585aad6",
+        "commit": "683d9286779d99c5f2deaabc31f920d2013e098d",
         "branch": "main",
-        "date": "2026-11-19T23:34:04.614Z"
+        "date": "2026-12-23T12:53:22.410Z"
       },
-      "occurrences": 5,
+      "occurrences": 6,
       "severity_history": [
         {
           "date": "2026-09-17T09:59:23.653Z",
@@ -1150,10 +1185,15 @@
           "date": "2026-11-19T23:34:04.614Z",
           "commit": "92b87fef5abd2e1242a68dd5cdc298e17585aad6",
           "severity": "low"
+        },
+        {
+          "date": "2026-12-23T12:53:22.410Z",
+          "commit": "683d9286779d99c5f2deaabc31f920d2013e098d",
+          "severity": "low"
         }
       ],
-      "description": "O access token da SPA permanece exposto a JavaScript via cookie não-httpOnly (em contraste com o refresh token, que é httpOnly — apps/klipper-api/app/controllers/api/v1/auth_controller.rb:60-67), e o ADR-2026-09-17-003 que deveria formalizar essa decisão arquitetural segue em `proposed`, sem resolução.",
-      "recommendation": "Decidir explicitamente o ADR-2026-09-17-003 (aceitar o risco residual, documentando a mitigação via CSP com nonce, ou migrar o access token para cookie HttpOnly + defesa CSRF). Nenhum sink de XSS explorável foi encontrado nesta auditoria em apps/klipper-web (Brakeman não se aplica ao frontend; revisão manual de server/middleware/csp.ts e composables não achou `v-html`/injeção de HTML dinâmico sem sanitização).",
+      "description": "O access token da SPA permanece em cookie não-httpOnly, e a decisão arquitetural que deveria formalizar esse risco residual (ADR-2026-09-17-003) segue em proposed.",
+      "recommendation": "Decidir explicitamente o ADR-2026-09-17-003 (aceitar o risco residual documentando a mitigação via CSP com nonce já presente em server/middleware/csp.ts, ou migrar o access token para cookie HttpOnly + defesa CSRF).",
       "impact": 4,
       "frequency": 1,
       "reach": 2,
@@ -1213,11 +1253,11 @@
         "date": "2026-09-17T10:49:00.167Z"
       },
       "last_seen": {
-        "commit": "92b87fef5abd2e1242a68dd5cdc298e17585aad6",
+        "commit": "683d9286779d99c5f2deaabc31f920d2013e098d",
         "branch": "main",
-        "date": "2026-11-19T23:34:04.614Z"
+        "date": "2026-12-23T12:53:22.410Z"
       },
-      "occurrences": 5,
+      "occurrences": 6,
       "severity_history": [
         {
           "date": "2026-09-17T10:49:00.167Z",
@@ -1242,6 +1282,11 @@
         {
           "date": "2026-11-19T23:34:04.614Z",
           "commit": "92b87fef5abd2e1242a68dd5cdc298e17585aad6",
+          "severity": "medium"
+        },
+        {
+          "date": "2026-12-23T12:53:22.410Z",
+          "commit": "683d9286779d99c5f2deaabc31f920d2013e098d",
           "severity": "medium"
         }
       ],
@@ -1306,11 +1351,11 @@
         "date": "2026-09-17T19:54:53.368Z"
       },
       "last_seen": {
-        "commit": "92b87fef5abd2e1242a68dd5cdc298e17585aad6",
+        "commit": "683d9286779d99c5f2deaabc31f920d2013e098d",
         "branch": "main",
-        "date": "2026-11-19T23:34:04.614Z"
+        "date": "2026-12-23T12:53:22.410Z"
       },
-      "occurrences": 3,
+      "occurrences": 4,
       "severity_history": [
         {
           "date": "2026-09-17T19:54:53.368Z",
@@ -1326,9 +1371,14 @@
           "date": "2026-11-19T23:34:04.614Z",
           "commit": "92b87fef5abd2e1242a68dd5cdc298e17585aad6",
           "severity": "high"
+        },
+        {
+          "date": "2026-12-23T12:53:22.410Z",
+          "commit": "683d9286779d99c5f2deaabc31f920d2013e098d",
+          "severity": "high"
         }
       ],
-      "description": "useModal (roteamento de todo modal financeiro do app) e useToast (todo feedback ao usuário) continuam sem nenhum teste direto — open()/close()/reset de payload e o auto-dismiss via setTimeout só são exercitados incidentalmente através de mocks em testes de componentes individuais, enquanto os dois outros composables-singleton do mesmo padrão (useConnectionStatus, useServerWaking) já foram cobertos desde a última auditoria.",
+      "description": "useModal (roteamento de todo modal financeiro) e useToast (todo feedback ao usuário) continuam sem nenhum teste direto; open()/close()/reset de payload e auto-dismiss via setTimeout só são exercitados incidentalmente via mocks em testes de componentes — sem mudança desde a última auditoria.",
       "recommendation": "Adicionar composables/__tests__/useModal.test.ts cobrindo open/close, reset de payload ao trocar de modal e chamadas sequenciais de open(); adicionar useToast.test.ts cobrindo addToast, auto-remoção após duration e removeToast manual.",
       "impact": 7,
       "frequency": 6,
@@ -1384,11 +1434,11 @@
         "date": "2026-09-17T19:54:53.368Z"
       },
       "last_seen": {
-        "commit": "92b87fef5abd2e1242a68dd5cdc298e17585aad6",
+        "commit": "683d9286779d99c5f2deaabc31f920d2013e098d",
         "branch": "main",
-        "date": "2026-11-19T23:34:04.614Z"
+        "date": "2026-12-23T12:53:22.410Z"
       },
-      "occurrences": 3,
+      "occurrences": 4,
       "severity_history": [
         {
           "date": "2026-09-17T19:54:53.368Z",
@@ -1403,6 +1453,11 @@
         {
           "date": "2026-11-19T23:34:04.614Z",
           "commit": "92b87fef5abd2e1242a68dd5cdc298e17585aad6",
+          "severity": "medium"
+        },
+        {
+          "date": "2026-12-23T12:53:22.410Z",
+          "commit": "683d9286779d99c5f2deaabc31f920d2013e098d",
           "severity": "medium"
         }
       ],
@@ -1428,11 +1483,11 @@
         "date": "2026-09-17T19:54:53.368Z"
       },
       "last_seen": {
-        "commit": "92b87fef5abd2e1242a68dd5cdc298e17585aad6",
+        "commit": "683d9286779d99c5f2deaabc31f920d2013e098d",
         "branch": "main",
-        "date": "2026-11-19T23:34:04.614Z"
+        "date": "2026-12-23T12:53:22.410Z"
       },
-      "occurrences": 3,
+      "occurrences": 4,
       "severity_history": [
         {
           "date": "2026-09-17T19:54:53.368Z",
@@ -1447,6 +1502,11 @@
         {
           "date": "2026-11-19T23:34:04.614Z",
           "commit": "92b87fef5abd2e1242a68dd5cdc298e17585aad6",
+          "severity": "medium"
+        },
+        {
+          "date": "2026-12-23T12:53:22.410Z",
+          "commit": "683d9286779d99c5f2deaabc31f920d2013e098d",
           "severity": "medium"
         }
       ],
@@ -1472,11 +1532,11 @@
         "date": "2026-09-17T19:54:53.368Z"
       },
       "last_seen": {
-        "commit": "92b87fef5abd2e1242a68dd5cdc298e17585aad6",
+        "commit": "683d9286779d99c5f2deaabc31f920d2013e098d",
         "branch": "main",
-        "date": "2026-11-19T23:34:04.614Z"
+        "date": "2026-12-23T12:53:22.410Z"
       },
-      "occurrences": 3,
+      "occurrences": 4,
       "severity_history": [
         {
           "date": "2026-09-17T19:54:53.368Z",
@@ -1491,6 +1551,11 @@
         {
           "date": "2026-11-19T23:34:04.614Z",
           "commit": "92b87fef5abd2e1242a68dd5cdc298e17585aad6",
+          "severity": "low"
+        },
+        {
+          "date": "2026-12-23T12:53:22.410Z",
+          "commit": "683d9286779d99c5f2deaabc31f920d2013e098d",
           "severity": "low"
         }
       ],
@@ -1516,11 +1581,11 @@
         "date": "2026-09-18T13:03:39.167Z"
       },
       "last_seen": {
-        "commit": "92b87fef5abd2e1242a68dd5cdc298e17585aad6",
+        "commit": "683d9286779d99c5f2deaabc31f920d2013e098d",
         "branch": "main",
-        "date": "2026-11-19T23:34:04.614Z"
+        "date": "2026-12-23T12:53:22.410Z"
       },
-      "occurrences": 2,
+      "occurrences": 3,
       "severity_history": [
         {
           "date": "2026-09-18T13:03:39.167Z",
@@ -1530,6 +1595,11 @@
         {
           "date": "2026-11-19T23:34:04.614Z",
           "commit": "92b87fef5abd2e1242a68dd5cdc298e17585aad6",
+          "severity": "medium"
+        },
+        {
+          "date": "2026-12-23T12:53:22.410Z",
+          "commit": "683d9286779d99c5f2deaabc31f920d2013e098d",
           "severity": "medium"
         }
       ],
@@ -1555,25 +1625,30 @@
         "date": "2026-11-19T23:34:04.614Z"
       },
       "last_seen": {
-        "commit": "92b87fef5abd2e1242a68dd5cdc298e17585aad6",
+        "commit": "683d9286779d99c5f2deaabc31f920d2013e098d",
         "branch": "main",
-        "date": "2026-11-19T23:34:04.614Z"
+        "date": "2026-12-23T12:53:22.410Z"
       },
-      "occurrences": 1,
+      "occurrences": 2,
       "severity_history": [
         {
           "date": "2026-11-19T23:34:04.614Z",
           "commit": "92b87fef5abd2e1242a68dd5cdc298e17585aad6",
           "severity": "critical"
+        },
+        {
+          "date": "2026-12-23T12:53:22.410Z",
+          "commit": "683d9286779d99c5f2deaabc31f920d2013e098d",
+          "severity": "critical"
         }
       ],
-      "description": "Quando o total do mês é zero ou negativo (ex.: um estorno grande superando os débitos de outras naturezas), NaturezaSplitCalculator zera o pct de TODAS as naturezas mesmo que uma delas tenha gasto real diferente de zero, repetindo sem correção a mesma classe de bug que FIN-007 já corrigiu em PortfolioService#allocation.",
+      "description": "Quando o total do mês é negativo (estorno maior que os débitos de outras naturezas), NaturezaSplitCalculator zera o pct de TODAS as naturezas mesmo que uma delas tenha gasto real diferente de zero, repetindo sem correção a mesma classe de bug que FIN-007 já corrigiu em PortfolioService#allocation.",
       "recommendation": "Usar nil (em vez de 0.0) quando total não é positivo, igual à convenção já adotada em PortfolioService#allocation e ReimbursementCoverageCalculator#call, e ajustar o consumidor no front para tratar ausência de base como estado distinto de 0%.",
       "impact": 6,
       "frequency": 3,
       "reach": 5,
       "effort": 3,
-      "priority_score": 18,
+      "priority_score": 30,
       "adr_candidate": false
     },
     {
@@ -1589,15 +1664,20 @@
         "date": "2026-11-19T23:34:04.614Z"
       },
       "last_seen": {
-        "commit": "92b87fef5abd2e1242a68dd5cdc298e17585aad6",
+        "commit": "683d9286779d99c5f2deaabc31f920d2013e098d",
         "branch": "main",
-        "date": "2026-11-19T23:34:04.614Z"
+        "date": "2026-12-23T12:53:22.410Z"
       },
-      "occurrences": 1,
+      "occurrences": 2,
       "severity_history": [
         {
           "date": "2026-11-19T23:34:04.614Z",
           "commit": "92b87fef5abd2e1242a68dd5cdc298e17585aad6",
+          "severity": "medium"
+        },
+        {
+          "date": "2026-12-23T12:53:22.410Z",
+          "commit": "683d9286779d99c5f2deaabc31f920d2013e098d",
           "severity": "medium"
         }
       ],
@@ -1607,7 +1687,7 @@
       "frequency": 2,
       "reach": 4,
       "effort": 2,
-      "priority_score": 9.6,
+      "priority_score": 16,
       "adr_candidate": false
     },
     {
@@ -1623,26 +1703,65 @@
         "date": "2026-11-19T23:34:04.614Z"
       },
       "last_seen": {
-        "commit": "92b87fef5abd2e1242a68dd5cdc298e17585aad6",
+        "commit": "683d9286779d99c5f2deaabc31f920d2013e098d",
         "branch": "main",
-        "date": "2026-11-19T23:34:04.614Z"
+        "date": "2026-12-23T12:53:22.410Z"
       },
-      "occurrences": 1,
+      "occurrences": 2,
       "severity_history": [
         {
           "date": "2026-11-19T23:34:04.614Z",
           "commit": "92b87fef5abd2e1242a68dd5cdc298e17585aad6",
           "severity": "medium"
+        },
+        {
+          "date": "2026-12-23T12:53:22.410Z",
+          "commit": "683d9286779d99c5f2deaabc31f920d2013e098d",
+          "severity": "medium"
         }
       ],
-      "description": "A assinatura de NetWorthSnapshotService promete 'patrimônio em at', mas a implementação sempre calcula com saldos/posições de hoje; o risco é documentado pelo próprio autor e não é acionado pelo único agendamento existente, mas uma chamada futura com data passada sobrescreveria silenciosamente um snapshot histórico com dados atuais.",
+      "description": "A assinatura de NetWorthSnapshotService promete 'patrimônio em at', mas a implementação sempre calcula com saldos/posições de hoje; o único agendamento existente não aciona o risco, mas uma chamada futura com data passada sobrescreveria silenciosamente um snapshot histórico com dados atuais.",
       "recommendation": "Remover o parâmetro at: de #call até que #compute aceite de fato filtrar por data histórica, ou adicionar guarda/teste que rejeite at: != hoje enquanto a limitação existir.",
       "impact": 6,
       "frequency": 1,
       "reach": 3,
       "effort": 3,
-      "priority_score": 3.6,
+      "priority_score": 6,
       "adr_candidate": true
+    },
+    {
+      "id": "ARCH-016",
+      "category": "architecture",
+      "natural_key": "deprecated-unprocessable-entity-status-symbol",
+      "status": "open",
+      "component": null,
+      "adr": null,
+      "first_seen": {
+        "commit": "683d9286779d99c5f2deaabc31f920d2013e098d",
+        "branch": "main",
+        "date": "2026-12-23T12:53:22.410Z"
+      },
+      "last_seen": {
+        "commit": "683d9286779d99c5f2deaabc31f920d2013e098d",
+        "branch": "main",
+        "date": "2026-12-23T12:53:22.410Z"
+      },
+      "occurrences": 1,
+      "severity_history": [
+        {
+          "date": "2026-12-23T12:53:22.410Z",
+          "commit": "683d9286779d99c5f2deaabc31f920d2013e098d",
+          "severity": "low"
+        }
+      ],
+      "description": "Todas as respostas de erro 422 da API usam o símbolo de status `:unprocessable_entity`, que o próprio Rack já marca como deprecated em favor de `:unprocessable_content` — uma futura atualização de Rack/Rails quebra silenciosamente o status code de todas essas respostas se não for migrado antes.",
+      "recommendation": "Substituir `:unprocessable_entity` por `:unprocessable_content` em todos os controllers de apps/klipper-api/app/controllers/api/v1/ e nos specs correspondentes; confirmar que a suíte roda sem o warning de deprecação do Rack.",
+      "impact": 3,
+      "frequency": 6,
+      "reach": 6,
+      "effort": 2,
+      "priority_score": 54,
+      "adr_candidate": false
     }
   ]
 }
