@@ -1,6 +1,6 @@
 # Klipper — Roadmap
 
-**Referência:** 23/12/2026 · `main` [`b659a5a`](https://github.com/Borussia80/Klipper/commit/b659a5a2a57ead52960d263c3443489438f8a9f8).
+**Referência:** 23/12/2026 · `main` [`86959ce`](https://github.com/Borussia80/Klipper/commit/86959ce676a8ad9dddef6f1010a9451131db072b).
 
 Este é o **único roadmap operacional** do monorepo. [README](README.md) apresenta o projeto; [histórico do workflow](docs/history/WORKFLOW.md) cataloga os planos substituídos, auditorias, registros de achados e PRs. Specs, ADRs e protocolos continuam normativos em seus respectivos escopos.
 
@@ -10,7 +10,7 @@ Primeiro confiança (dados seguros, recuperáveis e corretos), depois simplicida
 
 - **Método:** Ponytail Ultra em toda demanda, conforme o [processo](CLAUDE-process.md).
 - **Preservar:** Rails, PostgreSQL, identidade visual e funcionalidades existentes.
-- **Frontend e infraestrutura:** nenhuma migração é automática, nem a do Nuxt 4. A escolha sai da [etapa 4](#etapa-4--decisão-de-frontend-e-infraestrutura).
+- **Frontend e infraestrutura:** nenhuma migração é automática. O destino do frontend está decidido no [ADR 010](docs/adrs/ADR-2026-12-23-010.md) e só é executado na etapa 5; a infraestrutura sai da [etapa 4](#etapa-4--decisão-de-frontend-e-infraestrutura).
 - **Capacitor:** compatibilidade futura é critério de avaliação; não implementar agora.
 - **Gestão por evidências:** nenhuma etapa tem prazo de calendário. O avanço depende de critérios de aceite e resultados verificáveis:
   - *critério comprovado:* encerrar e avançar na sequência;
@@ -27,9 +27,9 @@ Uma demanda por PR, conforme [processo](CLAUDE-process.md). Antes de implementar
 |---|---|---|---|
 | 0 | Recuperação da CI ([#278](https://github.com/Borussia80/Klipper/pull/278)) | Concluída em `513f1e7` | CI da `main` verde e deployments de API e web confirmados. |
 | 1 | Reconciliação dos relatórios acumulados | Concluída em 23/12 (#287, #288, #290); #261, #266 e #274 seguem abertos pelos ADRs exclusivos | Cada achado com causa, evidência e destino no [histórico](docs/history/WORKFLOW.md#reconciliação-por-causa-raiz-23122026); PRs substituídos encerrados com aprovação. |
-| 2 | Segurança, privacidade e recuperação de dados | A iniciar | Itens da [etapa 2](#etapa-2--segurança-privacidade-e-recuperação) resolvidos ou aceitos com justificativa. Backup diário e restauração comprovada são requisitos para a operação definitiva, não para o desenvolvimento. |
+| 2 | Segurança, privacidade e recuperação de dados | Em andamento | Itens da [etapa 2](#etapa-2--segurança-privacidade-e-recuperação) resolvidos ou aceitos com justificativa. Backup diário e restauração comprovada são requisitos para a operação definitiva, não para o desenvolvimento. |
 | 3 | Integridade do motor financeiro | A iniciar | D0–D8 verificados contra as specs com cenários sintéticos; idempotência da importação; achados FIN reconciliados; correção só com falha reproduzida. |
-| 4 | Diagnóstico arquitetural e baseline de performance | Análise preliminar do frontend antecipada para logo após a etapa 1 | ADR com a decisão de frontend e infraestrutura; achados ARCH reconciliados; medições de PERF-06/10/11/12/14 registradas, sem otimizar. |
+| 4 | Diagnóstico arquitetural e baseline de performance | Frontend decidido em 23/12 ([ADR 010](docs/adrs/ADR-2026-12-23-010.md)); infraestrutura e medições a iniciar | ADR com a decisão de infraestrutura; achados ARCH reconciliados; medições de PERF-06/10/11/12/14 registradas, sem otimizar. |
 | 5 | Simplificação arquitetural aprovada | Depende da 4 | Só o que o ADR aceito autorizar, em PRs reversíveis, sem perda funcional ou visual. |
 | 6 | Consolidação de UX/UI e Design System | Direção visual aprovada | UX-12 e UX-16; tokens e estados documentados a partir do código; componentes só diante de duplicação concreta. |
 | 7 | Otimização de performance comprovada | Depende da 4 | Só gargalos medidos na etapa 4, com antes e depois. |
@@ -52,14 +52,12 @@ Uma demanda por PR, conforme [processo](CLAUDE-process.md). Antes de implementar
 | Privacidade da busca | [Aceite operacional pendente](#privacidade-da-busca--acompanhamento-após-273) do #273. |
 | Isolamento entre usuários | Verificar por recurso, com duas contas fictícias. Inclui ARCH-016 (transferências). |
 | Projeto Supabase, provavelmente legado | Confirmar primeiro o provedor do banco na configuração de produção (ver etapa 4). Depois, verificar se o projeto guarda dados pessoais ou financeiros. Nenhuma exclusão de dados ou integração sem autorização. |
-| Nuxt 3 sem suporte | [Fim da vida em 31/07/2026](https://nuxt.com/docs/3.x/community/roadmap): não recebe mais correção de segurança. A análise preliminar da etapa 4 foi antecipada por isso. Até a etapa 5, falha sem correção para a 3.x tem precedência sobre a sequência. |
+| Nuxt 3 sem suporte | [Fim da vida em 31/07/2026](https://nuxt.com/docs/3.x/community/roadmap): não recebe mais correção de segurança. Destino definido no [ADR 010](docs/adrs/ADR-2026-12-23-010.md). Até a etapa 5, falha sem correção para a 3.x tem precedência sobre a sequência. |
 | Dependências abertas | #250, #249, #244: avaliar por segurança. As ligadas ao Nuxt (#242, #214, #212, #210) aguardam a etapa 4. |
 
 ### Etapa 4 — decisão de frontend e infraestrutura
 
-São duas decisões independentes. O resultado é um ADR com recomendação, custo, riscos e reversão, submetido à aprovação. **Frontend:** Vue 3 com Vite é a arquitetura-alvo aprovada em 23/12; a migração depende da prova do Codex e do aceite do [ADR 010](docs/adrs/ADR-2026-12-23-010.md). **Infraestrutura:** nenhuma alternativa escolhida.
-
-**Análise preliminar antecipada:** o Nuxt 3 está sem suporte, então a comparação de frontend vem logo após a etapa 1. É só documental: levantamento, custos, riscos e ADR proposto. Sem protótipo extenso nem reescrita; a migração continua condicionada ao ADR aprovado e à etapa 5. O diagnóstico completo e as medições seguem na ordem. O Codex conduz a investigação e a prova de conceito; ela só entra neste roadmap depois do ADR formalmente aprovado, e ninguém a repete em paralelo.
+São duas decisões independentes. O resultado é um ADR com recomendação, custo, riscos e reversão, submetido à aprovação. **Frontend:** decidido. O [ADR 010](docs/adrs/ADR-2026-12-23-010.md) foi aceito em 23/12, com a Porta 1 aprovada após duas rodadas de prova: Vue 3 com Vite. A migração fica na etapa 5, e a troca em produção depende da Porta 2, com as condições listadas no ADR. **Infraestrutura:** nenhuma alternativa escolhida.
 
 **Fatos verificados em `513f1e7`:** `klipper-web` é SPA (`ssr: false`) com 15 páginas, 41 componentes e 26 composables; não usa `useFetch` nem `useAsyncData`. Depende do Nuxt para rotas, `navigateTo`, `useState`, `useCookie`, fontes, PWA e testes (45 dos 70 arquivos de teste usam `mountSuspended`). O Nitro ainda faz duas coisas em produção: o proxy `/api/**`, que mantém o cookie de refresh na mesma origem, e o nonce do CSP. `quebec-web` tem `ssr: true` e é avaliado à parte.
 
@@ -72,6 +70,9 @@ São duas decisões independentes. O resultado é um ADR com recomendação, cus
 |---|---|---|
 | Manter Vercel, Render e Neon | Em operação; nenhum trabalho. | Três provedores e proxy entre origens; latência e reinício do plano gratuito a medir. |
 | Consolidar (ex.: Rails servindo o build estático) | Mesma origem sem proxy; menos provedores e segredos. | Perde CDN e previews da Vercel; acopla os deploys; exige novo CSP. |
+| Vertra Cloud, Shard Cloud e Hyze Cloud | A investigar: indicadas por Roberto em 23/12. | Nada verificado ainda e nenhuma mudança aprovada. |
+
+**Investigar em cada uma das três nuvens,** em fonte oficial: Rails 8 e PostgreSQL 18; backup e restauração; região, privacidade e LGPD; HTTPS, domínio próprio e cookie na mesma origem; logs e retenção; deploy e reversão; histórico de disponibilidade; custo total; saída sem dependência do provedor. Sem conta, contratação nem dados do Klipper antes de autorização.
 
 **Método:** matriz de subsistemas, indicadores e regras de [migração de arquitetura](CLAUDE-process.md#migração-de-arquitetura). Inventariar roteamento, estado, autenticação, cookies, CSP, proxy, fontes, PWA, testes, build e deploy. Pesam também o prazo de suporte, a reversibilidade e a compatibilidade com Capacitor.
 
