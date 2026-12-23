@@ -61,7 +61,7 @@ jobs:
 
       - name: Revisão via Claude Code
         id: claude
-        uses: anthropics/claude-code-action@c96dd0a84e0232ab86947fca5fe34f1caae8792f # v1
+        uses: anthropics/claude-code-action@d305b0f28abc435c6c13fb5a49abec683fbfc74f # v1
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         with:
