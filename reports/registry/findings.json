@@ -5,7 +5,7 @@
       "id": "ARCH-001",
       "category": "architecture",
       "natural_key": "jwt-decode-error-path-untested",
-      "status": "not_seen_last_run",
+      "status": "resolved",
       "component": null,
       "adr": null,
       "first_seen": {
@@ -33,13 +33,14 @@
       "reach": 10,
       "effort": 2,
       "priority_score": 450,
-      "adr_candidate": false
+      "adr_candidate": false,
+      "resolution": "Resolvido: `jwt_service_spec.rb` e `authentication_spec.rb`."
     },
     {
       "id": "FIN-001",
       "category": "finance",
       "natural_key": "instrument-readout-mislabeled-budget-ratio",
-      "status": "not_seen_last_run",
+      "status": "resolved",
       "component": null,
       "adr": null,
       "first_seen": {
@@ -112,13 +113,14 @@
       "reach": 6,
       "effort": 2,
       "priority_score": 120,
-      "adr_candidate": false
+      "adr_candidate": false,
+      "resolution": "Resolvido: `0668dec`; `InstrumentReadout.test.ts` e `useDashboardKpis.test.ts`."
     },
     {
       "id": "FIN-002",
       "category": "finance",
       "natural_key": "net-worth-snapshot-ignores-sell-sign",
-      "status": "not_seen_last_run",
+      "status": "resolved",
       "component": null,
       "adr": null,
       "first_seen": {
@@ -146,13 +148,14 @@
       "reach": 10,
       "effort": 2,
       "priority_score": 180,
-      "adr_candidate": false
+      "adr_candidate": false,
+      "resolution": "Resolvido: `NetWorthSnapshotService.compute` é a única fonte; `net_worth_snapshot_service_spec.rb` e `reports_spec.rb`; saldo inicial no #283 e #285."
     },
     {
       "id": "SEC-001",
       "category": "security",
       "natural_key": "quebec-web-nuxt-stale-lockfile-cves",
-      "status": "not_seen_last_run",
+      "status": "resolved",
       "component": null,
       "adr": null,
       "first_seen": {
@@ -180,13 +183,14 @@
       "reach": 3,
       "effort": 1,
       "priority_score": 144,
-      "adr_candidate": false
+      "adr_candidate": false,
+      "resolution": "Resolvido: `package-lock.json` resolve Nuxt 3.21.11 e devtools 3.4.3."
     },
     {
       "id": "ARCH-002",
       "category": "architecture",
       "natural_key": "lancamento-form-no-unit-test",
-      "status": "not_seen_last_run",
+      "status": "resolved",
       "component": null,
       "adr": null,
       "first_seen": {
@@ -234,13 +238,14 @@
       "reach": 10,
       "effort": 2,
       "priority_score": 450,
-      "adr_candidate": false
+      "adr_candidate": false,
+      "resolution": "Resolvido: `useLancamentoForm.test.ts`."
     },
     {
       "id": "SEC-002",
       "category": "security",
       "natural_key": "health-endpoint-leaks-rails-env",
-      "status": "not_seen_last_run",
+      "status": "resolved",
       "component": null,
       "adr": null,
       "first_seen": {
@@ -288,13 +293,14 @@
       "reach": 4,
       "effort": 1,
       "priority_score": 80,
-      "adr_candidate": false
+      "adr_candidate": false,
+      "resolution": "Resolvido: `health_spec.rb`."
     },
     {
       "id": "FIN-003",
       "category": "finance",
       "natural_key": "amount-parser-locale-ambiguity",
-      "status": "not_seen_last_run",
+      "status": "resolved",
       "component": null,
       "adr": null,
       "first_seen": {
@@ -337,13 +343,14 @@
       "reach": 5,
       "effort": 2,
       "priority_score": 67.5,
-      "adr_candidate": false
+      "adr_candidate": false,
+      "resolution": "Resolvido: `amount_parser_spec.rb`; `ModalNovaConta` usa `parseBRLAmount`."
     },
     {
       "id": "ARCH-003",
       "category": "architecture",
       "natural_key": "net-worth-formula-duplicated",
-      "status": "not_seen_last_run",
+      "status": "resolved",
       "component": null,
       "adr": "docs/adrs/proposed/ADR-2026-09-17-004.md",
       "first_seen": {
@@ -394,7 +401,8 @@
       "adr_candidate": true,
       "merged_from": [
         "FIN-006"
-      ]
+      ],
+      "resolution": "Resolvido: `NetWorthSnapshotService.compute` é a única fonte; `net_worth_snapshot_service_spec.rb` e `reports_spec.rb`; saldo inicial no #283 e #285."
     },
     {
       "id": "ARCH-004",
@@ -911,7 +919,7 @@
       "id": "ARCH-007",
       "category": "architecture",
       "natural_key": "stock-quote-service-error-path-untested",
-      "status": "not_seen_last_run",
+      "status": "resolved",
       "component": null,
       "adr": null,
       "first_seen": {
@@ -957,7 +965,8 @@
       "adr_candidate": false,
       "merged_from": [
         "FIN-010"
-      ]
+      ],
+      "resolution": "Resolvido: `stock_quote_service_spec.rb` e `quotes_spec.rb`. Sem limite próprio, mas a rota não tem uso (etapa 5)."
     },
     {
       "id": "ARCH-008",
@@ -1107,7 +1116,7 @@
       "id": "SEC-004",
       "category": "security",
       "natural_key": "quotes-ticker-unescaped-into-outbound-url",
-      "status": "not_seen_last_run",
+      "status": "resolved",
       "component": null,
       "adr": null,
       "first_seen": {
@@ -1150,7 +1159,8 @@
       "reach": 3,
       "effort": 2,
       "priority_score": 9,
-      "adr_candidate": false
+      "adr_candidate": false,
+      "resolution": "Resolvido: `stock_quote_service_spec.rb` e `quotes_spec.rb`. Sem limite próprio, mas a rota não tem uso (etapa 5)."
     },
     {
       "id": "SEC-005",
@@ -1305,7 +1315,7 @@
       "id": "FIN-004",
       "category": "finance",
       "natural_key": "dashboard-hero-spent-ratio-conflates-no-income-with-zero",
-      "status": "not_seen_last_run",
+      "status": "resolved",
       "component": null,
       "adr": null,
       "first_seen": {
@@ -1358,7 +1368,8 @@
       "reach": 8,
       "effort": 1,
       "priority_score": 576,
-      "adr_candidate": false
+      "adr_candidate": false,
+      "resolution": "Resolvido: `0668dec`; `InstrumentReadout.test.ts` e `useDashboardKpis.test.ts`."
     },
     {
       "id": "ARCH-009",
@@ -1647,7 +1658,7 @@
       "id": "ARCH-010",
       "category": "architecture",
       "natural_key": "modalstress-suite-docstring-overstates-coverage",
-      "status": "not_seen_last_run",
+      "status": "resolved",
       "component": null,
       "adr": null,
       "first_seen": {
@@ -1680,7 +1691,8 @@
       "reach": 3,
       "effort": 1,
       "priority_score": 27,
-      "adr_candidate": false
+      "adr_candidate": false,
+      "resolution": "Resolvido: Comentário corrigido em `ModalStress.test.ts`."
     },
     {
       "id": "SEC-006",
@@ -1825,7 +1837,7 @@
       "id": "FIN-007",
       "category": "finance",
       "natural_key": "portfolio-allocation-negative-cost-zeroes-pct",
-      "status": "not_seen_last_run",
+      "status": "resolved",
       "component": null,
       "adr": null,
       "first_seen": {
@@ -1858,13 +1870,14 @@
       "reach": 5,
       "effort": 2,
       "priority_score": 30,
-      "adr_candidate": false
+      "adr_candidate": false,
+      "resolution": "Resolvido: `portfolio_service_spec.rb` e `reimbursement_coverage_calculator_spec.rb`."
     },
     {
       "id": "FIN-008",
       "category": "finance",
       "natural_key": "transaction-import-provenance-missing",
-      "status": "open",
+      "status": "resolved",
       "component": null,
       "adr": "docs/adrs/proposed/ADR-2026-09-17-005.md",
       "first_seen": {
@@ -1992,13 +2005,14 @@
       "reach": 7,
       "effort": 5,
       "priority_score": 42,
-      "adr_candidate": true
+      "adr_candidate": true,
+      "resolution": "Resolvido: #276: \"Origem\" no lançamento e \"Importações anteriores\". Os anteriores ao #276 aparecem sem lote. O agente ainda o reporta porque espera uma coluna nova."
     },
     {
       "id": "FIN-009",
       "category": "finance",
       "natural_key": "reimbursement-coverage-pct-uncapped-untested",
-      "status": "not_seen_last_run",
+      "status": "resolved",
       "component": null,
       "adr": null,
       "first_seen": {
@@ -2031,7 +2045,8 @@
       "reach": 3,
       "effort": 1,
       "priority_score": 18,
-      "adr_candidate": false
+      "adr_candidate": false,
+      "resolution": "Resolvido: `portfolio_service_spec.rb` e `reimbursement_coverage_calculator_spec.rb`."
     },
     {
       "id": "ARCH-011",
@@ -2161,7 +2176,7 @@
       "id": "ARCH-012",
       "category": "architecture",
       "natural_key": "usereports-shared-loading-state-race",
-      "status": "not_seen_last_run",
+      "status": "resolved",
       "component": null,
       "adr": null,
       "first_seen": {
@@ -2189,7 +2204,8 @@
       "reach": 7,
       "effort": 3,
       "priority_score": 112,
-      "adr_candidate": false
+      "adr_candidate": false,
+      "resolution": "Resolvido: Pendências por chave em `useReports.ts` (`d6392ab`)."
     },
     {
       "id": "ARCH-013",
@@ -3164,7 +3180,7 @@
       "id": "SEC-008",
       "category": "security",
       "natural_key": "financial-amounts-not-filtered-from-logs",
-      "status": "not_seen_last_run",
+      "status": "resolved",
       "component": null,
       "adr": null,
       "first_seen": {
@@ -3192,13 +3208,14 @@
       "reach": 3,
       "effort": 1,
       "priority_score": 108,
-      "adr_candidate": false
+      "adr_candidate": false,
+      "resolution": "Duplicado de SEC-007: Dados pessoais e financeiros no log de parâmetros (`own_cpf_mask`, `amount`, `description`)."
     },
     {
       "id": "ARCH-019",
       "category": "architecture",
       "natural_key": "login-page-no-test",
-      "status": "not_seen_last_run",
+      "status": "resolved",
       "component": null,
       "adr": null,
       "first_seen": {
@@ -3226,7 +3243,8 @@
       "reach": 5,
       "effort": 2,
       "priority_score": 50,
-      "adr_candidate": false
+      "adr_candidate": false,
+      "resolution": "Duplicado de ARCH-017: Autenticação da SPA sem teste direto: `login.vue`, `auth.global`, nonce do CSP."
     },
     {
       "id": "ARCH-020",
@@ -3266,7 +3284,7 @@
       "id": "ARCH-021",
       "category": "architecture",
       "natural_key": "usecountup-untested",
-      "status": "not_seen_last_run",
+      "status": "resolved",
       "component": null,
       "adr": null,
       "first_seen": {
@@ -3294,7 +3312,8 @@
       "reach": 3,
       "effort": 2,
       "priority_score": 12,
-      "adr_candidate": false
+      "adr_candidate": false,
+      "resolution": "Duplicado de ARCH-030: Código sem uso: `useCountUp`, `useChartTokens`, `pages/onboarding.vue`, cotações com `current_value`/`gain_loss`, `CategoryMergeService` e `@nuxt/image` do quebec-web."
     },
     {
       "id": "ARCH-022",
@@ -3334,7 +3353,7 @@
       "id": "SEC-009",
       "category": "security",
       "natural_key": "auth-refresh-endpoint-unthrottled",
-      "status": "not_seen_last_run",
+      "status": "resolved",
       "component": null,
       "adr": null,
       "first_seen": {
@@ -3367,7 +3386,8 @@
       "reach": 5,
       "effort": 1,
       "priority_score": 45,
-      "adr_candidate": false
+      "adr_candidate": false,
+      "resolution": "Duplicado de SEC-005: Rotas de autenticação sem limite de tentativas: refresh, uso do token de redefinição e `current_password`."
     },
     {
       "id": "SEC-010",
@@ -3407,7 +3427,7 @@
       "id": "ARCH-023",
       "category": "architecture",
       "natural_key": "login-page-no-test-coverage",
-      "status": "not_seen_last_run",
+      "status": "resolved",
       "component": null,
       "adr": null,
       "first_seen": {
@@ -3435,13 +3455,14 @@
       "reach": 10,
       "effort": 2,
       "priority_score": 75,
-      "adr_candidate": false
+      "adr_candidate": false,
+      "resolution": "Duplicado de ARCH-017: Autenticação da SPA sem teste direto: `login.vue`, `auth.global`, nonce do CSP."
     },
     {
       "id": "SEC-011",
       "category": "security",
       "natural_key": "backup-encryption-script-not-wired-to-ci-schedule",
-      "status": "not_seen_last_run",
+      "status": "resolved",
       "component": null,
       "adr": null,
       "first_seen": {
@@ -3469,13 +3490,14 @@
       "reach": 10,
       "effort": 2,
       "priority_score": 72,
-      "adr_candidate": false
+      "adr_candidate": false,
+      "resolution": "Duplicado de SEC-010: Backup de produção sem agendamento."
     },
     {
       "id": "SEC-012",
       "category": "security",
       "natural_key": "authenticated-password-confirmation-endpoints-unthrottled",
-      "status": "not_seen_last_run",
+      "status": "resolved",
       "component": null,
       "adr": null,
       "first_seen": {
@@ -3503,13 +3525,14 @@
       "reach": 2,
       "effort": 2,
       "priority_score": 1.2,
-      "adr_candidate": false
+      "adr_candidate": false,
+      "resolution": "Duplicado de SEC-005: Rotas de autenticação sem limite de tentativas: refresh, uso do token de redefinição e `current_password`."
     },
     {
       "id": "ARCH-024",
       "category": "architecture",
       "natural_key": "transacoes-filter-predicate-duplicated-client-server",
-      "status": "not_seen_last_run",
+      "status": "resolved",
       "component": null,
       "adr": null,
       "first_seen": {
@@ -3537,13 +3560,14 @@
       "reach": 3,
       "effort": 3,
       "priority_score": 12,
-      "adr_candidate": false
+      "adr_candidate": false,
+      "resolution": "Refutado: Intencional: oculta da lista o lançamento criado fora do recorte; coberto em `transacoes.test.ts` (#271)."
     },
     {
       "id": "ARCH-025",
       "category": "architecture",
       "natural_key": "budget-category-card-status-thresholds-untested",
-      "status": "not_seen_last_run",
+      "status": "resolved",
       "component": null,
       "adr": null,
       "first_seen": {
@@ -3571,13 +3595,14 @@
       "reach": 5,
       "effort": 2,
       "priority_score": 75,
-      "adr_candidate": false
+      "adr_candidate": false,
+      "resolution": "Duplicado de ARCH-018: Limiares de estouro do `BudgetCategoryCard` sem teste."
     },
     {
       "id": "ARCH-026",
       "category": "architecture",
       "natural_key": "budget-category-card-status-threshold-untested",
-      "status": "not_seen_last_run",
+      "status": "resolved",
       "component": null,
       "adr": null,
       "first_seen": {
@@ -3605,7 +3630,8 @@
       "reach": 7,
       "effort": 2,
       "priority_score": 196,
-      "adr_candidate": false
+      "adr_candidate": false,
+      "resolution": "Duplicado de ARCH-018: Limiares de estouro do `BudgetCategoryCard` sem teste."
     },
     {
       "id": "SEC-013",
@@ -3679,7 +3705,7 @@
       "id": "SEC-014",
       "category": "security",
       "natural_key": "rails-log-unfiltered-financial-pii-params",
-      "status": "not_seen_last_run",
+      "status": "resolved",
       "component": null,
       "adr": null,
       "first_seen": {
@@ -3707,7 +3733,8 @@
       "reach": 10,
       "effort": 1,
       "priority_score": 450,
-      "adr_candidate": false
+      "adr_candidate": false,
+      "resolution": "Duplicado de SEC-007: Dados pessoais e financeiros no log de parâmetros (`own_cpf_mask`, `amount`, `description`)."
     },
     {
       "id": "ARCH-028",
@@ -3781,7 +3808,7 @@
       "id": "SEC-015",
       "category": "security",
       "natural_key": "sensitive-account-actions-unthrottled",
-      "status": "not_seen_last_run",
+      "status": "resolved",
       "component": null,
       "adr": null,
       "first_seen": {
@@ -3809,7 +3836,8 @@
       "reach": 6,
       "effort": 2,
       "priority_score": 72,
-      "adr_candidate": false
+      "adr_candidate": false,
+      "resolution": "Duplicado de SEC-005: Rotas de autenticação sem limite de tentativas: refresh, uso do token de redefinição e `current_password`."
     },
     {
       "id": "ARCH-030",
@@ -3883,7 +3911,7 @@
       "id": "ARCH-032",
       "category": "architecture",
       "natural_key": "usecountup-animation-logic-untested",
-      "status": "not_seen_last_run",
+      "status": "resolved",
       "component": null,
       "adr": null,
       "first_seen": {
@@ -3911,13 +3939,14 @@
       "reach": 3,
       "effort": 1,
       "priority_score": 12,
-      "adr_candidate": false
+      "adr_candidate": false,
+      "resolution": "Duplicado de ARCH-030: Código sem uso: `useCountUp`, `useChartTokens`, `pages/onboarding.vue`, cotações com `current_value`/`gain_loss`, `CategoryMergeService` e `@nuxt/image` do quebec-web."
     },
     {
       "id": "ARCH-033",
       "category": "architecture",
       "natural_key": "budget-category-card-threshold-logic-untested",
-      "status": "open",
+      "status": "resolved",
       "component": null,
       "adr": null,
       "first_seen": {
@@ -3945,7 +3974,8 @@
       "reach": 5,
       "effort": 2,
       "priority_score": 50,
-      "adr_candidate": false
+      "adr_candidate": false,
+      "resolution": "Duplicado de ARCH-018: Limiares de estouro do `BudgetCategoryCard` sem teste."
     },
     {
       "id": "ARCH-034",
