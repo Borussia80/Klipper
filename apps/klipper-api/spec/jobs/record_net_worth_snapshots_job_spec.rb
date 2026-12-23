@@ -33,4 +33,16 @@ RSpec.describe RecordNetWorthSnapshotsJob, type: :job do
     expect(last.net_worth_snapshots.find_by(year: Date.current.year, month: Date.current.month)).to be_present
     expect(Rails.logger).to have_received(:error).with(include("#{failing.id}"))
   end
+
+  it "registra a classe do erro, sem a mensagem do banco, que pode trazer saldos" do
+    user = create(:user)
+    allow(NetWorthSnapshotService).to receive(:call)
+      .and_raise(ActiveRecord::NotNullViolation, "DETAIL: Failing row contains (1, 98765.43)")
+    allow(Rails.logger).to receive(:error)
+
+    described_class.perform_now
+
+    expect(Rails.logger).to have_received(:error)
+      .with(a_string_including(user.id.to_s, "ActiveRecord::NotNullViolation").and(satisfy { |text| text.exclude?("98765") }))
+  end
 end
