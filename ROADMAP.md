@@ -37,7 +37,7 @@ Uma demanda por PR, conforme [processo](CLAUDE-process.md). Antes de implementar
 
 | Item | Evidência / critério |
 |---|---|
-| Backup e restauração | A `main` não tem backup automático desde 08/12, quando `backup-db.yml` foi removido (`92a62da`); restou só `scripts/backup/create-encrypted-backup.sh`. O Neon de produção guarda 6 horas de histórico, lido em 22/12. Não há prova de outro backup. Exigido pela [operação segura](docs/alpha/01-operacao-segura.md): cópia diária, 30 dias de retenção e restauração testada. |
+| Backup e restauração | A `main` não tem backup automático desde 08/12, quando `backup-db.yml` foi removido (`92a62da`); restou só `scripts/backup/create-encrypted-backup.sh`. O [#245](https://github.com/Borussia80/Klipper/pull/245) registrou que o workflow foi descontinuado e não volta. O Neon de produção guarda 6 horas de histórico, lido em 22/12. Não há prova de outro backup. A [operação segura](docs/alpha/01-operacao-segura.md) exige cópia diária, 30 dias de retenção e restauração testada. **Decisão de Roberto:** qual mecanismo substitui o workflow. |
 | Log de parâmetros | `amount`, `description` e `own_cpf_mask` sem filtro (relatórios #257, #259). |
 | `current_password` | Troca de senha/e-mail e exclusão de conta sem limite de tentativas (#268). |
 | `auth/refresh` | Sem limite por IP (#261). |
