@@ -3,9 +3,10 @@
 // por natural_key, atribui/preserva o ID permanente
 // (ex: ARCH-018), e atualiza first_seen/last_seen/occurrences/
 // severity_history. Findings do registry não vistos nesta execução
-// degradam de status em duas etapas (open -> not_seen_last_run ->
-// resolved) em vez de sumir ou "resolver" de imediato — isso evita que uma
-// falha pontual de um agente apague histórico de dívida real.
+// viram not_seen_last_run e ali ficam: ausência não prova correção. Encerrar
+// é decisão humana: `status: resolved` com a evidência (PR, commit ou teste)
+// em `resolution`. Com o PR de relatório aberto, essa edição é feita em
+// reports/registry/findings.json na branch dele, de onde a próxima execução parte.
 import { readJson, writeJson, parseArgs, fail } from './lib.mjs';
 
 const PREFIX = {
@@ -108,10 +109,12 @@ for (const finding of run.findings) {
   finding.adr = entry.adr;
 }
 
+// Só o analista que rodou pode deixar de ver: Fast não procura runtime nem ux.
+const analysts = new Set(run.sections.map((s) => s.agent));
 for (const [key, entry] of byKey) {
   if (seenKeys.has(key)) continue;
-  if (entry.status === 'open') entry.status = 'not_seen_last_run';
-  else if (entry.status === 'not_seen_last_run') entry.status = 'resolved';
+  if (entry.status === 'open' && analysts.has(entry.category)) entry.status = 'not_seen_last_run';
+  if (entry.status === 'resolved' && !entry.resolution) entry.status = 'not_seen_last_run';
 }
 
 writeJson(registryPath, registry);

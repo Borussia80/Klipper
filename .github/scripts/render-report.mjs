@@ -157,11 +157,11 @@ debt.push('');
 debt.push('> Gerado automaticamente por `render-report.mjs` a partir de `reports/registry/findings.json`.');
 debt.push('> Não editar manualmente — mudanças aqui serão sobrescritas na próxima execução.');
 debt.push('');
-debt.push('| ID | Categoria | Descrição | Criado em | Última ocorrência | Impacto | Esforço | Prioridade |');
-debt.push('|---|---|---|---|---|---|---|---|');
+debt.push('| ID | Status | Categoria | Descrição | Criado em | Última ocorrência | Impacto | Esforço | Prioridade |');
+debt.push('|---|---|---|---|---|---|---|---|---|');
 for (const f of openFindings) {
   debt.push(
-    `| ${f.id} | ${f.category} | ${f.description ?? f.natural_key} | ${f.first_seen.date.slice(0, 10)} | ${f.last_seen.date.slice(0, 10)} | ${f.impact ?? '—'} | ${f.effort ?? '—'} | ${f.priority_score ?? '—'} |`
+    `| ${f.id} | ${f.status === 'open' ? 'aberto' : 'não visto'} | ${f.category} | ${f.description ?? f.natural_key} | ${f.first_seen.date.slice(0, 10)} | ${f.last_seen.date.slice(0, 10)} | ${f.impact ?? '—'} | ${f.effort ?? '—'} | ${f.priority_score ?? '—'} |`
   );
 }
 debt.push('');

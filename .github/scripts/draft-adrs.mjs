@@ -7,7 +7,7 @@
 // e nunca decide o conteúdo, só o envelope e a numeração.
 //
 // Modo --list: imprime em stdout (JSON) os findings elegíveis
-// (adr_candidate=true, sem ADR vinculado, status != resolved) para o
+// (adr_candidate=true, sem ADR vinculado, status open) para o
 // workflow iterar e chamar o claude-code-action uma vez por finding.
 import { readdirSync, existsSync, mkdirSync } from 'node:fs';
 import path from 'node:path';
@@ -19,7 +19,7 @@ const adrsRoot = args['adrs-root'] ?? 'docs/adrs';
 
 if (args.list) {
   const registry = readJson(registryPath);
-  const eligible = registry.findings.filter((f) => f.adr_candidate === true && !f.adr && f.status !== 'resolved');
+  const eligible = registry.findings.filter((f) => f.adr_candidate === true && !f.adr && f.status === 'open');
   console.log(JSON.stringify(eligible));
   process.exit(0);
 }
