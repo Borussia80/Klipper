@@ -12,6 +12,12 @@ Primeiro confiança (dados seguros, recuperáveis e corretos), depois simplicida
 - **Preservar:** Rails, PostgreSQL, identidade visual e funcionalidades existentes.
 - **Frontend e infraestrutura:** nenhuma migração é automática, nem a do Nuxt 4. A escolha sai da [etapa 4](#etapa-4--decisão-de-frontend-e-infraestrutura).
 - **Capacitor:** compatibilidade futura é critério de avaliação; não implementar agora.
+- **Gestão por evidências:** nenhuma etapa tem prazo de calendário. O avanço depende de critérios de aceite e resultados verificáveis:
+  - *critério comprovado:* encerrar e avançar na sequência;
+  - *falha corrigível:* corrigir a causa-raiz e repetir a validação;
+  - *complexidade desproporcional ao benefício:* reavaliar a solução;
+  - *risco grave de segurança ou financeiro confirmado:* tem precedência sobre a sequência;
+  - *impossibilidade comprovada de preservar integridade financeira, segurança ou paridade funcional:* rejeitar a mudança.
 
 ## Sequência de execução
 

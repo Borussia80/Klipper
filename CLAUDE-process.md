@@ -113,7 +113,7 @@ Não é sprint separado. Acontece no passo **Refactor** de cada ciclo TDD.
 |---|---|
 | Suite local (RSpec/Vitest) | < 10 s |
 | CI completo (Actions) | < 3 min |
-| Review de PR | mesmo dia útil |
+| Review de PR | concluída antes da próxima demanda |
 | Deploy em produção | automático após merge em `main` |
 
 ---
