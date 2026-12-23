@@ -24,7 +24,7 @@ apps/
 
 ## DIREÇÃO VIGENTE
 
-- **Método:** Ponytail Full em toda demanda (`CLAUDE-process.md`).
+- **Método:** Ponytail Ultra em toda demanda (`CLAUDE-process.md`).
 - **Ordem:** etapas 0 a 10 do `ROADMAP.md`. Não antecipar etapa sem autorização.
 - **Preservar:** Rails, PostgreSQL, identidade visual e funcionalidades existentes.
 - **Sem migração automática:** Nuxt 4, Vue 3 com Vite e consolidação de infraestrutura só após o ADR aprovado na etapa 4; a análise preliminar do frontend vem logo após a etapa 1. Capacitor é critério de avaliação, não tarefa.

@@ -1,6 +1,6 @@
 # Klipper — Roadmap
 
-**Referência:** 22/12/2026 · `main` [`513f1e7`](https://github.com/Borussia80/Klipper/commit/513f1e7bed63abccf72ec4ccf79d5657121d13be).
+**Referência:** 23/12/2026 · `main` [`b659a5a`](https://github.com/Borussia80/Klipper/commit/b659a5a2a57ead52960d263c3443489438f8a9f8).
 
 Este é o **único roadmap operacional** do monorepo. [README](README.md) apresenta o projeto; [histórico do workflow](docs/history/WORKFLOW.md) cataloga os planos substituídos, auditorias, registros de achados e PRs. Specs, ADRs e protocolos continuam normativos em seus respectivos escopos.
 
@@ -8,7 +8,7 @@ Este é o **único roadmap operacional** do monorepo. [README](README.md) aprese
 
 Primeiro confiança (dados seguros, recuperáveis e corretos), depois simplicidade, depois aparência e velocidade, e só então funcionalidade nova.
 
-- **Método:** Ponytail Full em toda demanda, conforme o [processo](CLAUDE-process.md).
+- **Método:** Ponytail Ultra em toda demanda, conforme o [processo](CLAUDE-process.md).
 - **Preservar:** Rails, PostgreSQL, identidade visual e funcionalidades existentes.
 - **Frontend e infraestrutura:** nenhuma migração é automática, nem a do Nuxt 4. A escolha sai da [etapa 4](#etapa-4--decisão-de-frontend-e-infraestrutura).
 - **Capacitor:** compatibilidade futura é critério de avaliação; não implementar agora.
@@ -20,7 +20,7 @@ Uma demanda por PR, conforme [processo](CLAUDE-process.md). Antes de implementar
 | Etapa | Escopo | Estado | Critério de encerramento |
 |---|---|---|---|
 | 0 | Recuperação da CI ([#278](https://github.com/Borussia80/Klipper/pull/278)) | Concluída em `513f1e7` | CI da `main` verde e deployments de API e web confirmados. |
-| 1 | Reconciliação dos relatórios acumulados | Próxima | Cada achado dos PRs automáticos com causa, evidência e destino (integrado, duplicado, refutado, postergado); PRs substituídos encerrados com aprovação. Inclui #264, `reports/registry/findings.json` e os IDs históricos. |
+| 1 | Reconciliação dos relatórios acumulados | Achados classificados em 23/12; falta encerrar os PRs substituídos | Cada achado com causa, evidência e destino no [histórico](docs/history/WORKFLOW.md#reconciliação-por-causa-raiz-23122026); PRs substituídos encerrados com aprovação. |
 | 2 | Segurança, privacidade e recuperação de dados | A iniciar | Itens da [etapa 2](#etapa-2--segurança-privacidade-e-recuperação) resolvidos ou aceitos com justificativa. Backup diário e restauração comprovada são requisitos para a operação definitiva, não para o desenvolvimento. |
 | 3 | Integridade do motor financeiro | A iniciar | D0–D8 verificados contra as specs com cenários sintéticos; idempotência da importação; achados FIN reconciliados; correção só com falha reproduzida. |
 | 4 | Diagnóstico arquitetural e baseline de performance | Análise preliminar do frontend antecipada para logo após a etapa 1 | ADR com a decisão de frontend e infraestrutura; achados ARCH reconciliados; medições de PERF-06/10/11/12/14 registradas, sem otimizar. |
@@ -38,11 +38,13 @@ Uma demanda por PR, conforme [processo](CLAUDE-process.md). Antes de implementar
 | Item | Evidência / critério |
 |---|---|
 | Backup e restauração | **Não é P0:** o Klipper está em desenvolvimento e homologação, e dados descartáveis ou reproduzíveis não justificam infraestrutura permanente. **Requisitos para a operação definitiva**, conforme a [operação segura](docs/alpha/01-operacao-segura.md): cópia diária, retenção mínima de 30 dias e restauração testada em banco isolado. **Até lá:** backup preventivo antes de intervenção destrutiva, quando houver dados relevantes a preservar. Preservar `scripts/backup/create-encrypted-backup.sh` (`pg_dump` com criptografia age). Estado em 22/12: `main` sem backup automático desde 08/12 (`92a62da`), workflow descontinuado no [#245](https://github.com/Borussia80/Klipper/pull/245); o Neon guarda 6 horas de histórico. |
-| Log de parâmetros | `amount`, `description` e `own_cpf_mask` sem filtro (relatórios #257, #259). |
-| `current_password` | Troca de senha/e-mail e exclusão de conta sem limite de tentativas (#268). |
-| `auth/refresh` | Sem limite por IP (#261). |
+| Log de parâmetros | SEC-007: `amount`, `description` e `own_cpf_mask` sem filtro. |
+| Limite de tentativas | SEC-005: `auth/refresh`, uso do token de redefinição, troca de senha/e-mail e exclusão de conta. Uma correção só. |
+| Autenticação da SPA | ARCH-017, 028 e 029: `login.vue`, `auth.global` e nonce do CSP sem teste direto. |
+| Agentes de auditoria | Leem o repositório com Bash e token de escrita. Reduzir a permissão. |
+| Itens baixos | Tempo de resposta e token na URL da redefinição de senha; cabeçalhos da SPA; SEC-013. |
 | Privacidade da busca | [Aceite operacional pendente](#privacidade-da-busca--acompanhamento-após-273) do #273. |
-| Isolamento entre usuários | Verificar por recurso, com duas contas fictícias. |
+| Isolamento entre usuários | Verificar por recurso, com duas contas fictícias. Inclui ARCH-016 (transferências). |
 | Projeto Supabase, provavelmente legado | Confirmar primeiro o provedor do banco na configuração de produção (ver etapa 4). Depois, verificar se o projeto guarda dados pessoais ou financeiros. Nenhuma exclusão de dados ou integração sem autorização. |
 | Nuxt 3 sem suporte | [Fim da vida em 31/07/2026](https://nuxt.com/docs/3.x/community/roadmap): não recebe mais correção de segurança. A análise preliminar da etapa 4 foi antecipada por isso. Até a etapa 5, falha sem correção para a 3.x tem precedência sobre a sequência. |
 | Dependências abertas | #250, #249, #244: avaliar por segurança. As ligadas ao Nuxt (#242, #214, #212, #210) aguardam a etapa 4. |
@@ -51,7 +53,7 @@ Uma demanda por PR, conforme [processo](CLAUDE-process.md). Antes de implementar
 
 São duas decisões independentes. O resultado é um ADR com recomendação, custo, riscos e reversão, submetido à aprovação; nenhuma alternativa está escolhida.
 
-**Análise preliminar antecipada:** o Nuxt 3 está sem suporte, então a comparação de frontend vem logo após a etapa 1. É só documental: levantamento, custos, riscos e ADR proposto. Sem protótipo extenso nem reescrita; a migração continua condicionada ao ADR aprovado e à etapa 5. O diagnóstico completo e as medições seguem na ordem.
+**Análise preliminar antecipada:** o Nuxt 3 está sem suporte, então a comparação de frontend vem logo após a etapa 1. É só documental: levantamento, custos, riscos e ADR proposto. Sem protótipo extenso nem reescrita; a migração continua condicionada ao ADR aprovado e à etapa 5. O diagnóstico completo e as medições seguem na ordem. O Codex conduz a investigação e a prova de conceito; ela só entra neste roadmap depois do ADR formalmente aprovado, e ninguém a repete em paralelo.
 
 **Fatos verificados em `513f1e7`:** `klipper-web` é SPA (`ssr: false`) com 15 páginas, 41 componentes e 26 composables; não usa `useFetch` nem `useAsyncData`. Depende do Nuxt para rotas, `navigateTo`, `useState`, `useCookie`, fontes, PWA e testes (45 dos 70 arquivos de teste usam `mountSuspended`). O Nitro ainda faz duas coisas em produção: o proxy `/api/**`, que mantém o cookie de refresh na mesma origem, e o nonce do CSP. `quebec-web` tem `ssr: true` e é avaliado à parte.
 
@@ -78,6 +80,12 @@ São duas decisões independentes. O resultado é um ADR com recomendação, cus
 - **Supabase Preview:** há forte indicação de que a produção usa Neon e de que esta integração é legada, mas falta confirmar o provedor na configuração de produção (`DATABASE_URL` no Render). O check falhou em `513f1e7` por conexão recusada; não é job da CI. Evidências no [histórico](docs/history/WORKFLOW.md#supabase-preview). Não desativar antes dessa confirmação e de autorização.
 - **Versão do PostgreSQL:** produção no 18, CI e ambientes locais no 16. Avaliar alinhamento.
 - **Agentes de auditoria:** os prompts em `.github/claude-prompts/agents/` ainda citam o `backup-db.yml` removido.
+
+### Etapas 3, 5 e 6 — achados confirmados
+
+- **Etapa 3:** FIN-010 a 013, ARCH-013, ARCH-018, crédito na fatura Itaú, membro por portador na importação e projeção da dívida contra K-10/K-11. O sinal de débito do BTG (FIN-005) depende de extrato real, na etapa 9.
+- **Etapa 5:** remover o código sem uso (ARCH-030 e correlatos), com aprovação.
+- **Etapa 6:** ARCH-004, 005, 008, 009, 011, 014 e 034, com UX-12.
 
 ### Etapa 9 — homologação integral
 
@@ -146,7 +154,6 @@ Verificar o que já existe é da etapa 3; ampliar é da etapa 10. Status anterio
 | Provisionamento | [Spec 21](docs/domain-research/03-specs/21-provisionamento-voluntario.md), depende de C-17/D4. |
 | Receita futura | [Spec 22](docs/domain-research/03-specs/22-comprometimento-da-receita-futura.md), depende de D4 e specs 05/19/21. |
 | Operação segura | [Alfa](docs/alpha/01-operacao-segura.md) e [acesso mobile](docs/alpha/03-acesso-mobile.md): não declarar liberação sem validação no aparelho e restauração comprovada. A falha de configuração de backup de novembro é evidência histórica; o estado atual está na etapa 2. |
-| Dívida e segurança | Etapa 1. Reconciliar IDs históricos e `reports/registry/findings.json` com o código/PRs atualizados; deduplicar por causa, registrar resolução com evidência. |
 
 ## Reconciliação de demandas herdadas
 
@@ -167,7 +174,7 @@ As seguintes verificações migram para as frentes acima, sem duplicar IDs nem p
 | Lacunas 6/7 | Módulo P: runway/projeção e avaliação de carteira dependem de dados confiáveis; verificar specs 12/18. |
 | Bugs históricos | Investimentos: valor calculado e variação não inventada; orçamento: diferenciar sem limite de 0%; configurações: tokens definidos. Revalidar nas etapas 6 e 9, conforme escopo. Alerta de reembolso: não ampliar o fluxo recusado; se ainda exibido, distinguir janela e mês. |
 | Lacuna 4 | Não reabrir fluxo operacional de reembolsos; preservar regras existentes e decisão de produto. |
-| OBS-1, FIN-1–3, UX-1–5, SEC-01–25; C1–C3, A1–A6, M1–M6, B1–B3 | Triagem de dívida/segurança: reconciliar com código, evidência e registro automatizado; elevar somente achado confirmado, preservando disposição histórica. |
+| OBS-1, FIN-1–3, UX-1–5, SEC-01–25; C1–C3, A1–A6, M1–M6, B1–B3 | Reconciliados em 23/12; pendências e destinos no [histórico](docs/history/WORKFLOW.md#reconciliação-por-causa-raiz-23122026). |
 
 **Fora do escopo atual:** fluxo operacional de reembolsos de saúde (Gestor-Reembolsos), tema claro, envelope completo. Preservar as decisões de produto até nova autorização.
 
@@ -175,7 +182,7 @@ As seguintes verificações migram para as frentes acima, sem duplicar IDs nem p
 
 - Decisões explícitas do usuário, ADRs aceitos e specs normativas prevalecem sobre propostas históricas. Este arquivo determina a prioridade operacional; não altera regras financeiras, licenças ou clean-room.
 - Toda entrada nova precisa de ID/origem, problema demonstrável, critério de aceite e evidência de fechamento (PR, teste, medição ou justificativa de não intervenção).
-- Relatórios automáticos são evidência, não ordem de execução. Não editar manualmente arquivos gerados. Catalogar novos IDs, revalidar os antigos e relacionar achados coincidentes a uma única demanda.
+- Relatórios automáticos são evidência, não ordem de execução. Não editar manualmente arquivos gerados, salvo para [encerrar um achado com evidência](docs/history/WORKFLOW.md#registro-automatizado-da-auditoria). Catalogar novos IDs, revalidar os antigos e relacionar achados coincidentes a uma única demanda.
 - Após cada entrega e antes da próxima demanda, o agente responsável pela triagem compara os PRs de relatório com o commit de origem e o registro integrado. Preserva achados únicos (ID, commit, evidência, status e link) e propõe integrar o relatório mais recente e completo que não sobrescreva histórico. Com aprovação do mantenedor, encerra os substituídos/duplicados com comentário que referencia o relatório preservado; não fecha um PR com evidência exclusiva ainda não catalogada, nem força merge de relatório antigo. Relatórios incompletos ficam identificados como tal. A contagem de PRs não mede dívida funcional.
 - O scan estático de 21/12 está vinculado ao [#264](https://github.com/Borussia80/Klipper/pull/264); catalogado, não integrado. Integrar o artefato em sua demanda própria após revisão, sem tratar zero achados reportáveis como garantia de segurança.
 - Ao encerrar uma frente, atualizar este roadmap e preservar seus vínculos no [histórico do workflow](docs/history/WORKFLOW.md). Não criar um segundo roadmap.

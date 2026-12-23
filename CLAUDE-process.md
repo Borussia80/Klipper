@@ -3,11 +3,11 @@
 
 ---
 
-## PONYTAIL FULL — ANTES DE ESCREVER CÓDIGO
+## PONYTAIL ULTRA — ANTES DE ESCREVER CÓDIGO
 
 Pare na primeira alternativa suficiente:
 
-1. Eliminar a necessidade.
+1. Questionar e eliminar a necessidade.
 2. Reutilizar o que o projeto já tem.
 3. Usar recurso nativo do framework ou da plataforma.
 4. Usar a biblioteca padrão.
@@ -15,7 +15,7 @@ Pare na primeira alternativa suficiente:
 6. Implementar só o mínimo indispensável.
 
 **Regras:**
-- Corrigir a causa raiz com o menor número de arquivos; preferir remover a acrescentar.
+- Corrigir a causa raiz, não o sintoma, com o menor número de arquivos; priorizar excluir código a acrescentar.
 - Sem evidência, não criar abstração, dependência, cache, índice, fila, endpoint ou migração.
 - Sem refatoração preventiva ou estética. Performance só com medição antes e depois.
 - Demanda já atendida se encerra com evidência, sem código.
@@ -24,7 +24,7 @@ Pare na primeira alternativa suficiente:
 
 **Inegociáveis:** integridade dos cálculos financeiros, segurança e privacidade, isolamento entre usuários, validação de entradas, consistência e persistência, acessibilidade, cobertura de testes e requisitos aprovados. Simplificar nunca justifica reduzir um deles.
 
-**Todo PR informa:** linhas de produção e de testes (+/−), saldo líquido, arquivos modificados, dependências adicionadas, alternativas descartadas, evidências de funcionamento e riscos residuais.
+**Todo PR informa:** causa raiz, solução mínima, código adicionado e removido (produção e testes), dependências adicionadas e removidas, testes executados, riscos residuais e estado da CI e dos deployments.
 
 **Validação:** só dados fictícios em testes, logs e relatórios. Não declarar risco eliminado sem evidência. Merge só com CI verde e aprovação de Roberto; depois dele, conferir a CI da `main` e os deployments.
 
