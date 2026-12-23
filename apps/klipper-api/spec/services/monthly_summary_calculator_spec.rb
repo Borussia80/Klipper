@@ -44,6 +44,17 @@ RSpec.describe MonthlySummaryCalculator do
       expect(row).to include(category_name: "Sem categoria", category_icon: nil, total: 120.50)
     end
 
+    it "keeps a category that only had refunds, so the breakdown adds up to the total" do
+      travel = create(:category, user: user, name: "Viagem")
+      create(:transaction, user: user, amount: 30.25, transaction_type: "credit", kind: "refund",
+             occurred_on: "2026-06-20", category: travel)
+
+      result = calculator.call
+
+      expect(result[:by_category].find { |r| r[:category_id] == travel.id }).to include(total: -30.25, count: 0)
+      expect(result[:by_category].sum { |r| r[:total] }).to eq(result[:total_debits]).and eq(240.25)
+    end
+
     it "restricts to a member when member_id is given" do
       member = create(:member, user: user)
       create(:transaction, user: user, member: member, amount: 40.00,

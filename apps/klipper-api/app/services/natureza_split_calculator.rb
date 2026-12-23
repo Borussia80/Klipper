@@ -35,8 +35,8 @@ class NaturezaSplitCalculator
   def totals
     @totals ||= begin
       by_natureza = ->(scope) { scope.joins(:category).group("categories.natureza").sum(:amount) }
-      refunds = by_natureza.(transactions.refund_entries)
-      by_natureza.(transactions.expense_entries).to_h { |nat, total| [ nat, total - refunds.fetch(nat, 0) ] }
+      refunds = by_natureza.(transactions.refund_entries).transform_values(&:-@)
+      by_natureza.(transactions.expense_entries).merge(refunds) { |_, spent, refund| spent + refund }
     end
   end
 

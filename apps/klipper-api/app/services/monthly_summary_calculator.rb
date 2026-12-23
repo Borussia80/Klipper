@@ -54,9 +54,9 @@ class MonthlySummaryCalculator
   end
 
   def by_category
-    refunds = transactions.refund_entries.group(:category_id).sum(:amount)
-    totals = debit_transactions.group(:category_id).sum(:amount)
-      .to_h { |cat_id, total| [ cat_id, total - refunds.fetch(cat_id, 0) ] }
+    refunds = transactions.refund_entries.group(:category_id).sum(:amount).transform_values(&:-@)
+    # Une as chaves: categoria só com estorno também entra, senão o detalhamento não fecha com o total.
+    totals = debit_transactions.group(:category_id).sum(:amount).merge(refunds) { |_, spent, refund| spent + refund }
     counts = debit_transactions.group(:category_id).count
     categories = @user.categories.where(id: totals.keys.compact).index_by(&:id)
 
