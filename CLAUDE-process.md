@@ -7,25 +7,39 @@
 
 Pare na primeira alternativa suficiente:
 
-1. A mudança é mesmo necessária?
-2. O projeto já tem isso?
-3. A biblioteca padrão resolve?
-4. O framework ou a plataforma resolve?
-5. Uma dependência já instalada resolve?
-6. Poucas linhas resolvem?
-7. Só então, código novo.
+1. Eliminar a necessidade.
+2. Reutilizar o que o projeto já tem.
+3. Usar recurso nativo do framework ou da plataforma.
+4. Usar a biblioteca padrão.
+5. Usar dependência madura e mantida, começando pelas já instaladas.
+6. Implementar só o mínimo indispensável.
 
 **Regras:**
 - Corrigir a causa raiz com o menor número de arquivos; preferir remover a acrescentar.
 - Sem evidência, não criar abstração, dependência, cache, índice, fila, endpoint ou migração.
 - Sem refatoração preventiva ou estética. Performance só com medição antes e depois.
 - Demanda já atendida se encerra com evidência, sem código.
+- Não recriar à mão autenticação, criptografia, CSRF, roteamento, sanitização, sessões ou armazenamento quando houver alternativa adequada.
+- Eliminar teste só com redundância comprovada ou junto com o código que ele cobria.
 
 **Inegociáveis:** integridade dos cálculos financeiros, segurança e privacidade, isolamento entre usuários, validação de entradas, consistência e persistência, acessibilidade, cobertura de testes e requisitos aprovados. Simplificar nunca justifica reduzir um deles.
 
 **Todo PR informa:** linhas de produção e de testes (+/−), saldo líquido, arquivos modificados, dependências adicionadas, alternativas descartadas, evidências de funcionamento e riscos residuais.
 
 **Validação:** só dados fictícios em testes, logs e relatórios. Não declarar risco eliminado sem evidência. Merge só com CI verde e aprovação de Roberto; depois dele, conferir a CI da `main` e os deployments.
+
+---
+
+## MIGRAÇÃO DE ARQUITETURA
+
+Vale para troca de framework ou consolidação de infraestrutura. Nenhuma começa sem ADR aprovado, nem por preferência tecnológica. As opções em avaliação estão na etapa 4 do `ROADMAP.md`.
+
+- **Paridade de produto, não de arquitetura.** Preservar regras e cálculos financeiros, contratos da API, funcionalidades, autenticação e isolamento, identidade visual, acessibilidade, responsividade e PWA. Não copiar convenções, abstrações, diretórios nem mecanismos internos da origem: o destino deve ser idiomático.
+- **Mapear antes de codar.** Matriz por subsistema: tecnologia atual, necessidade efetiva, alternativa nativa no destino, dependências, código reaproveitável, código eliminável, riscos e esforço.
+- **Testes.** Preservar os de comportamento e aceitação. Não traduzir mecanicamente os que verificam detalhes do framework anterior.
+- **Medir antes e depois:** linhas de produção, dependências diretas e transitivas, tamanho do build, memória, tempo de inicialização, latência das principais operações, provedores, custo operacional e esforço de manutenção. Benchmark de outro projeto não vale como evidência.
+- **Executar aos poucos.** PRs pequenos e reversíveis, CI verde e validação a cada passo. Não misturar migração, redesign e funcionalidade nova. Remover a estrutura substituída assim que se comprovar desnecessária.
+- **Nunca** aceitar regressão financeira, mudança silenciosa de contrato ou menos segurança em troca de menos linhas.
 
 ---
 

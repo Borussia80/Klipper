@@ -65,7 +65,11 @@ São duas decisões independentes. O resultado é um ADR com recomendação, cus
 | Manter Vercel, Render e Neon | Em operação; nenhum trabalho. | Três provedores e proxy entre origens; latência e reinício do plano gratuito a medir. |
 | Consolidar (ex.: Rails servindo o build estático) | Mesma origem sem proxy; menos provedores e segredos. | Perde CDN e previews da Vercel; acopla os deploys; exige novo CSP. |
 
-**Critérios:** segurança e prazo de suporte, integridade e disponibilidade, esforço incluindo testes, dependências e linhas removidas, desempenho medido, custo mensal, reversibilidade e compatibilidade com Capacitor.
+**Método:** matriz de subsistemas, indicadores e regras de [migração de arquitetura](CLAUDE-process.md#migração-de-arquitetura). Inventariar roteamento, estado, autenticação, cookies, CSP, proxy, fontes, PWA, testes, build e deploy. Pesam também o prazo de suporte, a reversibilidade e a compatibilidade com Capacitor.
+
+**Backend:** Rails e PostgreSQL permanecem. Reescrita em Rust ou outra linguagem só com necessidade concreta demonstrada.
+
+**Referência:** [FrankMega, de Rails a Rust](https://akitaonrails.com/2026/12/20/frank-mega-de-ruby-on-rails-a-rust-topcoat-licoes-aprendidas/), de Fabio Akita. Lição aproveitada: pedir paridade total levou o agente a recriar à mão o que o destino já oferecia. O autor avisa que o projeto é pequeno; os números dele não se aplicam ao Klipper.
 
 **Capacitor (só avaliar):** o app empacotado precisa de build estático e roda em origem própria, sem o proxy. Rever então o cookie de refresh `SameSite=Lax`, o CORS, o CSP por nonce e o service worker. Nenhuma decisão deve impedir esse caminho.
 
