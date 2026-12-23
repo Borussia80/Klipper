@@ -52,6 +52,8 @@ Uma demanda por PR, conforme [processo](CLAUDE-process.md). Antes de implementar
 
 **Homologação pendente do `pdf-reader` 2.17.0:** o #278 foi validado só com PDFs sintéticos. Quando houver acesso aos extratos reais, rodar as specs com PDF real (12 puladas na CI) e reimportar um extrato já importado de cada banco, inclusive Santander, que não tem spec com PDF real; esperado: nenhum lançamento novo.
 
+**Initializer do `pdf-reader` temporário** (`apps/klipper-api/config/initializers/pdf_reader.rb`): remover quando a homologação com PDFs reais mostrar as mesmas descrições sem ele, ou quando a identidade dos lançamentos já importados e o reconhecimento dos layouts do Itaú deixarem de depender dos espaços. Reavaliar a cada atualização da gem, porque ele usa um método interno.
+
 A atualização de dependências [#260](https://github.com/Borussia80/Klipper/pull/260) substituiu #209 (`ipx` 4.1.0); não é um dos 30 itens. Evidência informada para #271: 602 testes Vitest, RSpec e CI obrigatória verdes; deploy frontend Vercel e backend Render. A CI de aplicação não valida automaticamente a geração dos relatórios de auditoria.
 
 ### Privacidade da busca — acompanhamento após #273
