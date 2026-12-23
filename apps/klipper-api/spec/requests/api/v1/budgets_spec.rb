@@ -47,6 +47,18 @@ RSpec.describe "Budgets API", type: :request do
       expect(row[:remaining].to_f).to eq(300.0)
       expect(row[:pct_used].to_f).to eq(40.0)
     end
+
+    it "adds the month totals without counting a subcategory twice when asked" do
+      child = create(:category, user: user, parent: category)
+      create(:budget, user: user, category: child, amount_limit: 300, period_year: 2026, period_month: 6)
+      create(:transaction, user: user, account: account, category: child,
+        amount: 100, transaction_type: "debit", occurred_on: Date.new(2026, 6, 12))
+
+      get "/api/v1/budgets/summary?year=2026&month=6&totals=true", headers: headers
+
+      expect(json_response[:totals]).to eq(amount_limit: 500.0, spent: 300.0)
+      expect(json_response[:rows].sum { |row| row[:spent] }).to eq(400.0)
+    end
   end
 
   describe "POST /api/v1/budgets" do

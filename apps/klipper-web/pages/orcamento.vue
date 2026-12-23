@@ -42,11 +42,11 @@
         <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:10px 0 20px">
           <div style="background:var(--sf);border:1px solid var(--bd2);border-radius:8px;padding:12px">
             <div class="plbl" style="margin-bottom:4px">Alocado</div>
-            <div class="mono" style="font-size:18px;font-weight:500;color:var(--t1)">{{ formatBRL(totalAllocated) }}</div>
+            <div class="mono" style="font-size:18px;font-weight:500;color:var(--t1)">{{ formatBRL(totals.amount_limit) }}</div>
           </div>
           <div style="background:var(--sf);border:1px solid var(--bd2);border-radius:8px;padding:12px">
             <div class="plbl" style="margin-bottom:4px">Gasto</div>
-            <div class="mono" style="font-size:18px;font-weight:500;color:var(--warn)">{{ formatBRL(totalSpent) }}</div>
+            <div class="mono" style="font-size:18px;font-weight:500;color:var(--warn)">{{ formatBRL(totals.spent) }}</div>
           </div>
         </div>
 
@@ -83,7 +83,7 @@
 <script setup lang="ts">
 definePageMeta({ layout: 'app' })
 const { open } = useModal()
-const { summary, isLoading, error, fetchSummary } = useBudgets()
+const { summary, totals, isLoading, error, fetchSummary } = useBudgets()
 const { fetchCategories } = useCategories()
 const { reimbursementCoverage, fetchReimbursementCoverage, isLoading: reportsLoading, error: reportsError } = useReports()
 const { formatBRL, fmtMonthFull, daysLeftInMonth } = useFormatters()
@@ -142,10 +142,8 @@ const categories = computed(() =>
 
 const reimbursements = computed(() => reimbursementCoverage.value?.categories ?? [])
 
-const totalAllocated = computed(() => sumAllocated(summary.value))
-const totalSpent = computed(() => sumSpent(summary.value))
-const totalFree = computed(() => freeAmount(totalAllocated.value, totalSpent.value))
-const spentRatio = computed(() => budgetSpentRatio(totalSpent.value, totalAllocated.value))
+const totalFree = computed(() => freeAmount(totals.value.amount_limit, totals.value.spent))
+const spentRatio = computed(() => budgetSpentRatio(totals.value.spent, totals.value.amount_limit))
 </script>
 
 <style scoped>

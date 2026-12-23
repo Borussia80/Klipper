@@ -74,6 +74,10 @@ function makeSummaryRow(overrides: Partial<{
 
 // ── tests ────────────────────────────────────────────────────────────────────
 
+function makeSummary(rows: unknown[], spent = 0) {
+  return { rows, totals: { amount_limit: 1000, spent } }
+}
+
 describe('useBudgets', () => {
   beforeEach(() => {
     mockApiFetch.mockReset()
@@ -131,15 +135,16 @@ describe('useBudgets', () => {
 
   describe('fetchSummary', () => {
     it('ignores an old summary after switching month', async () => {
-      let resolveOld!: (rows: unknown) => void
+      let resolveOld!: (result: unknown) => void
       mockApiFetch.mockReturnValueOnce(new Promise(resolve => { resolveOld = resolve }))
-      mockApiFetch.mockResolvedValueOnce([makeSummaryRow({ spent: 200 })])
-      const { summary, fetchSummary } = useBudgets()
+      mockApiFetch.mockResolvedValueOnce(makeSummary([makeSummaryRow({ spent: 200 })], 200))
+      const { summary, totals, fetchSummary } = useBudgets()
       const old = fetchSummary(2026, 5)
       await fetchSummary(2026, 6)
-      resolveOld([makeSummaryRow({ spent: 100 })])
+      resolveOld(makeSummary([makeSummaryRow({ spent: 100 })], 100))
       await old
       expect(summary.value[0]?.spent).toBe(200)
+      expect(totals.value.spent).toBe(200)
     })
 
     it('populates summary state with API response', async () => {
@@ -147,7 +152,7 @@ describe('useBudgets', () => {
         makeSummaryRow({ budget_id: 1, category_name: 'Alimentação' }),
         makeSummaryRow({ budget_id: 2, category_name: 'Transporte' }),
       ]
-      mockApiFetch.mockResolvedValue(rows)
+      mockApiFetch.mockResolvedValue(makeSummary(rows))
       const { summary, fetchSummary } = useBudgets()
       await fetchSummary(2026, 6)
       expect(summary.value).toHaveLength(2)
@@ -155,9 +160,9 @@ describe('useBudgets', () => {
     })
 
     it('exposes numeric budget fields correctly', async () => {
-      mockApiFetch.mockResolvedValue([
+      mockApiFetch.mockResolvedValue(makeSummary([
         makeSummaryRow({ amount_limit: 1000, spent: 750, remaining: 250, pct_used: 0.75 }),
-      ])
+      ]))
       const { summary, fetchSummary } = useBudgets()
       await fetchSummary(2026, 6)
       const row = summary.value[0]
@@ -168,7 +173,7 @@ describe('useBudgets', () => {
     })
 
     it('defaults to current year/month when no args provided', async () => {
-      mockApiFetch.mockResolvedValue([])
+      mockApiFetch.mockResolvedValue(makeSummary([]))
       const { fetchSummary } = useBudgets()
       await fetchSummary()
 
@@ -177,35 +182,36 @@ describe('useBudgets', () => {
         query: {
           year: now.getFullYear(),
           month: now.getMonth() + 1,
+          totals: true,
         },
       })
     })
 
     it('uses provided year and month when given', async () => {
-      mockApiFetch.mockResolvedValue([])
+      mockApiFetch.mockResolvedValue(makeSummary([]))
       const { fetchSummary } = useBudgets()
       await fetchSummary(2025, 12)
       expect(mockApiFetch).toHaveBeenCalledWith('/api/v1/budgets/summary', {
-        query: { year: 2025, month: 12 },
+        query: { year: 2025, month: 12, totals: true },
       })
     })
 
     it('sets summary to empty array when API returns none', async () => {
-      mockApiFetch.mockResolvedValue([])
+      mockApiFetch.mockResolvedValue(makeSummary([]))
       const { summary, fetchSummary } = useBudgets()
       await fetchSummary(2026, 1)
       expect(summary.value).toHaveLength(0)
     })
 
     it('exposes natureza and recorrencia fields correctly', async () => {
-      mockApiFetch.mockResolvedValue([
+      mockApiFetch.mockResolvedValue(makeSummary([
         makeSummaryRow({
           natureza: 'fixo',
           recorrencia: 'ocasional',
           months_present: 3,
           months_total: 6,
         }),
-      ])
+      ]))
       const { summary, fetchSummary } = useBudgets()
       await fetchSummary(2026, 6)
       const row = summary.value[0]
