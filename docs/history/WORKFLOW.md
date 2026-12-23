@@ -28,15 +28,15 @@ Roadmap anterior preservado no [snapshot `513f1e7`](https://github.com/Borussia8
 | 2 — UX-10 ([#276](https://github.com/Borussia80/Klipper/pull/276)) | Concluída em `e006252`: lote no `AuditLog` (origem, conta, resultado, lançamentos), sem migração; atende FIN-008. Desfazer lote e o modelo `import_batch` (spec 06, I-8a a I-12) seguem em D5. |
 | 3 — PR 10: UX-12, UX-16, PERF-10 | UX-12 e UX-16 na etapa 6; PERF-10 medido na 4 e otimizado na 7, se comprovado. |
 | 4 — Documentação e design system | Design system na etapa 6; documentação e README na 8. |
-| 5 — Migração Nuxt 4 | Substituída pela comparação da etapa 4 e execução na 5. #215 foi encerrado sem merge; #212 é proposta separada do institucional. |
-| 6 — Jornada integrada e operação segura | Isolamento, backup e restauração na etapa 2; jornada na 9. |
+| 5 — Migração Nuxt 4 | Substituída pela comparação da etapa 4, com análise preliminar logo após a 1, e execução na 5. #215 foi encerrado sem merge; #212 é proposta separada do institucional. |
+| 6 — Jornada integrada e operação segura | Isolamento, backup e restauração na etapa 2 (backup como requisito para a operação definitiva); jornada na 9. |
 | 7 — Evolução financeira e de produto | Verificação do existente na etapa 3; evolução na 10. |
 | Medições PERF-06/11/12/14 | Etapa 4; otimização na 7. |
 | Reconciliação dos achados automáticos | Etapa 1. |
 
 ## Supabase Preview
 
-Investigado em 22/12/2026, só com leitura e sem consultar dados ou credenciais. **Conclusão: integração legada, fora da arquitetura operacional.**
+Investigado em 22/12/2026, só com leitura e sem consultar dados ou credenciais. **Conclusão: forte indicação de que a produção usa Neon e de que esta integração é legada.** Falta confirmar o provedor na configuração de produção.
 
 | Evidência | O que mostra |
 |---|---|
@@ -44,9 +44,9 @@ Investigado em 22/12/2026, só com leitura e sem consultar dados ou credenciais.
 | Render e Vercel | Nenhum Postgres no Render; no projeto web da Vercel, a única variável é o endereço da API. |
 | Código | Nenhuma referência a Supabase na `main`, salvo uma menção histórica em `klipper-resumo-design.html`. |
 | Origem | Usado pela stack anterior (`supabase-js`, FastAPI, Streamlit); documentação removida em `e7f1c3f`, de 15/09/2026. |
-| Check | Vem do aplicativo Supabase no GitHub, não da CI. Passou até `e006252` e falhou em `513f1e7` por conexão recusada ao banco legado. A causa da recusa não foi determinada. |
+| Check | Vem do aplicativo Supabase no GitHub, não da CI. Passou até `e006252` e falhou em `513f1e7` por conexão recusada ao banco do Supabase. A causa da recusa não foi determinada. |
 
-**Não verificado:** se o projeto legado ainda guarda dados. A decisão está nas etapas 2 e 4 do roadmap. Nada foi alterado.
+**Não verificado:** o host em `DATABASE_URL` no Render, cuja leitura não foi feita, e se o projeto Supabase ainda guarda dados. Não desativar a integração nem excluir dados antes dessas confirmações e de autorização. A decisão está nas etapas 2 e 4 do roadmap. Nada foi alterado.
 
 ## Relatórios e acervo de pesquisa
 

@@ -21,9 +21,9 @@ Uma demanda por PR, conforme [processo](CLAUDE-process.md). Antes de implementar
 |---|---|---|---|
 | 0 | Recuperação da CI ([#278](https://github.com/Borussia80/Klipper/pull/278)) | Concluída em `513f1e7` | CI da `main` verde e deployments de API e web confirmados. |
 | 1 | Reconciliação dos relatórios acumulados | Próxima | Cada achado dos PRs automáticos com causa, evidência e destino (integrado, duplicado, refutado, postergado); PRs substituídos encerrados com aprovação. Inclui #264, `reports/registry/findings.json` e os IDs históricos. |
-| 2 | Segurança, privacidade e recuperação de dados | A iniciar | Itens da [etapa 2](#etapa-2--segurança-privacidade-e-recuperação) resolvidos ou aceitos com justificativa; restauração comprovada em banco isolado. |
+| 2 | Segurança, privacidade e recuperação de dados | A iniciar | Itens da [etapa 2](#etapa-2--segurança-privacidade-e-recuperação) resolvidos ou aceitos com justificativa. Backup diário e restauração comprovada são requisitos para a operação definitiva, não para o desenvolvimento. |
 | 3 | Integridade do motor financeiro | A iniciar | D0–D8 verificados contra as specs com cenários sintéticos; idempotência da importação; achados FIN reconciliados; correção só com falha reproduzida. |
-| 4 | Diagnóstico arquitetural e baseline de performance | A iniciar | ADR com a decisão de frontend e infraestrutura; achados ARCH reconciliados; medições de PERF-06/10/11/12/14 registradas, sem otimizar. |
+| 4 | Diagnóstico arquitetural e baseline de performance | Análise preliminar do frontend antecipada para logo após a etapa 1 | ADR com a decisão de frontend e infraestrutura; achados ARCH reconciliados; medições de PERF-06/10/11/12/14 registradas, sem otimizar. |
 | 5 | Simplificação arquitetural aprovada | Depende da 4 | Só o que o ADR aceito autorizar, em PRs reversíveis, sem perda funcional ou visual. |
 | 6 | Consolidação de UX/UI e Design System | Direção visual aprovada | UX-12 e UX-16; tokens e estados documentados a partir do código; componentes só diante de duplicação concreta. |
 | 7 | Otimização de performance comprovada | Depende da 4 | Só gargalos medidos na etapa 4, com antes e depois. |
@@ -37,19 +37,21 @@ Uma demanda por PR, conforme [processo](CLAUDE-process.md). Antes de implementar
 
 | Item | Evidência / critério |
 |---|---|
-| Backup e restauração | A `main` não tem backup automático desde 08/12, quando `backup-db.yml` foi removido (`92a62da`); restou só `scripts/backup/create-encrypted-backup.sh`. O [#245](https://github.com/Borussia80/Klipper/pull/245) registrou que o workflow foi descontinuado e não volta. O Neon de produção guarda 6 horas de histórico, lido em 22/12. Não há prova de outro backup. A [operação segura](docs/alpha/01-operacao-segura.md) exige cópia diária, 30 dias de retenção e restauração testada. **Decisão de Roberto:** qual mecanismo substitui o workflow. |
+| Backup e restauração | **Não é P0:** o Klipper está em desenvolvimento e homologação, e dados descartáveis ou reproduzíveis não justificam infraestrutura permanente. **Requisitos para a operação definitiva**, conforme a [operação segura](docs/alpha/01-operacao-segura.md): cópia diária, retenção mínima de 30 dias e restauração testada em banco isolado. **Até lá:** backup preventivo antes de intervenção destrutiva, quando houver dados relevantes a preservar. Preservar `scripts/backup/create-encrypted-backup.sh` (`pg_dump` com criptografia age). Estado em 22/12: `main` sem backup automático desde 08/12 (`92a62da`), workflow descontinuado no [#245](https://github.com/Borussia80/Klipper/pull/245); o Neon guarda 6 horas de histórico. |
 | Log de parâmetros | `amount`, `description` e `own_cpf_mask` sem filtro (relatórios #257, #259). |
 | `current_password` | Troca de senha/e-mail e exclusão de conta sem limite de tentativas (#268). |
 | `auth/refresh` | Sem limite por IP (#261). |
 | Privacidade da busca | [Aceite operacional pendente](#privacidade-da-busca--acompanhamento-após-273) do #273. |
 | Isolamento entre usuários | Verificar por recurso, com duas contas fictícias. |
-| Projeto Supabase legado | Fora da produção (ver etapa 4). Verificar se ainda guarda dados pessoais ou financeiros antes de decidir por arquivar ou apagar; nenhuma exclusão sem autorização. |
-| Nuxt 3 sem suporte | [Fim da vida em 31/07/2026](https://nuxt.com/docs/3.x/community/roadmap): não recebe mais correção de segurança. Até a etapa 5, falha sem correção para a 3.x tem precedência sobre a sequência. |
+| Projeto Supabase, provavelmente legado | Confirmar primeiro o provedor do banco na configuração de produção (ver etapa 4). Depois, verificar se o projeto guarda dados pessoais ou financeiros. Nenhuma exclusão de dados ou integração sem autorização. |
+| Nuxt 3 sem suporte | [Fim da vida em 31/07/2026](https://nuxt.com/docs/3.x/community/roadmap): não recebe mais correção de segurança. A análise preliminar da etapa 4 foi antecipada por isso. Até a etapa 5, falha sem correção para a 3.x tem precedência sobre a sequência. |
 | Dependências abertas | #250, #249, #244: avaliar por segurança. As ligadas ao Nuxt (#242, #214, #212, #210) aguardam a etapa 4. |
 
 ### Etapa 4 — decisão de frontend e infraestrutura
 
 São duas decisões independentes. O resultado é um ADR com recomendação, custo, riscos e reversão, submetido à aprovação; nenhuma alternativa está escolhida.
+
+**Análise preliminar antecipada:** o Nuxt 3 está sem suporte, então a comparação de frontend vem logo após a etapa 1. É só documental: levantamento, custos, riscos e ADR proposto. Sem protótipo extenso nem reescrita; a migração continua condicionada ao ADR aprovado e à etapa 5. O diagnóstico completo e as medições seguem na ordem.
 
 **Fatos verificados em `513f1e7`:** `klipper-web` é SPA (`ssr: false`) com 15 páginas, 41 componentes e 26 composables; não usa `useFetch` nem `useAsyncData`. Depende do Nuxt para rotas, `navigateTo`, `useState`, `useCookie`, fontes, PWA e testes (45 dos 70 arquivos de teste usam `mountSuspended`). O Nitro ainda faz duas coisas em produção: o proxy `/api/**`, que mantém o cookie de refresh na mesma origem, e o nonce do CSP. `quebec-web` tem `ssr: true` e é avaliado à parte.
 
@@ -69,15 +71,17 @@ São duas decisões independentes. O resultado é um ADR com recomendação, cus
 
 **Achados catalogados para a revisão:**
 
-- **Supabase Preview:** integração legada, fora da produção. O check falhou em `513f1e7` por conexão recusada; não é job da CI. Evidências no [histórico](docs/history/WORKFLOW.md#supabase-preview). Desligar a integração depende de autorização e da verificação da etapa 2.
+- **Supabase Preview:** há forte indicação de que a produção usa Neon e de que esta integração é legada, mas falta confirmar o provedor na configuração de produção (`DATABASE_URL` no Render). O check falhou em `513f1e7` por conexão recusada; não é job da CI. Evidências no [histórico](docs/history/WORKFLOW.md#supabase-preview). Não desativar antes dessa confirmação e de autorização.
 - **Versão do PostgreSQL:** produção no 18, CI e ambientes locais no 16. Avaliar alinhamento.
 - **Agentes de auditoria:** os prompts em `.github/claude-prompts/agents/` ainda citam o `backup-db.yml` removido.
 
 ### Etapa 9 — homologação integral
 
-Desktop, mobile real, teclado, acessibilidade, lançamento/contas/painel/exportação, além dos itens de "Homologação" nas tabelas abaixo. Isolamento e restauração são comprovados na etapa 2 e repetidos aqui na jornada completa.
+Desktop, mobile real, teclado, acessibilidade, lançamento/contas/painel/exportação, além dos itens de "Homologação" nas tabelas abaixo. O isolamento é comprovado na etapa 2 e repetido aqui na jornada completa. A restauração em banco isolado precisa estar comprovada antes da operação definitiva.
 
 **Homologação pendente do `pdf-reader` 2.17.0:** o #278 foi validado só com PDFs sintéticos. Quando houver acesso aos extratos reais, rodar as specs com PDF real (12 puladas na CI) e reimportar um extrato já importado de cada banco, inclusive Santander, que não tem spec com PDF real; esperado: nenhum lançamento novo. Pode ser antecipada quando os arquivos estiverem acessíveis. Até lá, evitar reimportar extratos antigos.
+
+**Ambiente dessa homologação:** local, privado e isolado, com banco descartável. PDFs, descrições, valores e dados pessoais não entram em logs, relatórios, commits nem CI; o resultado registra só contagens e aprovado ou reprovado. As fixtures reais seguem fora do Git, conforme as [instruções](apps/klipper-api/spec/fixtures/pdf/README.md).
 
 ## Auditoria UX/UI e performance de dezembro
 

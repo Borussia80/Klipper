@@ -6,8 +6,8 @@
 ## IDENTIDADE
 
 **Klipper** — Wealth Operating System pessoal de Roberto Milet.
-Stack: **SPA/PWA Nuxt 3.21.11 (Vercel) + API Rails 8 (Render) + PostgreSQL (Neon)**
-Supabase é legado e está fora da produção; não usar como referência.
+Stack: **SPA/PWA Nuxt 3.21.11 (Vercel) + API Rails 8 (Render) + PostgreSQL (Neon, a confirmar na configuração de produção)**
+O código não usa Supabase. Não desativar nem apagar nada dele sem confirmar o provedor e sem autorização.
 Prod: PWA em Vercel · Repo: https://github.com/Borussia80/Klipper
 Local: `/home/rmilet/Base/01-Projetos/11.01-Klipper`
 
@@ -27,7 +27,7 @@ apps/
 - **Método:** Ponytail Full em toda demanda (`CLAUDE-process.md`).
 - **Ordem:** etapas 0 a 10 do `ROADMAP.md`. Não antecipar etapa sem autorização.
 - **Preservar:** Rails, PostgreSQL, identidade visual e funcionalidades existentes.
-- **Sem migração automática:** Nuxt 4, Vue 3 com Vite e consolidação de infraestrutura só após o ADR da etapa 4. Capacitor é critério de avaliação, não tarefa.
+- **Sem migração automática:** Nuxt 4, Vue 3 com Vite e consolidação de infraestrutura só após o ADR aprovado na etapa 4; a análise preliminar do frontend vem logo após a etapa 1. Capacitor é critério de avaliação, não tarefa.
 
 ---
 

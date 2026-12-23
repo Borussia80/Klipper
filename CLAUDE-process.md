@@ -65,7 +65,8 @@ Cada módulo, classe e função tem **exatamente um motivo para mudar**.
 
 **Heurísticas de detecção de violação:**
 - Nome contém "e" ou "ou" → `processa_e_salva`, `valida_ou_formata` → responsabilidade dupla.
-- Função ultrapassa ~25 linhas → questione a divisão. Acima de 40 linhas → divida.
+- Função mistura assuntos ou níveis de abstração, ou é difícil de ler e testar → avalie separar por responsabilidade.
+- Quantidade de linhas não decide: função longa, coesa e legível fica inteira. Não fragmentar em partes que só fazem sentido juntas.
 - Adicionar feature exige modificar classe que "não deveria precisar mudar" → responsabilidade errada.
 
 ---
@@ -87,7 +88,7 @@ Não é sprint separado. Acontece no passo **Refactor** de cada ciclo TDD.
 
 **Sinais de refactoring, só no código que a demanda já altera:**
 - Duplicação de lógica (DRY)
-- Função > ~25 linhas
+- Função sem coesão ou difícil de ler (não pelo número de linhas)
 - Classe com mais de uma responsabilidade (SRP)
 - Teste que depende de outro teste (F.I.R.S.T.-I)
 - Nome que precisa de comentário para ser entendido
