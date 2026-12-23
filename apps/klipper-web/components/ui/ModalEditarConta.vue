@@ -18,8 +18,13 @@
       </select>
     </div>
     <div style="margin-bottom:24px">
-      <label class="flbl">Saldo</label>
-      <input v-model="balance" class="fi" type="text" inputmode="decimal" aria-label="Saldo da conta">
+      <label class="flbl">Saldo inicial</label>
+      <input v-model="openingBalance" class="fi" type="text" inputmode="decimal" aria-label="Saldo inicial da conta" aria-describedby="saldo-inicial-aviso">
+      <p id="saldo-inicial-aviso" class="hint">
+        Mudar este valor altera o saldo atual e todo o histórico da conta<template v-if="account?.opening_balance_on"> desde {{ formatFullDate(account.opening_balance_on) }}</template>.
+        Registros mensais de patrimônio já salvos não mudam.
+      </p>
+      <p class="hint">Saldo atual, calculado com os lançamentos: <span class="mono">{{ account?.balance == null ? '—' : formatBRL(Number(account.balance)) }}</span></p>
     </div>
     <div v-if="error" role="alert" class="form-error">{{ error }}</div>
     <button class="btn btn-p" style="height:40px;width:100%" type="button" :disabled="isLoading" @click="submit">
@@ -35,10 +40,11 @@ import type { Account } from '~/composables/useAccounts'
 const props = defineProps<{ open: boolean; account: Account | null }>()
 const emit = defineEmits<{ close: [] }>()
 const { updateAccount } = useAccounts()
+const { formatBRL, formatFullDate } = useFormatters()
 const name = ref('')
 const institution = ref('')
 const accountType = ref('checking')
-const balance = ref('')
+const openingBalance = ref('')
 const error = ref<string | null>(null)
 const isLoading = ref(false)
 
@@ -47,22 +53,22 @@ watch(() => props.account, (account: Account | null) => {
   name.value = account.name
   institution.value = account.institution ?? ''
   accountType.value = account.account_type
-  balance.value = Number(account.balance).toString().replace('.', ',')
+  openingBalance.value = Number(account.opening_balance).toString().replace('.', ',')
   error.value = null
 }, { immediate: true })
 
 async function submit() {
   if (!props.account) return
-  const amount = parseBRLAmount(balance.value)
+  const amount = parseBRLAmount(openingBalance.value)
   if (!name.value.trim()) error.value = 'Informe o nome da conta'
-  else if (amount === null) error.value = 'Informe um saldo válido'
+  else if (amount === null) error.value = 'Informe um saldo inicial válido'
   else error.value = null
   if (error.value) return
   isLoading.value = true
   try {
     await updateAccount(props.account.id, {
       name: name.value.trim(), institution: institution.value.trim() || null,
-      account_type: accountType.value, balance: String(amount),
+      account_type: accountType.value, opening_balance: amount!.toFixed(2),
     })
     emit('close')
   } catch {
@@ -75,5 +81,6 @@ async function submit() {
 
 <style scoped>
 .fi { margin-bottom:16px; }
+.hint { color:var(--t3);font-size:11px;margin:-8px 0 16px; }
 .form-error { font-size:12px;color:var(--alert);margin-bottom:10px;padding:8px 12px;background:var(--ald);border-radius:var(--r); }
 </style>

@@ -109,6 +109,19 @@ RSpec.describe "Accounts API", type: :request do
       expect(response).to have_http_status(:ok)
       expect(json_response[:name]).to eq("New Name")
     end
+
+    it "corrects the opening balance, deriving the balance and keeping its date and saved snapshots" do
+      account = create(:account, user: user, opening_balance: 150_050, opening_balance_on: Date.current - 30)
+      create(:transaction, user: user, account: account, amount: 100, transaction_type: "debit", occurred_on: Date.current)
+      snapshot = NetWorthSnapshotService.call(user, at: Date.current.prev_month)
+
+      expect {
+        patch "/api/v1/accounts/#{account.id}", params: { opening_balance: "1500.50" }.to_json, headers: headers
+      }.not_to change { snapshot.reload.attributes }
+
+      expect(json_response).to include(opening_balance: "1500.5", balance: "1400.5",
+        opening_balance_on: (Date.current - 30).iso8601)
+    end
   end
 
   describe "DELETE /api/v1/accounts/:id" do
