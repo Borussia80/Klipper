@@ -45,6 +45,17 @@ RSpec.describe NaturezaSplitCalculator do
       expect(calculator.call[:total]).to eq(400.00)
     end
 
+    it "subtracts the refund of a natureza without expenses in the month" do
+      card = create(:category, user: user, name: "Parcelas", natureza: "cartao_parcelamento")
+      create(:transaction, user: user, amount: 50.00, transaction_type: "credit", kind: "refund",
+             occurred_on: "2026-06-20", category: card)
+
+      result = calculator.call
+
+      expect(result[:total]).to eq(350.00)
+      expect(result[:by_natureza].find { |r| r[:natureza] == "cartao_parcelamento" }[:total]).to eq(-50.00)
+    end
+
     it "ignores other months" do
       create(:transaction, user: user, amount: 777.00, transaction_type: "debit",
              occurred_on: "2026-05-05", category: fixo)

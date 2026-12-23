@@ -16,7 +16,9 @@ module Api
       def summary
         year  = params.fetch(:year,  Time.zone.today.year).to_i
         month = params.fetch(:month, Time.zone.today.month).to_i
-        render json: BudgetEngine.new(current_user, year, month).summary
+        engine = BudgetEngine.new(current_user, year, month)
+        # Sem `totals`, a resposta continua sendo só a lista: PWAs em cache dependem dela.
+        render json: params[:totals] == "true" ? { rows: engine.summary, totals: engine.totals } : engine.summary
       end
 
       def create

@@ -21,11 +21,18 @@ export interface BudgetSummaryRow {
   months_total: number
 }
 
+// Total do mês calculado no servidor: a soma das linhas contaria a subcategoria duas vezes.
+export interface BudgetTotals {
+  amount_limit: number
+  spent: number
+}
+
 export function useBudgets() {
   const { apiFetch } = useApi()
   const { addToast } = useToast()
   const budgets = useState<Budget[]>('budgets', () => [])
   const summary = useState<BudgetSummaryRow[]>('budgets.summary', () => [])
+  const totals = useState<BudgetTotals>('budgets.totals', () => ({ amount_limit: 0, spent: 0 }))
   const isLoading = ref(false)
   const error = ref<string | null>(null)
 
@@ -52,13 +59,19 @@ export function useBudgets() {
     error.value = null
     const now = new Date()
     try {
-      const result = await apiFetch<BudgetSummaryRow[]>('/api/v1/budgets/summary', {
+      const result = await apiFetch<{ rows: BudgetSummaryRow[]; totals: BudgetTotals }>('/api/v1/budgets/summary', {
         query: {
           year: year ?? now.getFullYear(),
           month: month ?? now.getMonth() + 1,
+          totals: true,
         },
       })
-      if (version === summaryVersion.value) summary.value = result
+      // Durante a publicação, a API anterior ainda devolve só a lista: melhor erro que total errado.
+      if (!result.totals) throw new Error('resumo sem totais')
+      if (version === summaryVersion.value) {
+        summary.value = result.rows
+        totals.value = result.totals
+      }
     } catch {
       if (version === summaryVersion.value) error.value = 'Erro ao carregar orçamento.'
     } finally {
@@ -82,5 +95,5 @@ export function useBudgets() {
     addToast('Orçamento removido', 'ok')
   }
 
-  return { budgets, summary, isLoading, error, fetchBudgets, fetchSummary, createBudget, deleteBudget }
+  return { budgets, summary, totals, isLoading, error, fetchBudgets, fetchSummary, createBudget, deleteBudget }
 }
