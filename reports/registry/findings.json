@@ -39,7 +39,7 @@
       "id": "FIN-001",
       "category": "finance",
       "natural_key": "instrument-readout-mislabeled-budget-ratio",
-      "status": "open",
+      "status": "not_seen_last_run",
       "component": null,
       "adr": null,
       "first_seen": {
@@ -404,11 +404,11 @@
         "date": "2026-09-16T12:59:00.473Z"
       },
       "last_seen": {
-        "commit": "92b87fef5abd2e1242a68dd5cdc298e17585aad6",
+        "commit": "eb810cf81c18867228004c24e5d7918e4c1380a0",
         "branch": "main",
-        "date": "2026-11-19T23:34:04.614Z"
+        "date": "2026-12-23T02:41:59.492Z"
       },
-      "occurrences": 8,
+      "occurrences": 9,
       "severity_history": [
         {
           "date": "2026-09-16T12:59:00.473Z",
@@ -448,6 +448,11 @@
         {
           "date": "2026-11-19T23:34:04.614Z",
           "commit": "92b87fef5abd2e1242a68dd5cdc298e17585aad6",
+          "severity": "medium"
+        },
+        {
+          "date": "2026-12-23T02:41:59.492Z",
+          "commit": "eb810cf81c18867228004c24e5d7918e4c1380a0",
           "severity": "medium"
         }
       ],
@@ -473,11 +478,11 @@
         "date": "2026-09-16T12:59:00.473Z"
       },
       "last_seen": {
-        "commit": "92b87fef5abd2e1242a68dd5cdc298e17585aad6",
+        "commit": "eb810cf81c18867228004c24e5d7918e4c1380a0",
         "branch": "main",
-        "date": "2026-11-19T23:34:04.614Z"
+        "date": "2026-12-23T02:41:59.492Z"
       },
-      "occurrences": 8,
+      "occurrences": 9,
       "severity_history": [
         {
           "date": "2026-09-16T12:59:00.473Z",
@@ -518,10 +523,15 @@
           "date": "2026-11-19T23:34:04.614Z",
           "commit": "92b87fef5abd2e1242a68dd5cdc298e17585aad6",
           "severity": "low"
+        },
+        {
+          "date": "2026-12-23T02:41:59.492Z",
+          "commit": "eb810cf81c18867228004c24e5d7918e4c1380a0",
+          "severity": "low"
         }
       ],
-      "description": "Ambos os frontends (klipper-web e quebec-web) continuam com dependências moderate/low desatualizadas — incluindo o próprio Nuxt, dependência direta de produção — que o gate de CI aceita por design (só bloqueia high/critical), então o portão fica verde sem que a dívida seja corrigida.",
-      "recommendation": "Rodar `npm audit fix`/atualizar `nuxt` e as devDependencies transitivas listadas (seroval, node-forge, esbuild, js-beautify) em ambos apps/klipper-web e apps/quebec-web; revisitar se o apetite de risco justifica baixar `audit-level` para `moderate` no CI agora que a lista de moderate é maior do que quando SEC-003 foi aberto.",
+      "description": "Ambos os frontends continuam com dependências moderate/low desatualizadas — incluindo o próprio Nuxt (nitro-server), dependência direta de produção que processa as routeRules do proxy /api/** — e o gate de CI aceita isso por design.",
+      "recommendation": "Atualizar nuxt e as devDependencies transitivas (seroval, node-forge, esbuild, archiver, terser, svgo) em apps/klipper-web e apps/quebec-web; revisar se os dois GHSA específicos de rota (case-variant path, %2F) afetam a regra /api/** antes de decidir a prioridade do bump.",
       "impact": 2,
       "frequency": 3,
       "reach": 3,
@@ -542,11 +552,11 @@
         "date": "2026-09-16T12:59:00.473Z"
       },
       "last_seen": {
-        "commit": "92b87fef5abd2e1242a68dd5cdc298e17585aad6",
+        "commit": "eb810cf81c18867228004c24e5d7918e4c1380a0",
         "branch": "main",
-        "date": "2026-11-19T23:34:04.614Z"
+        "date": "2026-12-23T02:41:59.492Z"
       },
-      "occurrences": 8,
+      "occurrences": 9,
       "severity_history": [
         {
           "date": "2026-09-16T12:59:00.473Z",
@@ -586,6 +596,11 @@
         {
           "date": "2026-11-19T23:34:04.614Z",
           "commit": "92b87fef5abd2e1242a68dd5cdc298e17585aad6",
+          "severity": "medium"
+        },
+        {
+          "date": "2026-12-23T02:41:59.492Z",
+          "commit": "eb810cf81c18867228004c24e5d7918e4c1380a0",
           "severity": "medium"
         }
       ],
@@ -722,11 +737,11 @@
         "date": "2026-09-16T23:22:35.676Z"
       },
       "last_seen": {
-        "commit": "92b87fef5abd2e1242a68dd5cdc298e17585aad6",
+        "commit": "eb810cf81c18867228004c24e5d7918e4c1380a0",
         "branch": "main",
-        "date": "2026-11-19T23:34:04.614Z"
+        "date": "2026-12-23T02:41:59.492Z"
       },
-      "occurrences": 7,
+      "occurrences": 8,
       "severity_history": [
         {
           "date": "2026-09-16T23:22:35.676Z",
@@ -761,6 +776,11 @@
         {
           "date": "2026-11-19T23:34:04.614Z",
           "commit": "92b87fef5abd2e1242a68dd5cdc298e17585aad6",
+          "severity": "medium"
+        },
+        {
+          "date": "2026-12-23T02:41:59.492Z",
+          "commit": "eb810cf81c18867228004c24e5d7918e4c1380a0",
           "severity": "medium"
         }
       ],
@@ -835,11 +855,11 @@
         "date": "2026-09-16T23:22:35.676Z"
       },
       "last_seen": {
-        "commit": "92b87fef5abd2e1242a68dd5cdc298e17585aad6",
+        "commit": "eb810cf81c18867228004c24e5d7918e4c1380a0",
         "branch": "main",
-        "date": "2026-11-19T23:34:04.614Z"
+        "date": "2026-12-23T02:41:59.492Z"
       },
-      "occurrences": 7,
+      "occurrences": 8,
       "severity_history": [
         {
           "date": "2026-09-16T23:22:35.676Z",
@@ -875,10 +895,15 @@
           "date": "2026-11-19T23:34:04.614Z",
           "commit": "92b87fef5abd2e1242a68dd5cdc298e17585aad6",
           "severity": "low"
+        },
+        {
+          "date": "2026-12-23T02:41:59.492Z",
+          "commit": "eb810cf81c18867228004c24e5d7918e4c1380a0",
+          "severity": "low"
         }
       ],
-      "description": "PATCH /api/v1/password_resets/:token — a redenção do token de reset de senha, única rota de autenticação pública sem exigir token válido previamente — continua sem qualquer rate limiting, ao contrário de sign_in, sign_up e da criação do próprio reset.",
-      "recommendation": "Adicionar uma regra de throttle dedicada no Rack::Attack para `req.patch? && req.path.start_with?(\"/api/v1/password_resets/\")`, por IP, espelhando a regra `auth/ip` existente em rack_attack.rb:3.",
+      "description": "PATCH /api/v1/password_resets/:token — a redenção do token de reset de senha, única rota de autenticação pública sem exigir sessão prévia — continua sem rate limiting, ao contrário de sign_in, sign_up e da criação do próprio reset.",
+      "recommendation": "Adicionar /api/v1/password_resets/:token (ou um matcher por prefixo) à regra de throttle \"auth/ip\" em rack_attack.rb.",
       "impact": 3,
       "frequency": 2,
       "reach": 2,
@@ -890,7 +915,7 @@
       "id": "FIN-004",
       "category": "finance",
       "natural_key": "dashboard-hero-spent-ratio-conflates-no-income-with-zero",
-      "status": "not_seen_last_run",
+      "status": "resolved",
       "component": null,
       "adr": null,
       "first_seen": {
@@ -958,11 +983,11 @@
         "date": "2026-09-17T03:45:43.333Z"
       },
       "last_seen": {
-        "commit": "92b87fef5abd2e1242a68dd5cdc298e17585aad6",
+        "commit": "eb810cf81c18867228004c24e5d7918e4c1380a0",
         "branch": "main",
-        "date": "2026-11-19T23:34:04.614Z"
+        "date": "2026-12-23T02:41:59.492Z"
       },
-      "occurrences": 6,
+      "occurrences": 7,
       "severity_history": [
         {
           "date": "2026-09-17T03:45:43.333Z",
@@ -993,6 +1018,11 @@
           "date": "2026-11-19T23:34:04.614Z",
           "commit": "92b87fef5abd2e1242a68dd5cdc298e17585aad6",
           "severity": "medium"
+        },
+        {
+          "date": "2026-12-23T02:41:59.492Z",
+          "commit": "eb810cf81c18867228004c24e5d7918e4c1380a0",
+          "severity": "medium"
         }
       ],
       "description": "O composable de focus trap compartilhado por todos os modais do app (Escape para fechar, Tab/Shift+Tab no limite da lista focável, restauração de foco ao gatilho) continua sem nenhuma cobertura de teste, direta ou indireta — sem mudança desde a última auditoria.",
@@ -1017,11 +1047,11 @@
         "date": "2026-09-17T03:45:43.333Z"
       },
       "last_seen": {
-        "commit": "92b87fef5abd2e1242a68dd5cdc298e17585aad6",
+        "commit": "eb810cf81c18867228004c24e5d7918e4c1380a0",
         "branch": "main",
-        "date": "2026-11-19T23:34:04.614Z"
+        "date": "2026-12-23T02:41:59.492Z"
       },
-      "occurrences": 7,
+      "occurrences": 8,
       "severity_history": [
         {
           "date": "2026-09-17T03:45:43.333Z",
@@ -1057,10 +1087,15 @@
           "date": "2026-11-19T23:34:04.614Z",
           "commit": "92b87fef5abd2e1242a68dd5cdc298e17585aad6",
           "severity": "critical"
+        },
+        {
+          "date": "2026-12-23T02:41:59.492Z",
+          "commit": "eb810cf81c18867228004c24e5d7918e4c1380a0",
+          "severity": "critical"
         }
       ],
-      "description": "BtgExtratoAdapter propaga o sinal de 'Movimentação R$' sob uma suposição documentada como não verificada contra nenhum débito real, e nenhum teste trava esse sinal, violando a regra de cálculo financeiro sem cobertura de borda.",
-      "recommendation": "Obter um extrato BTG real com ao menos um débito e travar o sinal esperado em spec; até lá, deixar explícito no código/CI que esse adapter é risco aceito e não usar seu output sem revisão manual em relatórios de patrimônio.",
+      "description": "BtgExtratoAdapter propaga o sinal da coluna 'Movimentação R$' do extrato BTG sob uma suposição documentada como não verificada contra nenhum débito real, e nenhum teste trava esse sinal — violação direta da regra de cálculo financeiro sem cobertura de borda, com risco de inverter débitos silenciosamente em qualquer importação futura de extrato BTG com saque/pagamento.",
+      "recommendation": "Obter um extrato BTG real com ao menos um débito e travar o sinal esperado em spec; até lá, manter explícito no código/CI que esse adapter é risco aceito e não usar seu output sem revisão manual em relatórios de patrimônio.",
       "impact": 7,
       "frequency": 3,
       "reach": 4,
@@ -1120,11 +1155,11 @@
         "date": "2026-09-17T09:59:23.653Z"
       },
       "last_seen": {
-        "commit": "92b87fef5abd2e1242a68dd5cdc298e17585aad6",
+        "commit": "eb810cf81c18867228004c24e5d7918e4c1380a0",
         "branch": "main",
-        "date": "2026-11-19T23:34:04.614Z"
+        "date": "2026-12-23T02:41:59.492Z"
       },
-      "occurrences": 5,
+      "occurrences": 6,
       "severity_history": [
         {
           "date": "2026-09-17T09:59:23.653Z",
@@ -1150,10 +1185,15 @@
           "date": "2026-11-19T23:34:04.614Z",
           "commit": "92b87fef5abd2e1242a68dd5cdc298e17585aad6",
           "severity": "low"
+        },
+        {
+          "date": "2026-12-23T02:41:59.492Z",
+          "commit": "eb810cf81c18867228004c24e5d7918e4c1380a0",
+          "severity": "low"
         }
       ],
-      "description": "O access token da SPA permanece exposto a JavaScript via cookie não-httpOnly (em contraste com o refresh token, que é httpOnly — apps/klipper-api/app/controllers/api/v1/auth_controller.rb:60-67), e o ADR-2026-09-17-003 que deveria formalizar essa decisão arquitetural segue em `proposed`, sem resolução.",
-      "recommendation": "Decidir explicitamente o ADR-2026-09-17-003 (aceitar o risco residual, documentando a mitigação via CSP com nonce, ou migrar o access token para cookie HttpOnly + defesa CSRF). Nenhum sink de XSS explorável foi encontrado nesta auditoria em apps/klipper-web (Brakeman não se aplica ao frontend; revisão manual de server/middleware/csp.ts e composables não achou `v-html`/injeção de HTML dinâmico sem sanitização).",
+      "description": "O access token da SPA (15 min de validade) permanece exposto a JavaScript via cookie não-httpOnly, tornando-o exfiltrável por qualquer XSS no front.",
+      "recommendation": "Formalizar/resolver o ADR-2026-09-17-003 (citado como ainda 'proposed' na última execução) sobre a arquitetura de armazenamento do access token, avaliando mover para um padrão BFF (o próprio Nitro troca o token por sessão httpOnly) dado que o proxy /api/** já existe em produção.",
       "impact": 4,
       "frequency": 1,
       "reach": 2,
@@ -1213,11 +1253,11 @@
         "date": "2026-09-17T10:49:00.167Z"
       },
       "last_seen": {
-        "commit": "92b87fef5abd2e1242a68dd5cdc298e17585aad6",
+        "commit": "eb810cf81c18867228004c24e5d7918e4c1380a0",
         "branch": "main",
-        "date": "2026-11-19T23:34:04.614Z"
+        "date": "2026-12-23T02:41:59.492Z"
       },
-      "occurrences": 5,
+      "occurrences": 6,
       "severity_history": [
         {
           "date": "2026-09-17T10:49:00.167Z",
@@ -1242,6 +1282,11 @@
         {
           "date": "2026-11-19T23:34:04.614Z",
           "commit": "92b87fef5abd2e1242a68dd5cdc298e17585aad6",
+          "severity": "medium"
+        },
+        {
+          "date": "2026-12-23T02:41:59.492Z",
+          "commit": "eb810cf81c18867228004c24e5d7918e4c1380a0",
           "severity": "medium"
         }
       ],
@@ -1306,11 +1351,11 @@
         "date": "2026-09-17T19:54:53.368Z"
       },
       "last_seen": {
-        "commit": "92b87fef5abd2e1242a68dd5cdc298e17585aad6",
+        "commit": "eb810cf81c18867228004c24e5d7918e4c1380a0",
         "branch": "main",
-        "date": "2026-11-19T23:34:04.614Z"
+        "date": "2026-12-23T02:41:59.492Z"
       },
-      "occurrences": 3,
+      "occurrences": 4,
       "severity_history": [
         {
           "date": "2026-09-17T19:54:53.368Z",
@@ -1326,9 +1371,14 @@
           "date": "2026-11-19T23:34:04.614Z",
           "commit": "92b87fef5abd2e1242a68dd5cdc298e17585aad6",
           "severity": "high"
+        },
+        {
+          "date": "2026-12-23T02:41:59.492Z",
+          "commit": "eb810cf81c18867228004c24e5d7918e4c1380a0",
+          "severity": "high"
         }
       ],
-      "description": "useModal (roteamento de todo modal financeiro do app) e useToast (todo feedback ao usuário) continuam sem nenhum teste direto — open()/close()/reset de payload e o auto-dismiss via setTimeout só são exercitados incidentalmente através de mocks em testes de componentes individuais, enquanto os dois outros composables-singleton do mesmo padrão (useConnectionStatus, useServerWaking) já foram cobertos desde a última auditoria.",
+      "description": "useModal (roteamento de todo modal financeiro do app) e useToast (todo feedback ao usuário) continuam sem nenhum teste direto — open()/close()/reset de payload e o auto-dismiss via setTimeout só são exercitados incidentalmente através de mocks em testes de componentes individuais. Sem mudança desde a última auditoria.",
       "recommendation": "Adicionar composables/__tests__/useModal.test.ts cobrindo open/close, reset de payload ao trocar de modal e chamadas sequenciais de open(); adicionar useToast.test.ts cobrindo addToast, auto-remoção após duration e removeToast manual.",
       "impact": 7,
       "frequency": 6,
@@ -1384,11 +1434,11 @@
         "date": "2026-09-17T19:54:53.368Z"
       },
       "last_seen": {
-        "commit": "92b87fef5abd2e1242a68dd5cdc298e17585aad6",
+        "commit": "eb810cf81c18867228004c24e5d7918e4c1380a0",
         "branch": "main",
-        "date": "2026-11-19T23:34:04.614Z"
+        "date": "2026-12-23T02:41:59.492Z"
       },
-      "occurrences": 3,
+      "occurrences": 4,
       "severity_history": [
         {
           "date": "2026-09-17T19:54:53.368Z",
@@ -1403,6 +1453,11 @@
         {
           "date": "2026-11-19T23:34:04.614Z",
           "commit": "92b87fef5abd2e1242a68dd5cdc298e17585aad6",
+          "severity": "medium"
+        },
+        {
+          "date": "2026-12-23T02:41:59.492Z",
+          "commit": "eb810cf81c18867228004c24e5d7918e4c1380a0",
           "severity": "medium"
         }
       ],
@@ -1428,11 +1483,11 @@
         "date": "2026-09-17T19:54:53.368Z"
       },
       "last_seen": {
-        "commit": "92b87fef5abd2e1242a68dd5cdc298e17585aad6",
+        "commit": "eb810cf81c18867228004c24e5d7918e4c1380a0",
         "branch": "main",
-        "date": "2026-11-19T23:34:04.614Z"
+        "date": "2026-12-23T02:41:59.492Z"
       },
-      "occurrences": 3,
+      "occurrences": 4,
       "severity_history": [
         {
           "date": "2026-09-17T19:54:53.368Z",
@@ -1447,6 +1502,11 @@
         {
           "date": "2026-11-19T23:34:04.614Z",
           "commit": "92b87fef5abd2e1242a68dd5cdc298e17585aad6",
+          "severity": "medium"
+        },
+        {
+          "date": "2026-12-23T02:41:59.492Z",
+          "commit": "eb810cf81c18867228004c24e5d7918e4c1380a0",
           "severity": "medium"
         }
       ],
@@ -1472,11 +1532,11 @@
         "date": "2026-09-17T19:54:53.368Z"
       },
       "last_seen": {
-        "commit": "92b87fef5abd2e1242a68dd5cdc298e17585aad6",
+        "commit": "eb810cf81c18867228004c24e5d7918e4c1380a0",
         "branch": "main",
-        "date": "2026-11-19T23:34:04.614Z"
+        "date": "2026-12-23T02:41:59.492Z"
       },
-      "occurrences": 3,
+      "occurrences": 4,
       "severity_history": [
         {
           "date": "2026-09-17T19:54:53.368Z",
@@ -1491,6 +1551,11 @@
         {
           "date": "2026-11-19T23:34:04.614Z",
           "commit": "92b87fef5abd2e1242a68dd5cdc298e17585aad6",
+          "severity": "low"
+        },
+        {
+          "date": "2026-12-23T02:41:59.492Z",
+          "commit": "eb810cf81c18867228004c24e5d7918e4c1380a0",
           "severity": "low"
         }
       ],
@@ -1516,11 +1581,11 @@
         "date": "2026-09-18T13:03:39.167Z"
       },
       "last_seen": {
-        "commit": "92b87fef5abd2e1242a68dd5cdc298e17585aad6",
+        "commit": "eb810cf81c18867228004c24e5d7918e4c1380a0",
         "branch": "main",
-        "date": "2026-11-19T23:34:04.614Z"
+        "date": "2026-12-23T02:41:59.492Z"
       },
-      "occurrences": 2,
+      "occurrences": 3,
       "severity_history": [
         {
           "date": "2026-09-18T13:03:39.167Z",
@@ -1531,9 +1596,14 @@
           "date": "2026-11-19T23:34:04.614Z",
           "commit": "92b87fef5abd2e1242a68dd5cdc298e17585aad6",
           "severity": "medium"
+        },
+        {
+          "date": "2026-12-23T02:41:59.492Z",
+          "commit": "eb810cf81c18867228004c24e5d7918e4c1380a0",
+          "severity": "medium"
         }
       ],
-      "description": "BudgetEngine#summary usa 0.0 para 'sem base de cálculo' em pct_used, divergindo da convenção nil já adotada em outros dois calculators financeiros para a mesma situação de denominador inválido; a validação do model impede amount_limit <= 0 no fluxo normal, mas dado legado ou edição direta na base ainda produziria um card de orçamento mostrando '0% usado' em vez de sinalizar ausência de limite.",
+      "description": "BudgetEngine#summary usa 0.0 para 'sem base de cálculo' em pct_used, enquanto outros dois calculators financeiros já adotaram nil para o mesmo caso; dado legado ou edição direta na base ainda produziria um card de orçamento mostrando '0% usado' em vez de sinalizar ausência de limite.",
       "recommendation": "Alinhar BudgetEngine#summary à convenção nil já usada por PortfolioService e ReimbursementCoverageCalculator, e ajustar orcamento.vue/UiBudgetCategoryCard para tratar pct_used nulo como estado distinto de 0%.",
       "impact": 3,
       "frequency": 1,
@@ -1555,25 +1625,30 @@
         "date": "2026-11-19T23:34:04.614Z"
       },
       "last_seen": {
-        "commit": "92b87fef5abd2e1242a68dd5cdc298e17585aad6",
+        "commit": "eb810cf81c18867228004c24e5d7918e4c1380a0",
         "branch": "main",
-        "date": "2026-11-19T23:34:04.614Z"
+        "date": "2026-12-23T02:41:59.492Z"
       },
-      "occurrences": 1,
+      "occurrences": 2,
       "severity_history": [
         {
           "date": "2026-11-19T23:34:04.614Z",
           "commit": "92b87fef5abd2e1242a68dd5cdc298e17585aad6",
           "severity": "critical"
+        },
+        {
+          "date": "2026-12-23T02:41:59.492Z",
+          "commit": "eb810cf81c18867228004c24e5d7918e4c1380a0",
+          "severity": "critical"
         }
       ],
-      "description": "Quando o total do mês é zero ou negativo (ex.: um estorno grande superando os débitos de outras naturezas), NaturezaSplitCalculator zera o pct de TODAS as naturezas mesmo que uma delas tenha gasto real diferente de zero, repetindo sem correção a mesma classe de bug que FIN-007 já corrigiu em PortfolioService#allocation.",
-      "recommendation": "Usar nil (em vez de 0.0) quando total não é positivo, igual à convenção já adotada em PortfolioService#allocation e ReimbursementCoverageCalculator#call, e ajustar o consumidor no front para tratar ausência de base como estado distinto de 0%.",
+      "description": "NaturezaSplitCalculator repete, sem correção, a mesma classe de bug que FIN-007 já corrigiu em PortfolioService#allocation: usa 0.0 em vez de nil quando a base da proporção não é positiva, apagando sinal real de gasto do gráfico do dashboard sempre que um estorno grande zera ou inverte o total do mês.",
+      "recommendation": "Usar nil em vez de 0.0 em NaturezaSplitCalculator#by_natureza quando `total` não é positivo, alinhando com a convenção já adotada por PortfolioService#allocation e ReimbursementCoverageCalculator#call, e ajustar o consumidor do front para tratar ausência de base como estado distinto de 0%.",
       "impact": 6,
       "frequency": 3,
       "reach": 5,
       "effort": 3,
-      "priority_score": 18,
+      "priority_score": 30,
       "adr_candidate": false
     },
     {
@@ -1589,15 +1664,20 @@
         "date": "2026-11-19T23:34:04.614Z"
       },
       "last_seen": {
-        "commit": "92b87fef5abd2e1242a68dd5cdc298e17585aad6",
+        "commit": "eb810cf81c18867228004c24e5d7918e4c1380a0",
         "branch": "main",
-        "date": "2026-11-19T23:34:04.614Z"
+        "date": "2026-12-23T02:41:59.492Z"
       },
-      "occurrences": 1,
+      "occurrences": 2,
       "severity_history": [
         {
           "date": "2026-11-19T23:34:04.614Z",
           "commit": "92b87fef5abd2e1242a68dd5cdc298e17585aad6",
+          "severity": "medium"
+        },
+        {
+          "date": "2026-12-23T02:41:59.492Z",
+          "commit": "eb810cf81c18867228004c24e5d7918e4c1380a0",
           "severity": "medium"
         }
       ],
@@ -1607,7 +1687,7 @@
       "frequency": 2,
       "reach": 4,
       "effort": 2,
-      "priority_score": 9.6,
+      "priority_score": 16,
       "adr_candidate": false
     },
     {
@@ -1623,26 +1703,235 @@
         "date": "2026-11-19T23:34:04.614Z"
       },
       "last_seen": {
-        "commit": "92b87fef5abd2e1242a68dd5cdc298e17585aad6",
+        "commit": "eb810cf81c18867228004c24e5d7918e4c1380a0",
         "branch": "main",
-        "date": "2026-11-19T23:34:04.614Z"
+        "date": "2026-12-23T02:41:59.492Z"
       },
-      "occurrences": 1,
+      "occurrences": 2,
       "severity_history": [
         {
           "date": "2026-11-19T23:34:04.614Z",
           "commit": "92b87fef5abd2e1242a68dd5cdc298e17585aad6",
           "severity": "medium"
+        },
+        {
+          "date": "2026-12-23T02:41:59.492Z",
+          "commit": "eb810cf81c18867228004c24e5d7918e4c1380a0",
+          "severity": "medium"
         }
       ],
-      "description": "A assinatura de NetWorthSnapshotService promete 'patrimônio em at', mas a implementação sempre calcula com saldos/posições de hoje; o risco é documentado pelo próprio autor e não é acionado pelo único agendamento existente, mas uma chamada futura com data passada sobrescreveria silenciosamente um snapshot histórico com dados atuais.",
+      "description": "A assinatura de NetWorthSnapshotService promete 'patrimônio em at', mas a implementação sempre calcula com saldos/posições de hoje; uma chamada futura com data passada sobrescreveria silenciosamente um snapshot histórico com dados atuais, sem erro nem aviso.",
       "recommendation": "Remover o parâmetro at: de #call até que #compute aceite de fato filtrar por data histórica, ou adicionar guarda/teste que rejeite at: != hoje enquanto a limitação existir.",
       "impact": 6,
       "frequency": 1,
       "reach": 3,
       "effort": 3,
-      "priority_score": 3.6,
+      "priority_score": 6,
       "adr_candidate": true
+    },
+    {
+      "id": "SEC-007",
+      "category": "security",
+      "natural_key": "rails-log-unfiltered-financial-pii-params",
+      "status": "open",
+      "component": null,
+      "adr": null,
+      "first_seen": {
+        "commit": "eb810cf81c18867228004c24e5d7918e4c1380a0",
+        "branch": "main",
+        "date": "2026-12-23T02:41:59.492Z"
+      },
+      "last_seen": {
+        "commit": "eb810cf81c18867228004c24e5d7918e4c1380a0",
+        "branch": "main",
+        "date": "2026-12-23T02:41:59.492Z"
+      },
+      "occurrences": 1,
+      "severity_history": [
+        {
+          "date": "2026-12-23T02:41:59.492Z",
+          "commit": "eb810cf81c18867228004c24e5d7918e4c1380a0",
+          "severity": "medium"
+        }
+      ],
+      "description": "Valor e descrição de lançamentos financeiros e o CPF mascarado do titular não estão na lista de filter_parameters e saem em texto claro no log de cada requisição em produção (stdout do Render).",
+      "recommendation": "Adicionar :amount, :description e :own_cpf_mask a filter_parameters em config/initializers/filter_parameter_logging.rb.",
+      "impact": 5,
+      "frequency": 9,
+      "reach": 10,
+      "effort": 1,
+      "priority_score": 450,
+      "adr_candidate": false
+    },
+    {
+      "id": "ARCH-016",
+      "category": "architecture",
+      "natural_key": "auth-global-middleware-untested",
+      "status": "open",
+      "component": null,
+      "adr": null,
+      "first_seen": {
+        "commit": "eb810cf81c18867228004c24e5d7918e4c1380a0",
+        "branch": "main",
+        "date": "2026-12-23T02:41:59.492Z"
+      },
+      "last_seen": {
+        "commit": "eb810cf81c18867228004c24e5d7918e4c1380a0",
+        "branch": "main",
+        "date": "2026-12-23T02:41:59.492Z"
+      },
+      "occurrences": 1,
+      "severity_history": [
+        {
+          "date": "2026-12-23T02:41:59.492Z",
+          "commit": "eb810cf81c18867228004c24e5d7918e4c1380a0",
+          "severity": "high"
+        }
+      ],
+      "description": "O middleware global de autenticação da SPA — que decide se uma rota é pública, dispara o refresh de token e redireciona para /login ou /dashboard — não tem nenhum teste direto; a suíte atual só o atravessa incidentalmente, e com o refresh forçado a falhar de propósito, nunca afirmando seu comportamento real. apps/klipper-web/plugins/auth.ts (hidratação de sessão no boot) tem a mesma lacuna, em menor grau.",
+      "recommendation": "Adicionar middleware/__tests__/auth.global.test.ts cobrindo: rota pública sem token não dispara refresh; rota protegida sem token tenta refresh e, em sucesso, segue a navegação; em falha, chama navigateTo('/login'); usuário com token acessando /login é redirecionado para /dashboard.",
+      "impact": 8,
+      "frequency": 9,
+      "reach": 10,
+      "effort": 2,
+      "priority_score": 360,
+      "adr_candidate": false
+    },
+    {
+      "id": "ARCH-017",
+      "category": "architecture",
+      "natural_key": "csp-nonce-middleware-untested",
+      "status": "open",
+      "component": null,
+      "adr": null,
+      "first_seen": {
+        "commit": "eb810cf81c18867228004c24e5d7918e4c1380a0",
+        "branch": "main",
+        "date": "2026-12-23T02:41:59.492Z"
+      },
+      "last_seen": {
+        "commit": "eb810cf81c18867228004c24e5d7918e4c1380a0",
+        "branch": "main",
+        "date": "2026-12-23T02:41:59.492Z"
+      },
+      "occurrences": 1,
+      "severity_history": [
+        {
+          "date": "2026-12-23T02:41:59.492Z",
+          "commit": "eb810cf81c18867228004c24e5d7918e4c1380a0",
+          "severity": "medium"
+        }
+      ],
+      "description": "A geração da política de Content-Security-Policy e a injeção de nonce via regex no HTML renderizado não têm nenhuma cobertura de teste; uma regressão no regex de injeção ou na lógica de connect-src por ambiente passaria despercebida até produção.",
+      "recommendation": "Adicionar testes unitários para csp.ts (connect-src correto para apiBase same-origin vs. cross-origin, isDev vs. produção) e para csp-nonce.ts (o regex injeta nonce em <script> inline sem src e não injeta em <script type=\"application/json\">), chamando os handlers diretamente com um event mock.",
+      "impact": 5,
+      "frequency": 5,
+      "reach": 10,
+      "effort": 3,
+      "priority_score": 83.33,
+      "adr_candidate": false
+    },
+    {
+      "id": "SEC-008",
+      "category": "security",
+      "natural_key": "sensitive-account-actions-unthrottled",
+      "status": "open",
+      "component": null,
+      "adr": null,
+      "first_seen": {
+        "commit": "eb810cf81c18867228004c24e5d7918e4c1380a0",
+        "branch": "main",
+        "date": "2026-12-23T02:41:59.492Z"
+      },
+      "last_seen": {
+        "commit": "eb810cf81c18867228004c24e5d7918e4c1380a0",
+        "branch": "main",
+        "date": "2026-12-23T02:41:59.492Z"
+      },
+      "occurrences": 1,
+      "severity_history": [
+        {
+          "date": "2026-12-23T02:41:59.492Z",
+          "commit": "eb810cf81c18867228004c24e5d7918e4c1380a0",
+          "severity": "medium"
+        }
+      ],
+      "description": "Trocar e-mail, trocar senha e excluir a conta exigem apenas current_password sem qualquer limite de tentativas, ao contrário de sign_in/sign_up/password_resets.",
+      "recommendation": "Adicionar regra(s) de throttle em rack_attack.rb para POST /api/v1/users/password, PATCH /api/v1/users/me e DELETE /api/v1/users/me, chaveada por user_id (extraído do JWT decodificado) já que são rotas autenticadas.",
+      "impact": 6,
+      "frequency": 4,
+      "reach": 6,
+      "effort": 2,
+      "priority_score": 72,
+      "adr_candidate": false
+    },
+    {
+      "id": "SEC-009",
+      "category": "security",
+      "natural_key": "auth-refresh-endpoint-unthrottled",
+      "status": "open",
+      "component": null,
+      "adr": null,
+      "first_seen": {
+        "commit": "eb810cf81c18867228004c24e5d7918e4c1380a0",
+        "branch": "main",
+        "date": "2026-12-23T02:41:59.492Z"
+      },
+      "last_seen": {
+        "commit": "eb810cf81c18867228004c24e5d7918e4c1380a0",
+        "branch": "main",
+        "date": "2026-12-23T02:41:59.492Z"
+      },
+      "occurrences": 1,
+      "severity_history": [
+        {
+          "date": "2026-12-23T02:41:59.492Z",
+          "commit": "eb810cf81c18867228004c24e5d7918e4c1380a0",
+          "severity": "low"
+        }
+      ],
+      "description": "POST /api/v1/auth/refresh não tem nenhum rate limiting, ao contrário das demais rotas públicas de autenticação.",
+      "recommendation": "Incluir /api/v1/auth/refresh na lista de paths do throttle \"auth/ip\" em rack_attack.rb.",
+      "impact": 3,
+      "frequency": 3,
+      "reach": 5,
+      "effort": 1,
+      "priority_score": 45,
+      "adr_candidate": false
+    },
+    {
+      "id": "ARCH-018",
+      "category": "architecture",
+      "natural_key": "orphaned-composables-charttokens-countup",
+      "status": "open",
+      "component": null,
+      "adr": null,
+      "first_seen": {
+        "commit": "eb810cf81c18867228004c24e5d7918e4c1380a0",
+        "branch": "main",
+        "date": "2026-12-23T02:41:59.492Z"
+      },
+      "last_seen": {
+        "commit": "eb810cf81c18867228004c24e5d7918e4c1380a0",
+        "branch": "main",
+        "date": "2026-12-23T02:41:59.492Z"
+      },
+      "occurrences": 1,
+      "severity_history": [
+        {
+          "date": "2026-12-23T02:41:59.492Z",
+          "commit": "eb810cf81c18867228004c24e5d7918e4c1380a0",
+          "severity": "low"
+        }
+      ],
+      "description": "useCountUp e useChartTokens são composables completos, com lógica própria não trivial, que não são chamados em nenhum lugar do app — código morto sem nenhum consumidor.",
+      "recommendation": "Remover os dois composables se não há plano de uso imediato, ou, se o plano existir (ex: migrar gráficos para React islands, como o comentário de useChartTokens.ts sugere), registrar essa intenção no próprio arquivo ou no ROADMAP para não ficar indistinguível de código morto esquecido.",
+      "impact": 2,
+      "frequency": 2,
+      "reach": 2,
+      "effort": 1,
+      "priority_score": 8,
+      "adr_candidate": false
     }
   ]
 }
