@@ -107,7 +107,7 @@ const error = ref<string | null>(null)
 function validate(): string | null {
   if (!instituicao.value.trim()) return 'Informe o nome da instituição'
   if (!identificador.value.trim()) return 'Informe um identificador para a conta'
-  if (saldoInicial.value && !Number.isFinite(Number(saldoInicial.value.replace('.', '').replace(',', '.')))) return 'Informe um saldo inicial válido'
+  if (saldoInicial.value && parseBRLAmount(saldoInicial.value) === null) return 'Informe um saldo inicial válido'
   return null
 }
 
@@ -124,7 +124,7 @@ async function submit() {
       institution: instituicao.value.trim(),
       account_type: ACCOUNT_TYPE_MAP[tipo.value] ?? 'checking',
       currency: 'BRL',
-      opening_balance: saldoInicial.value ? saldoInicial.value.replace('.', '').replace(',', '.') : '0',
+      opening_balance: saldoInicial.value ? parseBRLAmount(saldoInicial.value)!.toFixed(2) : '0',
       opening_balance_on: todayISO(),
     })
     instituicao.value = ''
