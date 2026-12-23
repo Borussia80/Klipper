@@ -48,7 +48,7 @@ Uma demanda por PR, conforme [processo](CLAUDE-process.md). Antes de implementar
 | PERF-12 | EXPLAIN e volume realista antes de criar índices. |
 | PERF-14 | Baseline de produção, sem dados financeiros identificáveis. |
 
-**Segurança das dependências:** a CI de `main` ficou vermelha por avisos novos em `pdf-reader` (2.16.0) e `domutils` (3.2.2). A correção está no [#278](https://github.com/Borussia80/Klipper/pull/278), com precedência sobre a ordem 3, e fecha com merge e CI da main.
+**Segurança das dependências:** a CI de `main` ficou vermelha por avisos novos em `pdf-reader` (2.16.0) e `domutils` (3.2.2). A correção está no [#278](https://github.com/Borussia80/Klipper/pull/278), com precedência sobre a ordem 3, e fecha com merge e CI da main. O `overrides` de `domutils` nos dois frontends é temporário: remover quando a árvore do Nuxt resolver `domutils` 4.1.0 ou superior sem ele, com auditoria e build verdes.
 
 A atualização de dependências [#260](https://github.com/Borussia80/Klipper/pull/260) substituiu #209 (`ipx` 4.1.0); não é um dos 30 itens. Evidência informada para #271: 602 testes Vitest, RSpec e CI obrigatória verdes; deploy frontend Vercel e backend Render. A CI de aplicação não valida automaticamente a geração dos relatórios de auditoria.
 
