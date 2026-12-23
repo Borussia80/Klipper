@@ -1,0 +1,17 @@
+{
+  "numTotalTests": 20,
+  "numPassedTests": 18,
+  "numFailedTests": 2,
+  "numPendingTests": 0,
+  "success": false,
+  "failed": [
+    {
+      "file": "vite/composables/__tests__/useApi.test.ts",
+      "test": "useApi rajada de 401 dez chamadas com 401 simultâneo fazem um refresh só e todas são repetidas"
+    },
+    {
+      "file": "vite/composables/__tests__/useApi.test.ts",
+      "test": "useApi rajada de 401 com o refresh recusado, encerra a sessão uma vez só"
+    }
+  ]
+}

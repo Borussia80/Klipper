@@ -1,0 +1,1106 @@
+[
+  {
+    "path": ".dockerignore",
+    "sha": "2d64b7cff46f079636d7ba4420234cbc5ed013a4",
+    "size": 48,
+    "mode": "100644"
+  },
+  {
+    "path": ".gitignore",
+    "sha": "f9500d7789dc647ad6ee610c0e1b5f2b10bfd658",
+    "size": 64,
+    "mode": "100644"
+  },
+  {
+    "path": ".nuxtrc",
+    "sha": "15c8165f6776a064dce2f561fddacce0296b91c5",
+    "size": 31,
+    "mode": "100644"
+  },
+  {
+    "path": ".prettierrc.json",
+    "sha": "269ed44a088e76469ae5c4447f9d532b84330edf",
+    "size": 126,
+    "mode": "100644"
+  },
+  {
+    "path": "Dockerfile",
+    "sha": "1ec89aeaba6a62c6abec881b77a7fb93faf4f83a",
+    "size": 1160,
+    "mode": "100644"
+  },
+  {
+    "path": "app.vue",
+    "sha": "1268ad8a01a157311f5172dc4517c650b0e54169",
+    "size": 653,
+    "mode": "100644"
+  },
+  {
+    "path": "assets/css/__tests__/tokens.test.ts",
+    "sha": "8901a2eac1bc7b0a8e84f835c2d07e47be13c2bb",
+    "size": 4096,
+    "mode": "100644"
+  },
+  {
+    "path": "assets/css/main.css",
+    "sha": "742321a82fd9074e78c7f910ff80758b684c3df1",
+    "size": 10125,
+    "mode": "100644"
+  },
+  {
+    "path": "assets/css/tokens.css",
+    "sha": "41f9d6b83a79625fcb6d4757f2280a0b1f0e7c74",
+    "size": 2689,
+    "mode": "100644"
+  },
+  {
+    "path": "components/charts/FluxoMensal.vue",
+    "sha": "6ef66b45f838fc77e335524774a0c352d3a7de1e",
+    "size": 3771,
+    "mode": "100644"
+  },
+  {
+    "path": "components/charts/PatrimonioTimeline.vue",
+    "sha": "02e9006d7beedbbdf3dc41d0bbc4bb09250b0f12",
+    "size": 9311,
+    "mode": "100644"
+  },
+  {
+    "path": "components/charts/__tests__/FluxoMensal.test.ts",
+    "sha": "2b3404d3c005ae20f19ce3d079dbda662fe37f67",
+    "size": 4001,
+    "mode": "100644"
+  },
+  {
+    "path": "components/charts/__tests__/PatrimonioTimeline.test.ts",
+    "sha": "dba04bfb11b4a1da95bbcc0544bab44ab82a3731",
+    "size": 6388,
+    "mode": "100644"
+  },
+  {
+    "path": "components/layout/AppSidebar.vue",
+    "sha": "32890260bc7fe7027e52f7899853e801ebdad27f",
+    "size": 10837,
+    "mode": "100644"
+  },
+  {
+    "path": "components/layout/AppTopbar.vue",
+    "sha": "c030b4a07196e866f1e49cad70b1d32b05c65971",
+    "size": 4593,
+    "mode": "100644"
+  },
+  {
+    "path": "components/layout/MobileNav.vue",
+    "sha": "386d12e2362dfb326813d1abe98104c92442e572",
+    "size": 8698,
+    "mode": "100644"
+  },
+  {
+    "path": "components/layout/OfflineScreen.vue",
+    "sha": "d6b1b51e2264cbb66e358940e414ee6aa43fa886",
+    "size": 1217,
+    "mode": "100644"
+  },
+  {
+    "path": "components/layout/ServerWakingNotice.vue",
+    "sha": "2f8579e798a1e68c6cb2f91aee6752d7d41dc145",
+    "size": 1466,
+    "mode": "100644"
+  },
+  {
+    "path": "components/layout/__tests__/AppSidebar.test.ts",
+    "sha": "d2fe9c6183d418b25bbd0f63d0bd6e8841f7d22e",
+    "size": 2832,
+    "mode": "100644"
+  },
+  {
+    "path": "components/layout/__tests__/AppTopbar.test.ts",
+    "sha": "3d0be12900170821c4c8fe4213e17c8a8d578fb8",
+    "size": 942,
+    "mode": "100644"
+  },
+  {
+    "path": "components/layout/__tests__/MobileNav.test.ts",
+    "sha": "92080460fa2133f53e16a99d483884008ef5c963",
+    "size": 3725,
+    "mode": "100644"
+  },
+  {
+    "path": "components/layout/__tests__/ServerWakingNotice.test.ts",
+    "sha": "476a5655e1f8fa12bc280baadc1404e9b64d1380",
+    "size": 1273,
+    "mode": "100644"
+  },
+  {
+    "path": "components/ui/AppIcon.vue",
+    "sha": "38f65f969fda01128e19eadb8784a0caddc42d4b",
+    "size": 2589,
+    "mode": "100644"
+  },
+  {
+    "path": "components/ui/BankIcon.vue",
+    "sha": "2d418fa8d6a7ce0f88988ffa154cb7c4a38e2d2e",
+    "size": 1993,
+    "mode": "100644"
+  },
+  {
+    "path": "components/ui/BarraMesDecorrido.vue",
+    "sha": "03c377a31090a5004e5e001a8668f1aeb7823d17",
+    "size": 1908,
+    "mode": "100644"
+  },
+  {
+    "path": "components/ui/BaseModal.vue",
+    "sha": "52888a366b52eff237a53b1035aa8616803cb92d",
+    "size": 4838,
+    "mode": "100644"
+  },
+  {
+    "path": "components/ui/BudgetCategoryCard.vue",
+    "sha": "969b384f8da0915ef792611c99f547fec7327622",
+    "size": 5010,
+    "mode": "100644"
+  },
+  {
+    "path": "components/ui/CommandPalette.vue",
+    "sha": "f07bbc88b91ec34fb0a7a12508ae7f3ab053c41c",
+    "size": 11667,
+    "mode": "100644"
+  },
+  {
+    "path": "components/ui/DataHealthBanner.vue",
+    "sha": "f294703ae0bfba1f05e414ecc06a907caf4f7257",
+    "size": 4952,
+    "mode": "100644"
+  },
+  {
+    "path": "components/ui/DebtAlarmBanner.vue",
+    "sha": "b1900fb0fc9a1d77af67f7ac937995b72d02e7bc",
+    "size": 2089,
+    "mode": "100644"
+  },
+  {
+    "path": "components/ui/DebtRankingCard.vue",
+    "sha": "5c9485330b6ca9b9454480b84356713bd7859e10",
+    "size": 2911,
+    "mode": "100644"
+  },
+  {
+    "path": "components/ui/EmptyState.vue",
+    "sha": "a58d23206e23ed4365808f3a72dcfce07d5343df",
+    "size": 1165,
+    "mode": "100644"
+  },
+  {
+    "path": "components/ui/FirstSteps.vue",
+    "sha": "45617770688a8b1e554622e553fe11c5095d2358",
+    "size": 5168,
+    "mode": "100644"
+  },
+  {
+    "path": "components/ui/InstrumentReadout.vue",
+    "sha": "4764abcd5847271db5d3f3d141ca895432111a0c",
+    "size": 4279,
+    "mode": "100644"
+  },
+  {
+    "path": "components/ui/KpiCard.vue",
+    "sha": "a35501449081267e2bc3cae2c9874bd5637fcb17",
+    "size": 2114,
+    "mode": "100644"
+  },
+  {
+    "path": "components/ui/MemberCard.vue",
+    "sha": "06408ca814c1fcb9892a161ee422a854385ec02d",
+    "size": 1905,
+    "mode": "100644"
+  },
+  {
+    "path": "components/ui/ModalConfirmDelete.vue",
+    "sha": "4ba2bb5327cf445315119bc28f20f44aeb417672",
+    "size": 3284,
+    "mode": "100644"
+  },
+  {
+    "path": "components/ui/ModalEditarCartao.vue",
+    "sha": "c4bc28122c9c551efe677b5312783b5cc6564f7c",
+    "size": 4021,
+    "mode": "100644"
+  },
+  {
+    "path": "components/ui/ModalEditarConta.vue",
+    "sha": "b5d9d8a626afd5c40c9ba818a182437c70ea8716",
+    "size": 3577,
+    "mode": "100644"
+  },
+  {
+    "path": "components/ui/ModalEditarLancamento.vue",
+    "sha": "caf5b3031972f27955337ebf701f57ca4c7b98dc",
+    "size": 10025,
+    "mode": "100644"
+  },
+  {
+    "path": "components/ui/ModalEditarMembro.vue",
+    "sha": "5fcfd47686deb2d5bb9e6c1c19b1283a55515001",
+    "size": 1653,
+    "mode": "100644"
+  },
+  {
+    "path": "components/ui/ModalEditarReembolso.vue",
+    "sha": "7d851118f9f577ad03513cc9fb109aed20d03965",
+    "size": 2567,
+    "mode": "100644"
+  },
+  {
+    "path": "components/ui/ModalMount.vue",
+    "sha": "b796b5099f245082bb9d0a24425dfa1ebd5ab34d",
+    "size": 3063,
+    "mode": "100644"
+  },
+  {
+    "path": "components/ui/ModalNovaCategoria.vue",
+    "sha": "fad90aded075ea28b61cd004a07cd790c5e1005d",
+    "size": 7807,
+    "mode": "100644"
+  },
+  {
+    "path": "components/ui/ModalNovaConta.vue",
+    "sha": "f1c93abfa7497b7e8c94269671321f5bfc3cc910",
+    "size": 4660,
+    "mode": "100644"
+  },
+  {
+    "path": "components/ui/ModalNovoAporte.vue",
+    "sha": "2d67fbf49646238714973b325e0554104861e3d2",
+    "size": 4859,
+    "mode": "100644"
+  },
+  {
+    "path": "components/ui/ModalNovoLancamento.vue",
+    "sha": "534715ebe8b88e69c0cd8e89c9bdc5efd8624dbb",
+    "size": 11341,
+    "mode": "100644"
+  },
+  {
+    "path": "components/ui/ModalNovoMembro.vue",
+    "sha": "2ddac9ce2ff67ca41dc8c7e1986496b837fb2aaf",
+    "size": 2512,
+    "mode": "100644"
+  },
+  {
+    "path": "components/ui/PortfolioValueChip.vue",
+    "sha": "598f6a23e5c11d2b4194657860556bc2377c578b",
+    "size": 741,
+    "mode": "100644"
+  },
+  {
+    "path": "components/ui/ReimbursementCoverageCard.vue",
+    "sha": "914f556051ad98f5a77d7526211fcf1376b71e01",
+    "size": 1915,
+    "mode": "100644"
+  },
+  {
+    "path": "components/ui/SectionHeader.vue",
+    "sha": "830d00c1db2c17461fc422d9169c2c0579c8efbf",
+    "size": 428,
+    "mode": "100644"
+  },
+  {
+    "path": "components/ui/SkeletonCard.vue",
+    "sha": "632b9338a30692244389a7fc378c9eea2676e5f0",
+    "size": 747,
+    "mode": "100644"
+  },
+  {
+    "path": "components/ui/SkeletonLine.vue",
+    "sha": "2427a9e85eb8d34cba48c04e369e9839e23019d6",
+    "size": 753,
+    "mode": "100644"
+  },
+  {
+    "path": "components/ui/SkeletonTransactionList.vue",
+    "sha": "50b835468e6f4698e9caf9fa0aa31240a66e2075",
+    "size": 623,
+    "mode": "100644"
+  },
+  {
+    "path": "components/ui/ToastStack.vue",
+    "sha": "7c359aaaf01b75a4c17254a1016b34254ac7e4e3",
+    "size": 2741,
+    "mode": "100644"
+  },
+  {
+    "path": "components/ui/TransactionRow.vue",
+    "sha": "a5cd4b064e7db2b657af2c3ae3fd9a5dcb94095e",
+    "size": 1758,
+    "mode": "100644"
+  },
+  {
+    "path": "components/ui/__tests__/BarraMesDecorrido.test.ts",
+    "sha": "8be728d37087336d95cc65a3d2fa03e90a57d661",
+    "size": 3216,
+    "mode": "100644"
+  },
+  {
+    "path": "components/ui/__tests__/BaseModal.test.ts",
+    "sha": "9d935351e9e795dc3f607db54129c8de2221940f",
+    "size": 2213,
+    "mode": "100644"
+  },
+  {
+    "path": "components/ui/__tests__/CommandPalette.test.ts",
+    "sha": "845398f2879176cf255195c7a164de899abdc8e3",
+    "size": 4772,
+    "mode": "100644"
+  },
+  {
+    "path": "components/ui/__tests__/DataHealthBanner.test.ts",
+    "sha": "f2b444efe5f4afd36df043ccb737e56ab561beec",
+    "size": 5832,
+    "mode": "100644"
+  },
+  {
+    "path": "components/ui/__tests__/DebtAlarmBanner.test.ts",
+    "sha": "5aaf85767ce7045de650e121da8418110a4b77cb",
+    "size": 2410,
+    "mode": "100644"
+  },
+  {
+    "path": "components/ui/__tests__/DebtRankingCard.test.ts",
+    "sha": "04398e72ad1f940ad245de0d91fb72ca9d612f15",
+    "size": 4671,
+    "mode": "100644"
+  },
+  {
+    "path": "components/ui/__tests__/EmptyState.test.ts",
+    "sha": "73aa660920661edf804fd72248be57e02cd236de",
+    "size": 2024,
+    "mode": "100644"
+  },
+  {
+    "path": "components/ui/__tests__/FirstSteps.test.ts",
+    "sha": "353d3ccad5e0ce1b4e5dd8d1b1f4ba99da479572",
+    "size": 4287,
+    "mode": "100644"
+  },
+  {
+    "path": "components/ui/__tests__/InstrumentReadout.test.ts",
+    "sha": "309de23d78b03bea2040aff89b9fb4303df1700f",
+    "size": 6405,
+    "mode": "100644"
+  },
+  {
+    "path": "components/ui/__tests__/KpiCard.test.ts",
+    "sha": "5ef90f92d357b1a0834811f85ddcc24ff1b91ea5",
+    "size": 2105,
+    "mode": "100644"
+  },
+  {
+    "path": "components/ui/__tests__/MemberCard.test.ts",
+    "sha": "941ee0695a66b0f24c799a506917e55e20adff09",
+    "size": 2619,
+    "mode": "100644"
+  },
+  {
+    "path": "components/ui/__tests__/ModalConfirmDelete.test.ts",
+    "sha": "81768f0fd401a9c416c50d0a45db30282e0f4a76",
+    "size": 2289,
+    "mode": "100644"
+  },
+  {
+    "path": "components/ui/__tests__/ModalEditarCartao.test.ts",
+    "sha": "d34a041716057c8976972fd7a7c6bfc7b5351ffb",
+    "size": 4377,
+    "mode": "100644"
+  },
+  {
+    "path": "components/ui/__tests__/ModalEditarConta.test.ts",
+    "sha": "ada5576b872cbbe0f0bc0b073e94ad2bfa8c841c",
+    "size": 3959,
+    "mode": "100644"
+  },
+  {
+    "path": "components/ui/__tests__/ModalEditarLancamento.test.ts",
+    "sha": "24072ffcdde0032f7b0a0670e478bb4655bd80d3",
+    "size": 8790,
+    "mode": "100644"
+  },
+  {
+    "path": "components/ui/__tests__/ModalEditarMembro.test.ts",
+    "sha": "b14b86a40df6d40beabdc8aa7cc8434940ee9e76",
+    "size": 1406,
+    "mode": "100644"
+  },
+  {
+    "path": "components/ui/__tests__/ModalNovaCategoria.test.ts",
+    "sha": "1ef63b2bb42c4000e2e0001af9c3478a3ac0a01e",
+    "size": 4392,
+    "mode": "100644"
+  },
+  {
+    "path": "components/ui/__tests__/ModalNovaConta.test.ts",
+    "sha": "37944c22064a095e27fef8e935e6d94fb5da4896",
+    "size": 3619,
+    "mode": "100644"
+  },
+  {
+    "path": "components/ui/__tests__/ModalNovoAporte.test.ts",
+    "sha": "9da04b3e783e901f90f8e78bb72755ff0dd99e17",
+    "size": 4441,
+    "mode": "100644"
+  },
+  {
+    "path": "components/ui/__tests__/ModalNovoLancamento.test.ts",
+    "sha": "b59d78b4185cc01e5b4e1af00ec3d24790f92bb3",
+    "size": 6479,
+    "mode": "100644"
+  },
+  {
+    "path": "components/ui/__tests__/ModalStress.test.ts",
+    "sha": "2446a85b009feef957530902148aae1b2ea1a025",
+    "size": 5693,
+    "mode": "100644"
+  },
+  {
+    "path": "components/ui/__tests__/PortfolioValueChip.test.ts",
+    "sha": "f0af3f89903fc88a30ca58a81631d7b9d776619d",
+    "size": 1438,
+    "mode": "100644"
+  },
+  {
+    "path": "components/ui/__tests__/ToastStack.test.ts",
+    "sha": "c3dcf576d7fcef10c18aeb3a2ad9ae4e7e47527c",
+    "size": 1200,
+    "mode": "100644"
+  },
+  {
+    "path": "components/ui/__tests__/modals.test.ts",
+    "sha": "8d7872b1a5bda93164e2dcbc82a1970f3c39f0a5",
+    "size": 929,
+    "mode": "100644"
+  },
+  {
+    "path": "composables/__tests__/useAccounts.test.ts",
+    "sha": "a305276e66348bf17f0a7604d5abaaafb12ef011",
+    "size": 10922,
+    "mode": "100644"
+  },
+  {
+    "path": "composables/__tests__/useAccountsKpis.test.ts",
+    "sha": "2c48690b9904571e65466fe3167433843fe4ee5b",
+    "size": 2657,
+    "mode": "100644"
+  },
+  {
+    "path": "composables/__tests__/useApi.test.ts",
+    "sha": "02be3d9e2e8c9d5f048280d5357b0de4e8da1ac7",
+    "size": 11159,
+    "mode": "100644"
+  },
+  {
+    "path": "composables/__tests__/useAuth.test.ts",
+    "sha": "9c297d4ed9d1b1d1ddd9a7536cac00ce1fc32541",
+    "size": 6485,
+    "mode": "100644"
+  },
+  {
+    "path": "composables/__tests__/useBudgetKpis.test.ts",
+    "sha": "66840ea33227789ab4b6ce7ea5afcf9d0950a804",
+    "size": 1013,
+    "mode": "100644"
+  },
+  {
+    "path": "composables/__tests__/useBudgets.test.ts",
+    "sha": "1bbf44f271f5746af31dd75f6b35d58d2a6ddea7",
+    "size": 10893,
+    "mode": "100644"
+  },
+  {
+    "path": "composables/__tests__/useCategories.test.ts",
+    "sha": "d1e8f8f733f6661f0eeaaf424edb9aba20584e31",
+    "size": 5305,
+    "mode": "100644"
+  },
+  {
+    "path": "composables/__tests__/useConnectionStatus.test.ts",
+    "sha": "c53a859975dcaf3f6d87bbdc608415b4e20d6466",
+    "size": 837,
+    "mode": "100644"
+  },
+  {
+    "path": "composables/__tests__/useDashboardKpis.test.ts",
+    "sha": "4bed0bf94f739b960b16e822304f87eed5823c4a",
+    "size": 5434,
+    "mode": "100644"
+  },
+  {
+    "path": "composables/__tests__/useFormatters.test.ts",
+    "sha": "7294a26d9072c625ca41b26cb7443f1428a38082",
+    "size": 11485,
+    "mode": "100644"
+  },
+  {
+    "path": "composables/__tests__/useImport.test.ts",
+    "sha": "e6a5cd95d30acbfc134c8cb89ee58cc9046de101",
+    "size": 8359,
+    "mode": "100644"
+  },
+  {
+    "path": "composables/__tests__/useInvestments.test.ts",
+    "sha": "c17da48bff8b542873d0854a6da0e59a9a30c6c0",
+    "size": 2547,
+    "mode": "100644"
+  },
+  {
+    "path": "composables/__tests__/useLancamentoForm.test.ts",
+    "sha": "ae10011dd31845cf528b03411269ccb395adda57",
+    "size": 7470,
+    "mode": "100644"
+  },
+  {
+    "path": "composables/__tests__/useMemberSpending.test.ts",
+    "sha": "e85e9e6f9e1a712a7442bbb50c890daa7d69863c",
+    "size": 3579,
+    "mode": "100644"
+  },
+  {
+    "path": "composables/__tests__/useMembers.test.ts",
+    "sha": "9cc7347f6d040461f0d5cdbe9dfcfe984e721145",
+    "size": 6819,
+    "mode": "100644"
+  },
+  {
+    "path": "composables/__tests__/useOnboarding.test.ts",
+    "sha": "929de9c606695d227a9d8017f8765a84b8a8b343",
+    "size": 3635,
+    "mode": "100644"
+  },
+  {
+    "path": "composables/__tests__/useReports.test.ts",
+    "sha": "ec3343f923a78c62b8b5f1c66937c4a363a03995",
+    "size": 21356,
+    "mode": "100644"
+  },
+  {
+    "path": "composables/__tests__/useServerWaking.test.ts",
+    "sha": "cbaee55838a80e5b6986fbc20b6a9902e192943c",
+    "size": 3689,
+    "mode": "100644"
+  },
+  {
+    "path": "composables/__tests__/useTransactions.test.ts",
+    "sha": "d207cc332b2da5316898699722bd30e27d5731a7",
+    "size": 22481,
+    "mode": "100644"
+  },
+  {
+    "path": "composables/__tests__/useTransfers.test.ts",
+    "sha": "01fb5877d86809ddfb28ebd04c5c029628fa21aa",
+    "size": 891,
+    "mode": "100644"
+  },
+  {
+    "path": "composables/useAccounts.ts",
+    "sha": "e84c0103b21219b1a79d022d368dd7ac058fbefa",
+    "size": 3067,
+    "mode": "100644"
+  },
+  {
+    "path": "composables/useAccountsKpis.ts",
+    "sha": "54b9e90880b05d0c84a759c37bb5da4b93b8ee31",
+    "size": 443,
+    "mode": "100644"
+  },
+  {
+    "path": "composables/useApi.ts",
+    "sha": "fe8e3ddef386cfbdb17da86eb7b140bec4690e05",
+    "size": 4561,
+    "mode": "100644"
+  },
+  {
+    "path": "composables/useAuth.ts",
+    "sha": "885bea175a0fd3d48047747c28904b235d62097a",
+    "size": 2117,
+    "mode": "100644"
+  },
+  {
+    "path": "composables/useBudgetKpis.ts",
+    "sha": "13a65644a4b78cfb08be73c71e7043710b1c29c6",
+    "size": 248,
+    "mode": "100644"
+  },
+  {
+    "path": "composables/useBudgets.ts",
+    "sha": "39080984cb1c2e7ac5b9da1df099230bfad02240",
+    "size": 3094,
+    "mode": "100644"
+  },
+  {
+    "path": "composables/useCategories.ts",
+    "sha": "56b0ad599dafae6293a66a7551722e43c6bc3bfa",
+    "size": 2276,
+    "mode": "100644"
+  },
+  {
+    "path": "composables/useChartTokens.ts",
+    "sha": "25ca803b4c0c2197d93d205aabe4a5ff4b55f92f",
+    "size": 1675,
+    "mode": "100644"
+  },
+  {
+    "path": "composables/useConnectionStatus.ts",
+    "sha": "b0297dbb8d74148589159186db659f4464a2191f",
+    "size": 645,
+    "mode": "100644"
+  },
+  {
+    "path": "composables/useCountUp.ts",
+    "sha": "dd776ee8866cba0e768d1b2125ad0e1471585217",
+    "size": 1157,
+    "mode": "100644"
+  },
+  {
+    "path": "composables/useDashboardKpis.ts",
+    "sha": "92a2ce70817b60c38510a96273c3d14b7340b5f6",
+    "size": 1727,
+    "mode": "100644"
+  },
+  {
+    "path": "composables/useFocusTrap.ts",
+    "sha": "2952698703ea16ed9142519108e66d67579c3514",
+    "size": 1140,
+    "mode": "100644"
+  },
+  {
+    "path": "composables/useFormatters.ts",
+    "sha": "91ed5837285b365ec53a32fdaba389c8c503c05f",
+    "size": 5361,
+    "mode": "100644"
+  },
+  {
+    "path": "composables/useImport.ts",
+    "sha": "9256bd0b377f37ac243ba2c8d4cd391f2c09f464",
+    "size": 3909,
+    "mode": "100644"
+  },
+  {
+    "path": "composables/useInvestments.ts",
+    "sha": "fcc8a328a4e18327506705c895eb29be87359b93",
+    "size": 2664,
+    "mode": "100644"
+  },
+  {
+    "path": "composables/useKeyboardShortcuts.ts",
+    "sha": "0e97d7792a237c0790e741a175a0263c01ee8c64",
+    "size": 1282,
+    "mode": "100644"
+  },
+  {
+    "path": "composables/useLancamentoForm.ts",
+    "sha": "bd9bbd7ec531833ebb2b7b8dc1d3434f80556e9a",
+    "size": 3858,
+    "mode": "100644"
+  },
+  {
+    "path": "composables/useMemberSpending.ts",
+    "sha": "c50f8108df2ea116e94ce521a43cfd40446fa37d",
+    "size": 744,
+    "mode": "100644"
+  },
+  {
+    "path": "composables/useMembers.ts",
+    "sha": "9ac399b83ec721c47a6cdc7af30ee7e52a3eea3c",
+    "size": 1830,
+    "mode": "100644"
+  },
+  {
+    "path": "composables/useModal.ts",
+    "sha": "993d635e6cf5ab169d29481acbdf4b02ebe9742d",
+    "size": 853,
+    "mode": "100644"
+  },
+  {
+    "path": "composables/useOnboarding.ts",
+    "sha": "663e21b1b199af9d1c1ca0ef5198c355598cd5f6",
+    "size": 1153,
+    "mode": "100644"
+  },
+  {
+    "path": "composables/useReports.ts",
+    "sha": "677bbcfcb456fd610989ea9529a9479b4a0f297a",
+    "size": 6936,
+    "mode": "100644"
+  },
+  {
+    "path": "composables/useServerWaking.ts",
+    "sha": "d9123870073101e72c29fe5998f062e34d6d59db",
+    "size": 997,
+    "mode": "100644"
+  },
+  {
+    "path": "composables/useToast.ts",
+    "sha": "af069ce31ad3dae35be00efa48aa0edb7edf20b1",
+    "size": 828,
+    "mode": "100644"
+  },
+  {
+    "path": "composables/useTransactions.ts",
+    "sha": "b6641311ee975710be71dc38e30a7a91ec82e286",
+    "size": 8181,
+    "mode": "100644"
+  },
+  {
+    "path": "composables/useTransfers.ts",
+    "sha": "10c33366c08a1969f0c213ad8d7e5023953c94d5",
+    "size": 562,
+    "mode": "100644"
+  },
+  {
+    "path": "config/__tests__/apiProxyHeaders.test.ts",
+    "sha": "e82377ba4cb2274b440f136ea7c4b432d629305f",
+    "size": 3321,
+    "mode": "100644"
+  },
+  {
+    "path": "config/__tests__/apiRouting.test.ts",
+    "sha": "31147ea62c0587fc59ebd3ea772ad8ce2542c02c",
+    "size": 2871,
+    "mode": "100644"
+  },
+  {
+    "path": "config/__tests__/pwaManifest.test.ts",
+    "sha": "1a556c4e9a39361ac3dd27b93505b9e292e8741f",
+    "size": 1399,
+    "mode": "100644"
+  },
+  {
+    "path": "config/apiRouting.ts",
+    "sha": "55b3e17423d164f63e8f2a832881925f236449a5",
+    "size": 1991,
+    "mode": "100644"
+  },
+  {
+    "path": "config/pwaManifest.ts",
+    "sha": "b7befba517cdd9cf05a3e9dd1a767ac5a2934e20",
+    "size": 1005,
+    "mode": "100644"
+  },
+  {
+    "path": "e2e/mobile-touch.mjs",
+    "sha": "4d9ec9292d892640db3d55a0619cd3ad61d0d7ad",
+    "size": 11717,
+    "mode": "100644"
+  },
+  {
+    "path": "error.vue",
+    "sha": "be5fc46db1596e868e67776970c21bcabb73dac9",
+    "size": 1435,
+    "mode": "100644"
+  },
+  {
+    "path": "eslint.config.mjs",
+    "sha": "18d227eab2bf7ed233745b4a9f511fbfad8ed818",
+    "size": 287,
+    "mode": "100644"
+  },
+  {
+    "path": "layouts/__tests__/app.test.ts",
+    "sha": "63d43b6d70ecbacd51d2bab093269a36518672bc",
+    "size": 4279,
+    "mode": "100644"
+  },
+  {
+    "path": "layouts/app.vue",
+    "sha": "69122a3623d92a4a063b272d6d583d36912fcc48",
+    "size": 2099,
+    "mode": "100644"
+  },
+  {
+    "path": "middleware/auth.global.ts",
+    "sha": "3beb692209fdd898dc76ac85c9700fbb5bae5623",
+    "size": 567,
+    "mode": "100644"
+  },
+  {
+    "path": "nuxt.config.ts",
+    "sha": "4e492486fc9ead989f07448491af47a5bd59e749",
+    "size": 3067,
+    "mode": "100644"
+  },
+  {
+    "path": "package-lock.json",
+    "sha": "2c8107a94004e0b12894d8cbedc6ae5472c36dc3",
+    "size": 700803,
+    "mode": "100644"
+  },
+  {
+    "path": "package.json",
+    "sha": "4c91358b3a4dc1ab7f6f9a06cdb83b8470e24d62",
+    "size": 1172,
+    "mode": "100644"
+  },
+  {
+    "path": "pages/__tests__/account-history.test.ts",
+    "sha": "3124df9f5952e9e95334fa9258ff3102ddcb7122",
+    "size": 3421,
+    "mode": "100644"
+  },
+  {
+    "path": "pages/__tests__/configuracoes.test.ts",
+    "sha": "acd39747cffebf695f73886dfc83c101cfad5762",
+    "size": 1256,
+    "mode": "100644"
+  },
+  {
+    "path": "pages/__tests__/contas-route-structure.test.ts",
+    "sha": "0ed81ca57d739ccd4ef6184d35d70265c324c09b",
+    "size": 598,
+    "mode": "100644"
+  },
+  {
+    "path": "pages/__tests__/contas.test.ts",
+    "sha": "060dfcf82bfa06db540085192fa17f0ab9438b1f",
+    "size": 1582,
+    "mode": "100644"
+  },
+  {
+    "path": "pages/__tests__/dashboard.test.ts",
+    "sha": "9cd5c9234ba955564fca6aa81b43757e53f3cb5f",
+    "size": 17800,
+    "mode": "100644"
+  },
+  {
+    "path": "pages/__tests__/esqueci-senha.test.ts",
+    "sha": "5c8f8bf2cf8e581322aef5426301e17952ed37ae",
+    "size": 1834,
+    "mode": "100644"
+  },
+  {
+    "path": "pages/__tests__/importar.test.ts",
+    "sha": "653ea98f14a4eae909f384e38d17f90bd12e64a0",
+    "size": 8144,
+    "mode": "100644"
+  },
+  {
+    "path": "pages/__tests__/investimentos.test.ts",
+    "sha": "623b6ba8dc4abe40f28167344f6a959738da90de",
+    "size": 3538,
+    "mode": "100644"
+  },
+  {
+    "path": "pages/__tests__/onboarding.test.ts",
+    "sha": "9c56b3f93b289a36994b98c6393aef17fc24b036",
+    "size": 4698,
+    "mode": "100644"
+  },
+  {
+    "path": "pages/__tests__/orcamento.test.ts",
+    "sha": "652cc98a96a0b1ee14c4865d3082d67d4e64ac70",
+    "size": 3677,
+    "mode": "100644"
+  },
+  {
+    "path": "pages/__tests__/redefinir-senha.test.ts",
+    "sha": "cd6e030edfb96f2040589085547beb7c45d1f177",
+    "size": 2879,
+    "mode": "100644"
+  },
+  {
+    "path": "pages/__tests__/relatorios.test.ts",
+    "sha": "b1fdaf8ee4f268b03c289c509b442c331f7d41dd",
+    "size": 3131,
+    "mode": "100644"
+  },
+  {
+    "path": "pages/__tests__/transacoes.test.ts",
+    "sha": "5de8c613dad57c3a17a1f55c6399c394e504b6bb",
+    "size": 22361,
+    "mode": "100644"
+  },
+  {
+    "path": "pages/configuracoes.vue",
+    "sha": "856f306f7b6e8c70d66b350c127e42a14c62142b",
+    "size": 5867,
+    "mode": "100644"
+  },
+  {
+    "path": "pages/contas/[id].vue",
+    "sha": "4c202469f3e62c88ae7c0e1e2035f5f4e7011939",
+    "size": 5964,
+    "mode": "100644"
+  },
+  {
+    "path": "pages/contas/index.vue",
+    "sha": "5085dca2ff9453845b3a8d2fa37acf4ccfb8e266",
+    "size": 7735,
+    "mode": "100644"
+  },
+  {
+    "path": "pages/dashboard.vue",
+    "sha": "6d4f22e4c098652c825192297f53d628f2beafc1",
+    "size": 18571,
+    "mode": "100644"
+  },
+  {
+    "path": "pages/esqueci-senha.vue",
+    "sha": "8394acf78eb88f0e2c75e66aea7497245e3c7efc",
+    "size": 3582,
+    "mode": "100644"
+  },
+  {
+    "path": "pages/importar.vue",
+    "sha": "f5139b303ce697951d2ce6a9ec9085da1491fc4a",
+    "size": 19951,
+    "mode": "100644"
+  },
+  {
+    "path": "pages/index.vue",
+    "sha": "09efed100170a86ecbde801ebcde27207673b212",
+    "size": 132,
+    "mode": "100644"
+  },
+  {
+    "path": "pages/investimentos.vue",
+    "sha": "932ebc7dc2cd505a0c29d7c5716fe99bae2a86ab",
+    "size": 7219,
+    "mode": "100644"
+  },
+  {
+    "path": "pages/login.vue",
+    "sha": "0b0be33c3107564565ee924da383d59e6b1f3f83",
+    "size": 7742,
+    "mode": "100644"
+  },
+  {
+    "path": "pages/onboarding.vue",
+    "sha": "fc3cb3bc71a4d574886878480fd871b1ea2dc582",
+    "size": 10446,
+    "mode": "100644"
+  },
+  {
+    "path": "pages/orcamento.vue",
+    "sha": "9ef0fbcce419454b78270d7aa6d4d61d35bc55d9",
+    "size": 6480,
+    "mode": "100644"
+  },
+  {
+    "path": "pages/portadores.vue",
+    "sha": "bed8c279995ef47d3d5334231137d6d3a479794c",
+    "size": 4354,
+    "mode": "100644"
+  },
+  {
+    "path": "pages/redefinir-senha.vue",
+    "sha": "95a6cd8702b33fd843efceb2291c244d40a4f4e6",
+    "size": 4360,
+    "mode": "100644"
+  },
+  {
+    "path": "pages/relatorios.vue",
+    "sha": "b7437c058197cb80ba4f2f8dcc2e8fcc4b3dd37e",
+    "size": 13288,
+    "mode": "100644"
+  },
+  {
+    "path": "pages/transacoes.vue",
+    "sha": "9d2cb511bda5f9290502415abfefc451bf6c9929",
+    "size": 22693,
+    "mode": "100644"
+  },
+  {
+    "path": "plugins/auth.ts",
+    "sha": "d73fbcf501ce9f4f38c125de993a7e59c3c10f8a",
+    "size": 373,
+    "mode": "100644"
+  },
+  {
+    "path": "public/icons/apple-touch-icon.png",
+    "sha": "0e8d3eec214fd0d338f89d02476750fd55e6e02c",
+    "size": 16999,
+    "mode": "100644"
+  },
+  {
+    "path": "public/icons/icon-192.png",
+    "sha": "c36e4a527563337e534fecba228712b50a5367ef",
+    "size": 19750,
+    "mode": "100644"
+  },
+  {
+    "path": "public/icons/icon-512.png",
+    "sha": "75d0b4d7e97dbcce079a9365b1a62ba5ed71f7e4",
+    "size": 73872,
+    "mode": "100644"
+  },
+  {
+    "path": "public/icons/icon-maskable-512.png",
+    "sha": "484c5f341308f2c1eec28e779e33d7c1d13e5833",
+    "size": 56946,
+    "mode": "100644"
+  },
+  {
+    "path": "public/klipper-mark.png",
+    "sha": "be65d0b70c509f5f3169c18cf6af8cb1aa40340d",
+    "size": 65705,
+    "mode": "100644"
+  },
+  {
+    "path": "server/middleware/csp.ts",
+    "sha": "1a85bafbd27502a64fb430326a8a390eb4e29601",
+    "size": 1099,
+    "mode": "100644"
+  },
+  {
+    "path": "server/plugins/csp-nonce.ts",
+    "sha": "f1c70568a7798261ff8865cecf744e24d0a2feb1",
+    "size": 643,
+    "mode": "100644"
+  },
+  {
+    "path": "tsconfig.json",
+    "sha": "4b34df1571f7bfb636c02bbb718603cc2d9d1382",
+    "size": 41,
+    "mode": "100644"
+  },
+  {
+    "path": "types/edusites-bancos-brasil.d.ts",
+    "sha": "e153d14e72590acbc10b87f2d52a7035141a2272",
+    "size": 219,
+    "mode": "100644"
+  },
+  {
+    "path": "utils/__tests__/settleWithConcurrency.test.ts",
+    "sha": "ca6dd440654e7fa70b3ce1ed1ccbe3a5ae72f80f",
+    "size": 2014,
+    "mode": "100644"
+  },
+  {
+    "path": "utils/__tests__/singleFlight.test.ts",
+    "sha": "f2145bb2c5f7ccb1caa0cff91d4f5a817d7a85c8",
+    "size": 4791,
+    "mode": "100644"
+  },
+  {
+    "path": "utils/settleWithConcurrency.ts",
+    "sha": "4e639cb1b3fcb6f46dd0d9757b185a1b07a5385e",
+    "size": 776,
+    "mode": "100644"
+  },
+  {
+    "path": "utils/singleFlight.ts",
+    "sha": "c779c233e124bc19654bbb40fdcbbd695c8e8d9a",
+    "size": 1663,
+    "mode": "100644"
+  },
+  {
+    "path": "vercel.json",
+    "sha": "c679583e8eafec50ffbf6e257076da92d987a269",
+    "size": 28,
+    "mode": "100644"
+  },
+  {
+    "path": "vitest.config.ts",
+    "sha": "eb1c5f5ab5d257cff0cb94d41a1956646ff1b9c2",
+    "size": 1231,
+    "mode": "100644"
+  }
+]

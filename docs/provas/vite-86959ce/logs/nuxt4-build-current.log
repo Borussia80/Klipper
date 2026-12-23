@@ -1,0 +1,36 @@
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> klipper-web@0.1.0 build
+> nuxt build
+
+Building Nuxt for production...
+● Loading Nuxt config
+
+ WARN  [NUXT_B5040] The config file $WORK/nuxt4/nuxt.config.ts uses ES module syntax, but its package.json does not declare a module type, so Node.js has to parse it twice to load it.
+╰▶ fix: Add "type": "module" to $WORK/nuxt4/package.json.
+
+● Nuxt 4.7.1 (with Nitro 2.14.0, Vite 8.4.5 and Vue 3.5.44)
+● Setting up modules
+● Preparing app
+● Deploy target: node-server
+● Generating types
+● Building
+
+ WARN  The css.devSourcemap option is deprecated. Please use dev.sourcemap.css instead.
+
+● Bundling client
+
+ WARN  The css.devSourcemap option is deprecated. Please use dev.sourcemap.css instead.
+
+● Bundling server
+● Bundling nitro
+◆ Client (vite) built in 1.76s · 853.56 kB (274.13 kB gzip)
+  Server (vite) built in 11ms · 220 B
+  Nitro (rollup) built in 3.25s · 1.09 MB
+◆ Build complete in 6.41s
+  config 341ms · modules 220ms · app 288ms · types 168ms · build 5.39s
+◆ You can preview this build using npx nuxt preview
+
+real	0m6.674s
+user	0m9.633s
+sys	0m1.676s

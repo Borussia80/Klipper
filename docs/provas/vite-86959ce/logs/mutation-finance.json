@@ -1,0 +1,21 @@
+{
+  "numTotalTests": 9,
+  "numPassedTests": 6,
+  "numFailedTests": 3,
+  "numPendingTests": 0,
+  "success": false,
+  "failed": [
+    {
+      "file": "vite/composables/__tests__/useBudgetKpis.test.ts",
+      "test": "freeAmount subtracts spent from allocated"
+    },
+    {
+      "file": "vite/composables/__tests__/useBudgetKpis.test.ts",
+      "test": "freeAmount can be negative when spent exceeds allocated"
+    },
+    {
+      "file": "vite/pages/__tests__/orcamento.test.ts",
+      "test": "orcamento.vue — seletor de período mostra o total do servidor, sem somar o limite da subcategoria ao da categoria"
+    }
+  ]
+}

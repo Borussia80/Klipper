@@ -1,0 +1,41 @@
+✓ 390 px /dashboard: sem rolagem lateral (UXR-08)
+✓ 390 px /dashboard: alvos ≥ 44 px (doc 04)
+✓ 390 px /transacoes: sem rolagem lateral (UXR-08)
+✓ 390 px /transacoes: alvos ≥ 44 px (doc 04)
+✓ 390 px /orcamento: sem rolagem lateral (UXR-08)
+✓ 390 px /orcamento: alvos ≥ 44 px (doc 04)
+✓ 390 px /contas: sem rolagem lateral (UXR-08)
+✓ 390 px /contas: alvos ≥ 44 px (doc 04)
+✓ 390 px /importar: sem rolagem lateral (UXR-08)
+✓ 390 px /importar: alvos ≥ 44 px (doc 04)
+✓ 390 px /relatorios: sem rolagem lateral (UXR-08)
+✓ 390 px /relatorios: alvos ≥ 44 px (doc 04)
+✓ 390 px folha de lançamento: Salvar visível sem rolar, com 44 px (spec 02, aceite 4)
+✓ 390 px folha de lançamento: campos com 16 px ou mais
+✓ 390 px folha de lançamento: alvos ≥ 44 px
+✓ Lançamento: foco retorna ao gatilho após o primeiro uso
+✓ "Mais": anunciado como diálogo (UXR-12)
+✓ "Mais": o foco entra no diálogo ao abrir (UXR-12)
+✓ "Mais": alvos ≥ 44 px
+✓ "Mais": Esc fecha (UXR-12)
+✓ "Mais": o foco volta ao gatilho (UXR-12)
+✓ 320 px /orcamento: sem overflow interno
+✓ 320 px /importar: sem overflow interno
+✓ 320 px /relatorios: sem overflow interno
+✓ 360 px /orcamento: sem overflow interno
+✓ 360 px /importar: sem overflow interno
+✓ 360 px /relatorios: sem overflow interno
+✓ 430 px /orcamento: sem overflow interno
+✓ 430 px /importar: sem overflow interno
+✓ 430 px /relatorios: sem overflow interno
+✓ 768 px /orcamento: sem overflow interno
+✓ 768 px /importar: sem overflow interno
+✓ 768 px /relatorios: sem overflow interno
+✓ 1440 px /dashboard: sem rolagem lateral
+✓ 1440 px /transacoes: sem rolagem lateral
+✓ 1440 px /orcamento: sem rolagem lateral
+✓ 1440 px /contas: sem rolagem lateral
+✓ 1440 px /importar: sem rolagem lateral
+✓ 1440 px /relatorios: sem rolagem lateral
+
+Todas as checagens passaram.

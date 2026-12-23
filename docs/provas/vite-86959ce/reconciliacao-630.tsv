@@ -1,0 +1,631 @@
+arquivo	teste	Nuxt3	Vite	destino
+assets/css/__tests__/tokens.test.ts	extração de tokens lê o nome em var() com fallback literal e com fallback var()	passou	passou	Portado; mesmo arquivo e fullName
+assets/css/__tests__/tokens.test.ts	extração de tokens não confunde uso com definição	passou	passou	Portado; mesmo arquivo e fullName
+assets/css/__tests__/tokens.test.ts	extração de tokens reconhece declaração em CSS, style inline e :style de objeto	passou	passou	Portado; mesmo arquivo e fullName
+assets/css/__tests__/tokens.test.ts	tokens CSS toda exceção ainda é usada e continua sem definição	passou	passou	Portado; mesmo arquivo e fullName
+assets/css/__tests__/tokens.test.ts	tokens CSS todo var(--x) usado tem --x definido	passou	passou	Portado; mesmo arquivo e fullName
+components/charts/__tests__/FluxoMensal.test.ts	FluxoMensal descreve a janela para quem lê por leitor de tela	passou	passou	Portado; mesmo arquivo e fullName
+components/charts/__tests__/FluxoMensal.test.ts	FluxoMensal desenha um grupo por mês, na ordem recebida	passou	passou	Portado; mesmo arquivo e fullName
+components/charts/__tests__/FluxoMensal.test.ts	FluxoMensal escala as barras pelo maior valor da janela	passou	passou	Portado; mesmo arquivo e fullName
+components/charts/__tests__/FluxoMensal.test.ts	FluxoMensal mantém a coluna do mês sem movimento, sem barra	passou	passou	Portado; mesmo arquivo e fullName
+components/charts/__tests__/FluxoMensal.test.ts	FluxoMensal marca o mês que fechou no vermelho	passou	passou	Portado; mesmo arquivo e fullName
+components/charts/__tests__/FluxoMensal.test.ts	FluxoMensal série inteiramente zerada não vira divisão por zero	passou	passou	Portado; mesmo arquivo e fullName
+components/charts/__tests__/PatrimonioTimeline.test.ts	PatrimonioTimeline desenho descreve o gráfico para leitor de tela	passou	passou	Portado; mesmo arquivo e fullName
+components/charts/__tests__/PatrimonioTimeline.test.ts	PatrimonioTimeline desenho fecha a área sob a linha para receber o gradiente	passou	passou	Portado; mesmo arquivo e fullName
+components/charts/__tests__/PatrimonioTimeline.test.ts	PatrimonioTimeline desenho rotula o eixo X com as datas recebidas	passou	passou	Portado; mesmo arquivo e fullName
+components/charts/__tests__/PatrimonioTimeline.test.ts	PatrimonioTimeline desenho rotula o eixo Y em BRL compacto, cobrindo a faixa dos dados	passou	passou	Portado; mesmo arquivo e fullName
+components/charts/__tests__/PatrimonioTimeline.test.ts	PatrimonioTimeline desenho traça a linha com um vértice por ponto de dado	passou	passou	Portado; mesmo arquivo e fullName
+components/charts/__tests__/PatrimonioTimeline.test.ts	PatrimonioTimeline estado vazio hides the empty state once there are 2 or more data points	passou	passou	Portado; mesmo arquivo e fullName
+components/charts/__tests__/PatrimonioTimeline.test.ts	PatrimonioTimeline estado vazio shows the empty state when there are no data points	passou	passou	Portado; mesmo arquivo e fullName
+components/charts/__tests__/PatrimonioTimeline.test.ts	PatrimonioTimeline estado vazio shows the empty state when there is only one data point	passou	passou	Portado; mesmo arquivo e fullName
+components/charts/__tests__/PatrimonioTimeline.test.ts	PatrimonioTimeline reatividade redesenha quando os dados mudam	passou	passou	Portado; mesmo arquivo e fullName
+components/charts/__tests__/PatrimonioTimeline.test.ts	PatrimonioTimeline reatividade volta ao estado vazio se a série encolher para menos de 2 pontos	passou	passou	Portado; mesmo arquivo e fullName
+components/charts/__tests__/PatrimonioTimeline.test.ts	PatrimonioTimeline série degenerada não quebra quando os valores são zero	passou	passou	Portado; mesmo arquivo e fullName
+components/charts/__tests__/PatrimonioTimeline.test.ts	PatrimonioTimeline série degenerada não quebra quando todos os valores são iguais	passou	passou	Portado; mesmo arquivo e fullName
+components/layout/__tests__/AppSidebar.test.ts	AppSidebar navigation labels labels the /contas navigation item as Contas	passou	passou	Portado; mesmo arquivo e fullName
+components/layout/__tests__/AppSidebar.test.ts	AppSidebar.vue — botão Criar cartão abre o modal de conta já no tipo cartão, e o menu fecha	passou	passou	Portado; mesmo arquivo e fullName
+components/layout/__tests__/AppSidebar.test.ts	AppSidebar.vue — botão Criar lançamento e investimento abrem os modais de sempre	passou	passou	Portado; mesmo arquivo e fullName
+components/layout/__tests__/AppSidebar.test.ts	AppSidebar.vue — botão Criar só mostra as ações depois de abrir o menu	passou	passou	Portado; mesmo arquivo e fullName
+components/layout/__tests__/AppTopbar.test.ts	AppTopbar mostra as iniciais do usuário e abre configurações ao clicar no avatar	passou	passou	Portado; mesmo arquivo e fullName
+components/layout/__tests__/MobileNav.test.ts	"MobileNav.vue abre ""Mais"" como diálogo, com o foco dentro e retorno ao gatilho ao fechar com Esc"	passou	passou	Portado; mesmo arquivo e fullName
+components/layout/__tests__/MobileNav.test.ts	MobileNav.vue disponibiliza os destinos principais na barra	passou	passou	Portado; mesmo arquivo e fullName
+components/layout/__tests__/MobileNav.test.ts	"MobileNav.vue fecha ""Mais"" quando a página muda por outro caminho"	passou	passou	Portado; mesmo arquivo e fullName
+components/layout/__tests__/MobileNav.test.ts	MobileNav.vue fecha a folha ao escolher um destino secundário	passou	passou	Portado; mesmo arquivo e fullName
+components/layout/__tests__/MobileNav.test.ts	MobileNav.vue só mostra os destinos secundários depois de abrir Mais	passou	passou	Portado; mesmo arquivo e fullName
+components/layout/__tests__/ServerWakingNotice.test.ts	ServerWakingNotice.vue anuncia por região viva, para leitor de tela	passou	passou	Portado; mesmo arquivo e fullName
+components/layout/__tests__/ServerWakingNotice.test.ts	ServerWakingNotice.vue anuncia que o servidor está acordando quando a espera se estende	passou	passou	Portado; mesmo arquivo e fullName
+components/layout/__tests__/ServerWakingNotice.test.ts	ServerWakingNotice.vue não mostra nada enquanto o servidor responde no tempo normal	passou	passou	Portado; mesmo arquivo e fullName
+components/ui/__tests__/BarraMesDecorrido.test.ts	BarraMesDecorrido announces a closed month instead of a bogus elapsed percentage	passou	passou	Portado; mesmo arquivo e fullName
+components/ui/__tests__/BarraMesDecorrido.test.ts	BarraMesDecorrido fills the bar completely and marks it closed for a past month	passou	passou	Portado; mesmo arquivo e fullName
+components/ui/__tests__/BarraMesDecorrido.test.ts	BarraMesDecorrido fills the bar with the elapsed percentage	passou	passou	Portado; mesmo arquivo e fullName
+components/ui/__tests__/BarraMesDecorrido.test.ts	BarraMesDecorrido keeps the values in mono so they line up with the hero	passou	passou	Portado; mesmo arquivo e fullName
+components/ui/__tests__/BarraMesDecorrido.test.ts	BarraMesDecorrido shows the elapsed day out of the month length for the current month	passou	passou	Portado; mesmo arquivo e fullName
+components/ui/__tests__/BarraMesDecorrido.test.ts	BarraMesDecorrido shows the elapsed percentage of the current month	passou	passou	Portado; mesmo arquivo e fullName
+components/ui/__tests__/BarraMesDecorrido.test.ts	BarraMesDecorrido treats a month of a past year as closed	passou	passou	Portado; mesmo arquivo e fullName
+components/ui/__tests__/BarraMesDecorrido.test.ts	BarraMesDecorrido uses the real length of each month	passou	passou	Portado; mesmo arquivo e fullName
+components/ui/__tests__/BaseModal.test.ts	BaseModal ativa Escape e restaura o foco quando já nasce aberto	passou	passou	Portado; mesmo arquivo e fullName
+components/ui/__tests__/BaseModal.test.ts	BaseModal mostra a ação do rodapé fora da área rolável	passou	passou	Portado; mesmo arquivo e fullName
+components/ui/__tests__/BaseModal.test.ts	BaseModal não cria rodapé quando o formulário não tem ação fixa	passou	passou	Portado; mesmo arquivo e fullName
+components/ui/__tests__/CommandPalette.test.ts	CommandPalette.vue devolve o foco pro elemento que abriu o palette, ao fechar	passou	passou	Portado; mesmo arquivo e fullName
+components/ui/__tests__/CommandPalette.test.ts	CommandPalette.vue executa a ação ao clicar no item e emite evento de fechar	passou	passou	Portado; mesmo arquivo e fullName
+components/ui/__tests__/CommandPalette.test.ts	CommandPalette.vue executa comando de navegação chamando router.push e fecha	passou	passou	Portado; mesmo arquivo e fullName
+components/ui/__tests__/CommandPalette.test.ts	CommandPalette.vue filtra comandos dinamicamente de acordo com o texto digitado	passou	passou	Portado; mesmo arquivo e fullName
+components/ui/__tests__/CommandPalette.test.ts	CommandPalette.vue navega pelas setas de teclado e seleciona com Enter	passou	passou	Portado; mesmo arquivo e fullName
+components/ui/__tests__/CommandPalette.test.ts	CommandPalette.vue possui atributos de acessibilidade combobox/listbox com aria-activedescendant	passou	passou	Portado; mesmo arquivo e fullName
+components/ui/__tests__/CommandPalette.test.ts	CommandPalette.vue prende o foco de Tab dentro do palette (não escapa pro conteúdo atrás)	passou	passou	Portado; mesmo arquivo e fullName
+components/ui/__tests__/CommandPalette.test.ts	CommandPalette.vue renderiza os comandos e atalhos disponíveis ao abrir	passou	passou	Portado; mesmo arquivo e fullName
+components/ui/__tests__/DataHealthBanner.test.ts	DataHealthBanner diz quantas transações estão sem categoria e o que isso custa	passou	passou	Portado; mesmo arquivo e fullName
+components/ui/__tests__/DataHealthBanner.test.ts	DataHealthBanner lançamentos sem conta avisa quem cuida da tela que a correção aconteceu	passou	passou	Portado; mesmo arquivo e fullName
+components/ui/__tests__/DataHealthBanner.test.ts	DataHealthBanner lançamentos sem conta com contas cadastradas, oferece a escolha e liga os lançamentos	passou	passou	Portado; mesmo arquivo e fullName
+components/ui/__tests__/DataHealthBanner.test.ts	DataHealthBanner lançamentos sem conta diz quantos estão sem conta e o que isso impede	passou	passou	Portado; mesmo arquivo e fullName
+components/ui/__tests__/DataHealthBanner.test.ts	DataHealthBanner lançamentos sem conta sem nenhuma conta cadastrada, manda cadastrar a conta primeiro	passou	passou	Portado; mesmo arquivo e fullName
+components/ui/__tests__/DataHealthBanner.test.ts	DataHealthBanner lançamentos sem conta some quando todo lançamento já tem conta	passou	passou	Portado; mesmo arquivo e fullName
+components/ui/__tests__/DataHealthBanner.test.ts	DataHealthBanner mostra a proporção como barra	passou	passou	Portado; mesmo arquivo e fullName
+components/ui/__tests__/DataHealthBanner.test.ts	DataHealthBanner não alarma quando a maior parte já está categorizada	passou	passou	Portado; mesmo arquivo e fullName
+components/ui/__tests__/DataHealthBanner.test.ts	DataHealthBanner não desenha nada enquanto a contagem não chegou	passou	passou	Portado; mesmo arquivo e fullName
+components/ui/__tests__/DataHealthBanner.test.ts	DataHealthBanner some quando está tudo categorizado e todo lançamento tem conta	passou	passou	Portado; mesmo arquivo e fullName
+components/ui/__tests__/DataHealthBanner.test.ts	DataHealthBanner some quando não há transação nenhuma	passou	passou	Portado; mesmo arquivo e fullName
+components/ui/__tests__/DebtAlarmBanner.test.ts	DebtAlarmBanner formats encargos as BRL	passou	passou	Portado; mesmo arquivo e fullName
+components/ui/__tests__/DebtAlarmBanner.test.ts	DebtAlarmBanner links to /contas	passou	passou	Portado; mesmo arquivo e fullName
+components/ui/__tests__/DebtAlarmBanner.test.ts	DebtAlarmBanner never mentions a due date, since the field does not exist in the system	passou	passou	Portado; mesmo arquivo e fullName
+components/ui/__tests__/DebtAlarmBanner.test.ts	DebtAlarmBanner omits the a.a. suffix cleanly when juros_rotativo_aa is null	passou	passou	Portado; mesmo arquivo e fullName
+components/ui/__tests__/DebtAlarmBanner.test.ts	DebtAlarmBanner renders juros_rotativo_aa when present	passou	passou	Portado; mesmo arquivo e fullName
+components/ui/__tests__/DebtAlarmBanner.test.ts	DebtAlarmBanner renders the card name	passou	passou	Portado; mesmo arquivo e fullName
+components/ui/__tests__/DebtRankingCard.test.ts	DebtRankingCard applies the alert border class only to rank 0	passou	passou	Portado; mesmo arquivo e fullName
+components/ui/__tests__/DebtRankingCard.test.ts	DebtRankingCard does not mark exactly 30 days old as stale	passou	passou	Portado; mesmo arquivo e fullName
+components/ui/__tests__/DebtRankingCard.test.ts	DebtRankingCard does not render a freshness indicator when saldo_atualizado_em is null	passou	passou	Portado; mesmo arquivo e fullName
+components/ui/__tests__/DebtRankingCard.test.ts	DebtRankingCard formats saldo_fatura_atual and encargos in BRL	passou	passou	Portado; mesmo arquivo e fullName
+components/ui/__tests__/DebtRankingCard.test.ts	DebtRankingCard formats saldo_projetado_proximo_mes in BRL	passou	passou	Portado; mesmo arquivo e fullName
+components/ui/__tests__/DebtRankingCard.test.ts	DebtRankingCard hides the a.a. suffix when juros_rotativo_aa is null	passou	passou	Portado; mesmo arquivo e fullName
+components/ui/__tests__/DebtRankingCard.test.ts	DebtRankingCard highlights stale data older than 30 days	passou	passou	Portado; mesmo arquivo e fullName
+components/ui/__tests__/DebtRankingCard.test.ts	DebtRankingCard labels as plain estimate when iof and minimo are both present	passou	passou	Portado; mesmo arquivo e fullName
+components/ui/__tests__/DebtRankingCard.test.ts	DebtRankingCard labels both missing when iof and minimo are both null	passou	passou	Portado; mesmo arquivo e fullName
+components/ui/__tests__/DebtRankingCard.test.ts	DebtRankingCard labels missing IOF when iof_projetado is null	passou	passou	Portado; mesmo arquivo e fullName
+components/ui/__tests__/DebtRankingCard.test.ts	DebtRankingCard labels missing minimo when pagamento_minimo is null	passou	passou	Portado; mesmo arquivo e fullName
+components/ui/__tests__/DebtRankingCard.test.ts	DebtRankingCard marks 31 days old as stale	passou	passou	Portado; mesmo arquivo e fullName
+components/ui/__tests__/DebtRankingCard.test.ts	DebtRankingCard shows the rank badge as 1-indexed	passou	passou	Portado; mesmo arquivo e fullName
+components/ui/__tests__/EmptyState.test.ts	EmptyState.vue aceita marcação pelo slot padrão no lugar da prop	passou	passou	Portado; mesmo arquivo e fullName
+components/ui/__tests__/EmptyState.test.ts	EmptyState.vue aplica a classe do tamanho lg	passou	passou	Portado; mesmo arquivo e fullName
+components/ui/__tests__/EmptyState.test.ts	EmptyState.vue aplica a classe do tamanho md	passou	passou	Portado; mesmo arquivo e fullName
+components/ui/__tests__/EmptyState.test.ts	EmptyState.vue aplica a classe do tamanho sm	passou	passou	Portado; mesmo arquivo e fullName
+components/ui/__tests__/EmptyState.test.ts	EmptyState.vue monta as ações num container único quando há slot	passou	passou	Portado; mesmo arquivo e fullName
+components/ui/__tests__/EmptyState.test.ts	EmptyState.vue não monta o bloco de ações quando não há slot	passou	passou	Portado; mesmo arquivo e fullName
+components/ui/__tests__/EmptyState.test.ts	EmptyState.vue renderiza a mensagem vinda da prop	passou	passou	Portado; mesmo arquivo e fullName
+components/ui/__tests__/EmptyState.test.ts	EmptyState.vue usa o tamanho md por padrão	passou	passou	Portado; mesmo arquivo e fullName
+components/ui/__tests__/FirstSteps.test.ts	FirstSteps.vue — primeiros passos do painel cada etapa pendente abre o modal correspondente	passou	passou	Portado; mesmo arquivo e fullName
+components/ui/__tests__/FirstSteps.test.ts	FirstSteps.vue — primeiros passos do painel com as quatro etapas concluídas, não ocupa espaço no painel	passou	passou	Portado; mesmo arquivo e fullName
+components/ui/__tests__/FirstSteps.test.ts	FirstSteps.vue — primeiros passos do painel marca as etapas pelos dados que já existem, sem estado próprio	passou	passou	Portado; mesmo arquivo e fullName
+components/ui/__tests__/FirstSteps.test.ts	FirstSteps.vue — primeiros passos do painel ocultar esconde o bloco e a escolha fica gravada	passou	passou	Portado; mesmo arquivo e fullName
+components/ui/__tests__/FirstSteps.test.ts	FirstSteps.vue — primeiros passos do painel sem nada cadastrado, lista as quatro etapas e o progresso zerado	passou	passou	Portado; mesmo arquivo e fullName
+components/ui/__tests__/InstrumentReadout.test.ts	InstrumentReadout FIN-3: renders the bar normally when spentRatio is 0 (real zero spend, distinct from null)	passou	passou	Portado; mesmo arquivo e fullName
+components/ui/__tests__/InstrumentReadout.test.ts	"InstrumentReadout FIN-3: shows a distinct ""sem orçamento definido"" state when spentRatio is null, instead of an empty bar"	passou	passou	Portado; mesmo arquivo e fullName
+components/ui/__tests__/InstrumentReadout.test.ts	InstrumentReadout applies the compact class when compact is true	passou	passou	Portado; mesmo arquivo e fullName
+components/ui/__tests__/InstrumentReadout.test.ts	InstrumentReadout applies the neg class when netValue is negative	passou	passou	Portado; mesmo arquivo e fullName
+components/ui/__tests__/InstrumentReadout.test.ts	InstrumentReadout applies the pos class when netValue is positive	passou	passou	Portado; mesmo arquivo e fullName
+components/ui/__tests__/InstrumentReadout.test.ts	InstrumentReadout clamps negative spentRatio to 0% and omits the over class	passou	passou	Portado; mesmo arquivo e fullName
+components/ui/__tests__/InstrumentReadout.test.ts	InstrumentReadout clamps spentRatio above 1 to 100% and adds the over class	passou	passou	Portado; mesmo arquivo e fullName
+components/ui/__tests__/InstrumentReadout.test.ts	InstrumentReadout distinguishes income and budget denominators	passou	passou	Portado; mesmo arquivo e fullName
+components/ui/__tests__/InstrumentReadout.test.ts	InstrumentReadout omits the bar and scale when showBar is false	passou	passou	Portado; mesmo arquivo e fullName
+components/ui/__tests__/InstrumentReadout.test.ts	InstrumentReadout omits the compact class by default	passou	passou	Portado; mesmo arquivo e fullName
+components/ui/__tests__/InstrumentReadout.test.ts	InstrumentReadout omits the legs row when no legs are given	passou	passou	Portado; mesmo arquivo e fullName
+components/ui/__tests__/InstrumentReadout.test.ts	InstrumentReadout paints each leg with its own tone	passou	passou	Portado; mesmo arquivo e fullName
+components/ui/__tests__/InstrumentReadout.test.ts	InstrumentReadout renders each leg with its label and value in mono	passou	passou	Portado; mesmo arquivo e fullName
+components/ui/__tests__/InstrumentReadout.test.ts	InstrumentReadout renders label and formatted value	passou	passou	Portado; mesmo arquivo e fullName
+components/ui/__tests__/InstrumentReadout.test.ts	InstrumentReadout renders the bar and scale by default	passou	passou	Portado; mesmo arquivo e fullName
+components/ui/__tests__/InstrumentReadout.test.ts	InstrumentReadout sets the bar width from spentRatio	passou	passou	Portado; mesmo arquivo e fullName
+components/ui/__tests__/KpiCard.test.ts	KpiCard omits the footer entirely when chipText is not provided	passou	passou	Portado; mesmo arquivo e fullName
+components/ui/__tests__/KpiCard.test.ts	KpiCard renders a colored chip when chipTone is ok/warn/alert	passou	passou	Portado; mesmo arquivo e fullName
+components/ui/__tests__/KpiCard.test.ts	KpiCard renders label and value	passou	passou	Portado; mesmo arquivo e fullName
+components/ui/__tests__/KpiCard.test.ts	KpiCard renders plain footer text when chipTone is omitted	passou	passou	Portado; mesmo arquivo e fullName
+components/ui/__tests__/KpiCard.test.ts	KpiCard renders plain footer text without a chip when chipTone is neutral	passou	passou	Portado; mesmo arquivo e fullName
+components/ui/__tests__/MemberCard.test.ts	MemberCard emite ações de editar e inativar quando os controles são usados	passou	passou	Portado; mesmo arquivo e fullName
+components/ui/__tests__/MemberCard.test.ts	MemberCard never renders a reembolso-coverage chip	passou	passou	Portado; mesmo arquivo e fullName
+components/ui/__tests__/MemberCard.test.ts	"MemberCard renders ""Dependente"" for relationship dependente"	passou	passou	Portado; mesmo arquivo e fullName
+components/ui/__tests__/MemberCard.test.ts	"MemberCard renders ""Titular"" for relationship titular"	passou	passou	Portado; mesmo arquivo e fullName
+components/ui/__tests__/MemberCard.test.ts	MemberCard renders a single-letter initial for a one-word name	passou	passou	Portado; mesmo arquivo e fullName
+components/ui/__tests__/MemberCard.test.ts	MemberCard renders the member name	passou	passou	Portado; mesmo arquivo e fullName
+components/ui/__tests__/MemberCard.test.ts	MemberCard renders the pre-formatted spent label	passou	passou	Portado; mesmo arquivo e fullName
+components/ui/__tests__/MemberCard.test.ts	MemberCard renders two-letter initials for a two-word name	passou	passou	Portado; mesmo arquivo e fullName
+components/ui/__tests__/ModalConfirmDelete.test.ts	ModalConfirmDelete executa a ação confirmada e fecha	passou	passou	Portado; mesmo arquivo e fullName
+components/ui/__tests__/ModalConfirmDelete.test.ts	ModalConfirmDelete fecha sem confirmar ao cancelar	passou	passou	Portado; mesmo arquivo e fullName
+components/ui/__tests__/ModalConfirmDelete.test.ts	ModalConfirmDelete mostra erro quando a exclusão falha	passou	passou	Portado; mesmo arquivo e fullName
+components/ui/__tests__/ModalConfirmDelete.test.ts	ModalConfirmDelete renderiza uma confirmação destrutiva acessível	passou	passou	Portado; mesmo arquivo e fullName
+components/ui/__tests__/ModalEditarCartao.test.ts	ModalEditarCartao emits close after a successful submit	passou	passou	Portado; mesmo arquivo e fullName
+components/ui/__tests__/ModalEditarCartao.test.ts	ModalEditarCartao leaves fields empty when the account has no debt data yet	passou	passou	Portado; mesmo arquivo e fullName
+components/ui/__tests__/ModalEditarCartao.test.ts	ModalEditarCartao prefills fields from the account payload	passou	passou	Portado; mesmo arquivo e fullName
+components/ui/__tests__/ModalEditarCartao.test.ts	ModalEditarCartao shows an error toast when the update fails	passou	passou	Portado; mesmo arquivo e fullName
+components/ui/__tests__/ModalEditarCartao.test.ts	ModalEditarCartao submits updateAccount with the 5 debt fields as strings	passou	passou	Portado; mesmo arquivo e fullName
+components/ui/__tests__/ModalEditarConta.test.ts	"ModalEditarConta envia ""-99,90"" como -99.90"	passou	passou	Portado; mesmo arquivo e fullName
+components/ui/__tests__/ModalEditarConta.test.ts	"ModalEditarConta envia ""0"" como 0.00"	passou	passou	Portado; mesmo arquivo e fullName
+components/ui/__tests__/ModalEditarConta.test.ts	"ModalEditarConta envia ""1500.50"" como 1500.50"	passou	passou	Portado; mesmo arquivo e fullName
+components/ui/__tests__/ModalEditarConta.test.ts	ModalEditarConta mostra o saldo atual só para leitura e avisa que o histórico muda	passou	passou	Portado; mesmo arquivo e fullName
+components/ui/__tests__/ModalEditarConta.test.ts	ModalEditarConta preenche e salva nome, instituição, tipo e saldo inicial, sem enviar saldo atual nem data	passou	passou	Portado; mesmo arquivo e fullName
+components/ui/__tests__/ModalEditarConta.test.ts	"ModalEditarConta recusa """" sem salvar"	passou	passou	Portado; mesmo arquivo e fullName
+components/ui/__tests__/ModalEditarConta.test.ts	"ModalEditarConta recusa ""1,234.56"" sem salvar"	passou	passou	Portado; mesmo arquivo e fullName
+components/ui/__tests__/ModalEditarConta.test.ts	"ModalEditarConta recusa ""abc"" sem salvar"	passou	passou	Portado; mesmo arquivo e fullName
+components/ui/__tests__/ModalEditarLancamento.test.ts	ModalEditarLancamento deixa Salvar no rodapé fixo, ao alcance do polegar (UXR-07)	passou	passou	Portado; mesmo arquivo e fullName
+components/ui/__tests__/ModalEditarLancamento.test.ts	ModalEditarLancamento desabilita o CTA e não envia quando a data é futura	passou	passou	Portado; mesmo arquivo e fullName
+components/ui/__tests__/ModalEditarLancamento.test.ts	ModalEditarLancamento envia category_id como null (não undefined) ao limpar a categoria	passou	passou	Portado; mesmo arquivo e fullName
+components/ui/__tests__/ModalEditarLancamento.test.ts	"ModalEditarLancamento origem do lançamento falha na consulta não vira ""manual"" nem ""não registrado"""	passou	passou	Portado; mesmo arquivo e fullName
+components/ui/__tests__/ModalEditarLancamento.test.ts	ModalEditarLancamento origem do lançamento identifica o lote de um lançamento importado	passou	passou	Portado; mesmo arquivo e fullName
+components/ui/__tests__/ModalEditarLancamento.test.ts	ModalEditarLancamento origem do lançamento importado antes do registro de lotes é dito como tal	passou	passou	Portado; mesmo arquivo e fullName
+components/ui/__tests__/ModalEditarLancamento.test.ts	ModalEditarLancamento origem do lançamento lançamento manual não consulta o histórico	passou	passou	Portado; mesmo arquivo e fullName
+components/ui/__tests__/ModalEditarLancamento.test.ts	ModalEditarLancamento preenche e envia o portador do lançamento	passou	passou	Portado; mesmo arquivo e fullName
+components/ui/__tests__/ModalEditarLancamento.test.ts	ModalEditarLancamento prefills fields from the transaction payload	passou	passou	Portado; mesmo arquivo e fullName
+components/ui/__tests__/ModalEditarLancamento.test.ts	ModalEditarLancamento shows an error toast when the update fails	passou	passou	Portado; mesmo arquivo e fullName
+components/ui/__tests__/ModalEditarLancamento.test.ts	ModalEditarLancamento shows the backend error message when the update is rejected	passou	passou	Portado; mesmo arquivo e fullName
+components/ui/__tests__/ModalEditarLancamento.test.ts	ModalEditarLancamento submits updateTransaction with the edited fields and closes	passou	passou	Portado; mesmo arquivo e fullName
+components/ui/__tests__/ModalEditarMembro.test.ts	ModalEditarMembro salva o nome editado do portador	passou	passou	Portado; mesmo arquivo e fullName
+components/ui/__tests__/ModalNovaCategoria.test.ts	ModalNovaCategoria cria a categoria e em seguida o orçamento do mês corrente com o category_id retornado	passou	passou	Portado; mesmo arquivo e fullName
+components/ui/__tests__/ModalNovaCategoria.test.ts	ModalNovaCategoria deixa Criar categoria no rodapé fixo, ao alcance do polegar (UXR-07)	passou	passou	Portado; mesmo arquivo e fullName
+components/ui/__tests__/ModalNovaCategoria.test.ts	ModalNovaCategoria mantém a categoria criada e mostra falha parcial quando o orçamento não pode ser salvo	passou	passou	Portado; mesmo arquivo e fullName
+components/ui/__tests__/ModalNovaCategoria.test.ts	ModalNovaCategoria não chama createBudget quando a criação da categoria falha	passou	passou	Portado; mesmo arquivo e fullName
+components/ui/__tests__/ModalNovaConta.test.ts	"ModalNovaConta.vue — saldo inicial envia """" como 0"	passou	passou	Portado; mesmo arquivo e fullName
+components/ui/__tests__/ModalNovaConta.test.ts	"ModalNovaConta.vue — saldo inicial envia ""-1.500,50"" como -1500.50"	passou	passou	Portado; mesmo arquivo e fullName
+components/ui/__tests__/ModalNovaConta.test.ts	"ModalNovaConta.vue — saldo inicial envia ""-99.90"" como -99.90"	passou	passou	Portado; mesmo arquivo e fullName
+components/ui/__tests__/ModalNovaConta.test.ts	"ModalNovaConta.vue — saldo inicial envia ""0"" como 0.00"	passou	passou	Portado; mesmo arquivo e fullName
+components/ui/__tests__/ModalNovaConta.test.ts	"ModalNovaConta.vue — saldo inicial envia ""1.234.567,89"" como 1234567.89"	passou	passou	Portado; mesmo arquivo e fullName
+components/ui/__tests__/ModalNovaConta.test.ts	"ModalNovaConta.vue — saldo inicial envia ""1.500"" como 1500.00"	passou	passou	Portado; mesmo arquivo e fullName
+components/ui/__tests__/ModalNovaConta.test.ts	"ModalNovaConta.vue — saldo inicial envia ""1.500,50"" como 1500.50"	passou	passou	Portado; mesmo arquivo e fullName
+components/ui/__tests__/ModalNovaConta.test.ts	"ModalNovaConta.vue — saldo inicial envia ""1500,50"" como 1500.50"	passou	passou	Portado; mesmo arquivo e fullName
+components/ui/__tests__/ModalNovaConta.test.ts	"ModalNovaConta.vue — saldo inicial envia ""1500.50"" como 1500.50"	passou	passou	Portado; mesmo arquivo e fullName
+components/ui/__tests__/ModalNovaConta.test.ts	"ModalNovaConta.vue — saldo inicial envia ""99.90"" como 99.90"	passou	passou	Portado; mesmo arquivo e fullName
+components/ui/__tests__/ModalNovaConta.test.ts	"ModalNovaConta.vue — saldo inicial recusa ""1,234.56"" sem criar a conta"	passou	passou	Portado; mesmo arquivo e fullName
+components/ui/__tests__/ModalNovaConta.test.ts	"ModalNovaConta.vue — saldo inicial recusa ""1.234.56"" sem criar a conta"	passou	passou	Portado; mesmo arquivo e fullName
+components/ui/__tests__/ModalNovaConta.test.ts	"ModalNovaConta.vue — saldo inicial recusa ""1500.505"" sem criar a conta"	passou	passou	Portado; mesmo arquivo e fullName
+components/ui/__tests__/ModalNovaConta.test.ts	"ModalNovaConta.vue — saldo inicial recusa ""1e3"" sem criar a conta"	passou	passou	Portado; mesmo arquivo e fullName
+components/ui/__tests__/ModalNovaConta.test.ts	"ModalNovaConta.vue — saldo inicial recusa ""abc"" sem criar a conta"	passou	passou	Portado; mesmo arquivo e fullName
+components/ui/__tests__/ModalNovaConta.test.ts	ModalNovaConta.vue — tipo pré-escolhido abre em cartão de crédito quando veio do item Novo cartão	passou	passou	Portado; mesmo arquivo e fullName
+components/ui/__tests__/ModalNovaConta.test.ts	ModalNovaConta.vue — tipo pré-escolhido abre em conta corrente quando veio de Nova conta	passou	passou	Portado; mesmo arquivo e fullName
+components/ui/__tests__/ModalNovaConta.test.ts	ModalNovaConta.vue — tipo pré-escolhido deixa Adicionar conta no rodapé fixo, ao alcance do polegar (UXR-07)	passou	passou	Portado; mesmo arquivo e fullName
+components/ui/__tests__/ModalNovoAporte.test.ts	ModalNovoAporte desabilita o CTA e não envia quando a data é futura	passou	passou	Portado; mesmo arquivo e fullName
+components/ui/__tests__/ModalNovoAporte.test.ts	"ModalNovoAporte envia operation_type ""buy"" e a data escolhida ao registrar uma compra"	passou	passou	Portado; mesmo arquivo e fullName
+components/ui/__tests__/ModalNovoAporte.test.ts	"ModalNovoAporte envia operation_type ""sell"" ao alternar para venda"	passou	passou	Portado; mesmo arquivo e fullName
+components/ui/__tests__/ModalNovoAporte.test.ts	ModalNovoAporte exibe a mensagem de erro do backend e mantém o modal aberto quando a venda é rejeitada	passou	passou	Portado; mesmo arquivo e fullName
+components/ui/__tests__/ModalNovoAporte.test.ts	ModalNovoAporte pré-preenche a data com o dia local de hoje	passou	passou	Portado; mesmo arquivo e fullName
+components/ui/__tests__/ModalNovoLancamento.test.ts	ModalNovoLancamento deixa o botão de salvar no rodapé fixo, ao alcance do polegar	passou	passou	Portado; mesmo arquivo e fullName
+components/ui/__tests__/ModalNovoLancamento.test.ts	ModalNovoLancamento desabilita o CTA e não envia quando a data é futura	passou	passou	Portado; mesmo arquivo e fullName
+components/ui/__tests__/ModalNovoLancamento.test.ts	ModalNovoLancamento envia o portador opcional selecionado	passou	passou	Portado; mesmo arquivo e fullName
+components/ui/__tests__/ModalNovoLancamento.test.ts	ModalNovoLancamento fecha sem confirmação quando o rascunho está vazio	passou	passou	Portado; mesmo arquivo e fullName
+components/ui/__tests__/ModalNovoLancamento.test.ts	ModalNovoLancamento habilita o CTA e envia quando todos os campos são válidos, incluindo a data de hoje	passou	passou	Portado; mesmo arquivo e fullName
+components/ui/__tests__/ModalNovoLancamento.test.ts	ModalNovoLancamento mantém o rascunho e explica o erro quando salvar falha	passou	passou	Portado; mesmo arquivo e fullName
+components/ui/__tests__/ModalNovoLancamento.test.ts	ModalNovoLancamento pede confirmação antes de descartar um rascunho e preserva os dados ao cancelar	passou	passou	Portado; mesmo arquivo e fullName
+components/ui/__tests__/ModalNovoLancamento.test.ts	ModalNovoLancamento pré-preenche a data com o dia local de hoje	passou	passou	Portado; mesmo arquivo e fullName
+components/ui/__tests__/ModalStress.test.ts	QA Stress Test Suite — Modais de Interface ModalConfirmDelete — Confirmações Críticas emite evento de confirmação e executa callback onConfirm	passou	passou	Portado; mesmo arquivo e fullName
+components/ui/__tests__/ModalStress.test.ts	QA Stress Test Suite — Modais de Interface ModalNovaCategoria — Validação e Fechamento impede submissão com nome vazio ou apenas espaços	passou	passou	Portado; mesmo arquivo e fullName
+components/ui/__tests__/ModalStress.test.ts	QA Stress Test Suite — Modais de Interface ModalNovoLancamento — Stress & Race Conditions impede múltiplos disparos simultâneos (Double Click / Rapid Fire) no CTA de confirmação	passou	passou	Portado; mesmo arquivo e fullName
+components/ui/__tests__/ModalStress.test.ts	QA Stress Test Suite — Modais de Interface ModalNovoLancamento — Stress & Race Conditions suporta strings gigantes e caracteres especiais (Boundary & XSS) sem quebrar o layout/payload	passou	passou	Portado; mesmo arquivo e fullName
+components/ui/__tests__/PortfolioValueChip.test.ts	PortfolioValueChip never renders the old hardcoded placeholder values	passou	passou	Portado; mesmo arquivo e fullName
+components/ui/__tests__/PortfolioValueChip.test.ts	PortfolioValueChip renders 0,00 when totalCost is 0	passou	passou	Portado; mesmo arquivo e fullName
+components/ui/__tests__/PortfolioValueChip.test.ts	PortfolioValueChip renders the formatted total cost	passou	passou	Portado; mesmo arquivo e fullName
+components/ui/__tests__/PortfolioValueChip.test.ts	PortfolioValueChip renders the neutral variation chip instead of a percentage	passou	passou	Portado; mesmo arquivo e fullName
+components/ui/__tests__/ToastStack.test.ts	ToastStack runs the toast action and removes that toast	passou	passou	Portado; mesmo arquivo e fullName
+components/ui/__tests__/modals.test.ts	isFutureDate retorna false para data de hoje	passou	passou	Portado; mesmo arquivo e fullName
+components/ui/__tests__/modals.test.ts	isFutureDate retorna false para data passada	passou	passou	Portado; mesmo arquivo e fullName
+components/ui/__tests__/modals.test.ts	isFutureDate retorna true para amanhã	passou	passou	Portado; mesmo arquivo e fullName
+components/ui/__tests__/modals.test.ts	isFutureDate retorna true para data futura distante	passou	passou	Portado; mesmo arquivo e fullName
+composables/__tests__/useAccounts.test.ts	useAccounts createAccount appends the new account to accounts state	passou	passou	Portado; mesmo arquivo e fullName
+composables/__tests__/useAccounts.test.ts	useAccounts createAccount returns the created account	passou	passou	Portado; mesmo arquivo e fullName
+composables/__tests__/useAccounts.test.ts	useAccounts createAccount shows a success toast after creating an account	passou	passou	Portado; mesmo arquivo e fullName
+composables/__tests__/useAccounts.test.ts	useAccounts deleteAccount removes the account from state	passou	passou	Portado; mesmo arquivo e fullName
+composables/__tests__/useAccounts.test.ts	useAccounts deleteAccount shows success toast after deletion	passou	passou	Portado; mesmo arquivo e fullName
+composables/__tests__/useAccounts.test.ts	useAccounts fetchAccounts clears error state before a new fetch	passou	passou	Portado; mesmo arquivo e fullName
+composables/__tests__/useAccounts.test.ts	useAccounts fetchAccounts compartilha uma requisição só quando duas telas pedem contas ao mesmo tempo	passou	passou	Portado; mesmo arquivo e fullName
+composables/__tests__/useAccounts.test.ts	useAccounts fetchAccounts depois de criar uma conta, a próxima busca não reaproveita um GET iniciado antes	passou	passou	Portado; mesmo arquivo e fullName
+composables/__tests__/useAccounts.test.ts	useAccounts fetchAccounts populates accounts state with API response	passou	passou	Portado; mesmo arquivo e fullName
+composables/__tests__/useAccounts.test.ts	useAccounts fetchAccounts replaces accounts on subsequent fetch	passou	passou	Portado; mesmo arquivo e fullName
+composables/__tests__/useAccounts.test.ts	useAccounts fetchAccounts sets error state on API failure	passou	passou	Portado; mesmo arquivo e fullName
+composables/__tests__/useAccounts.test.ts	useAccounts fetchAccounts sets isLoading to false after a failed fetch	passou	passou	Portado; mesmo arquivo e fullName
+composables/__tests__/useAccounts.test.ts	useAccounts fetchAccounts sets isLoading to false after successful fetch	passou	passou	Portado; mesmo arquivo e fullName
+composables/__tests__/useAccounts.test.ts	useAccounts totalBalance handles a single account correctly	passou	passou	Portado; mesmo arquivo e fullName
+composables/__tests__/useAccounts.test.ts	useAccounts totalBalance ignores an account without balance yet (opening date in the future)	passou	passou	Portado; mesmo arquivo e fullName
+composables/__tests__/useAccounts.test.ts	useAccounts totalBalance returns 0 when accounts list is empty	passou	passou	Portado; mesmo arquivo e fullName
+composables/__tests__/useAccounts.test.ts	useAccounts totalBalance sums all account balances as a number	passou	passou	Portado; mesmo arquivo e fullName
+composables/__tests__/useAccounts.test.ts	useAccounts updateAccount replaces the matching account in state	passou	passou	Portado; mesmo arquivo e fullName
+composables/__tests__/useAccounts.test.ts	useAccounts updateAccount shows success toast after update	passou	passou	Portado; mesmo arquivo e fullName
+composables/__tests__/useAccountsKpis.test.ts	sumCheckingBalance ignores an account without balance yet (opening date in the future)	passou	passou	Portado; mesmo arquivo e fullName
+composables/__tests__/useAccountsKpis.test.ts	sumCheckingBalance returns 0 for an empty array	passou	passou	Portado; mesmo arquivo e fullName
+composables/__tests__/useAccountsKpis.test.ts	sumCheckingBalance returns 0 when every account is a credit card	passou	passou	Portado; mesmo arquivo e fullName
+composables/__tests__/useAccountsKpis.test.ts	sumCheckingBalance sums only accounts that are not credit cards	passou	passou	Portado; mesmo arquivo e fullName
+composables/__tests__/useAccountsKpis.test.ts	sumDebtCharges returns 0 for an empty array	passou	passou	Portado; mesmo arquivo e fullName
+composables/__tests__/useAccountsKpis.test.ts	sumDebtCharges sums encargos across debt ranking rows	passou	passou	Portado; mesmo arquivo e fullName
+composables/__tests__/useApi.test.ts	useApi acrescenta o token sem descartar os cabeçalhos da chamada	passou	passou	Portado; mesmo arquivo e fullName
+composables/__tests__/useApi.test.ts	useApi configures exponential retries for a waking API	passou	passou	Portado; mesmo arquivo e fullName
+composables/__tests__/useApi.test.ts	useApi conta a espera do aviso de servidor acordando, inclusive no raw	passou	passou	Portado; mesmo arquivo e fullName
+composables/__tests__/useApi.test.ts	useApi conta uma espera só quando o 401 dispara renovação e repetição	passou	passou	Portado; mesmo arquivo e fullName
+composables/__tests__/useApi.test.ts	useApi does nothing special for non-401 errors	passou	passou	Portado; mesmo arquivo e fullName
+composables/__tests__/useApi.test.ts	useApi never tries to refresh the refresh call itself	passou	passou	Portado; mesmo arquivo e fullName
+composables/__tests__/useApi.test.ts	useApi rajada de 401 ao encerrar a sessão, nenhuma busca em voo é reaproveitada pelo próximo login	passou	passou	Portado; mesmo arquivo e fullName
+composables/__tests__/useApi.test.ts	useApi rajada de 401 com o refresh recusado, encerra a sessão uma vez só	passou	passou	Portado; mesmo arquivo e fullName
+composables/__tests__/useApi.test.ts	useApi rajada de 401 dez chamadas com 401 simultâneo fazem um refresh só e todas são repetidas	passou	passou	Portado; mesmo arquivo e fullName
+composables/__tests__/useApi.test.ts	useApi rajada de 401 falha transitória no refresh preserva a sessão	passou	passou	Portado; mesmo arquivo e fullName
+composables/__tests__/useApi.test.ts	useApi redirects to /login without a toast when there was no token	passou	passou	Portado; mesmo arquivo e fullName
+composables/__tests__/useApi.test.ts	useApi renews the token and replays a raw request too	passou	passou	Portado; mesmo arquivo e fullName
+composables/__tests__/useApi.test.ts	useApi renews the token and replays the request when the access token expired	passou	passou	Portado; mesmo arquivo e fullName
+composables/__tests__/useApi.test.ts	useApi retry mantém o retry configurado nas leituras	passou	passou	Portado; mesmo arquivo e fullName
+composables/__tests__/useApi.test.ts	useApi retry não repete DELETE em 502/503/504: a mutação pode ter sido aplicada	passou	passou	Portado; mesmo arquivo e fullName
+composables/__tests__/useApi.test.ts	useApi retry não repete PATCH em 502/503/504: a mutação pode ter sido aplicada	passou	passou	Portado; mesmo arquivo e fullName
+composables/__tests__/useApi.test.ts	useApi retry não repete POST em 502/503/504: a mutação pode ter sido aplicada	passou	passou	Portado; mesmo arquivo e fullName
+composables/__tests__/useApi.test.ts	useApi retry não repete PUT em 502/503/504: a mutação pode ter sido aplicada	passou	passou	Portado; mesmo arquivo e fullName
+composables/__tests__/useApi.test.ts	useApi retry o refresh também não é repetido automaticamente	passou	passou	Portado; mesmo arquivo e fullName
+composables/__tests__/useApi.test.ts	useApi shows a session-expired toast and redirects to /login when the refresh is refused	passou	passou	Portado; mesmo arquivo e fullName
+composables/__tests__/useAuth.test.ts	useAuth fetchCurrentUser populates user from GET /api/v1/users/me	passou	passou	Portado; mesmo arquivo e fullName
+composables/__tests__/useAuth.test.ts	useAuth fetchCurrentUser propagates errors without swallowing them (caller decides how to handle)	passou	passou	Portado; mesmo arquivo e fullName
+composables/__tests__/useAuth.test.ts	useAuth isAuthenticated is false without a token and true once one is set	passou	passou	Portado; mesmo arquivo e fullName
+composables/__tests__/useAuth.test.ts	useAuth login propagates errors without touching state	passou	passou	Portado; mesmo arquivo e fullName
+composables/__tests__/useAuth.test.ts	useAuth login stores the token and user, then navigates to /dashboard	passou	passou	Portado; mesmo arquivo e fullName
+composables/__tests__/useAuth.test.ts	useAuth logout calls the backend logout endpoint, clears token and user, then navigates to /login	passou	passou	Portado; mesmo arquivo e fullName
+composables/__tests__/useAuth.test.ts	useAuth logout clears local session even when the backend call fails	passou	passou	Portado; mesmo arquivo e fullName
+composables/__tests__/useAuth.test.ts	useAuth logout esquece buscas em voo para o próximo usuário não receber dados do anterior	passou	passou	Portado; mesmo arquivo e fullName
+composables/__tests__/useAuth.test.ts	useAuth signUp creates the account without storing a session or navigating	passou	passou	Portado; mesmo arquivo e fullName
+composables/__tests__/useAuth.test.ts	useAuth signUp propagates validation errors without creating a session	passou	passou	Portado; mesmo arquivo e fullName
+composables/__tests__/useAuth.test.ts	useAuth updateProfile PATCHes /users/me and replaces the cached user with the saved profile	passou	passou	Portado; mesmo arquivo e fullName
+composables/__tests__/useBudgetKpis.test.ts	budgetSpentRatio can exceed 1 when over budget, without clamping	passou	passou	Portado; mesmo arquivo e fullName
+composables/__tests__/useBudgetKpis.test.ts	budgetSpentRatio divides spent by allocated	passou	passou	Portado; mesmo arquivo e fullName
+composables/__tests__/useBudgetKpis.test.ts	budgetSpentRatio returns null when allocated is negative	passou	passou	Portado; mesmo arquivo e fullName
+composables/__tests__/useBudgetKpis.test.ts	budgetSpentRatio returns null when allocated is zero	passou	passou	Portado; mesmo arquivo e fullName
+composables/__tests__/useBudgetKpis.test.ts	freeAmount can be negative when spent exceeds allocated	passou	passou	Portado; mesmo arquivo e fullName
+composables/__tests__/useBudgetKpis.test.ts	freeAmount subtracts spent from allocated	passou	passou	Portado; mesmo arquivo e fullName
+composables/__tests__/useBudgets.test.ts	useBudgets createBudget appends the new budget to budgets state	passou	passou	Portado; mesmo arquivo e fullName
+composables/__tests__/useBudgets.test.ts	useBudgets createBudget returns the created budget	passou	passou	Portado; mesmo arquivo e fullName
+composables/__tests__/useBudgets.test.ts	useBudgets createBudget shows success toast after creation	passou	passou	Portado; mesmo arquivo e fullName
+composables/__tests__/useBudgets.test.ts	useBudgets deleteBudget removes the budget from state	passou	passou	Portado; mesmo arquivo e fullName
+composables/__tests__/useBudgets.test.ts	useBudgets deleteBudget shows success toast after deletion	passou	passou	Portado; mesmo arquivo e fullName
+composables/__tests__/useBudgets.test.ts	useBudgets fetchBudgets passes empty query when year/month are omitted	passou	passou	Portado; mesmo arquivo e fullName
+composables/__tests__/useBudgets.test.ts	useBudgets fetchBudgets passes year and month as query params when provided	passou	passou	Portado; mesmo arquivo e fullName
+composables/__tests__/useBudgets.test.ts	useBudgets fetchBudgets populates budgets state with API response	passou	passou	Portado; mesmo arquivo e fullName
+composables/__tests__/useBudgets.test.ts	useBudgets fetchBudgets sets isLoading to false after successful fetch	passou	passou	Portado; mesmo arquivo e fullName
+composables/__tests__/useBudgets.test.ts	useBudgets fetchBudgets sets isLoading to false and error on a failed fetch	passou	passou	Portado; mesmo arquivo e fullName
+composables/__tests__/useBudgets.test.ts	useBudgets fetchSummary defaults to current year/month when no args provided	passou	passou	Portado; mesmo arquivo e fullName
+composables/__tests__/useBudgets.test.ts	useBudgets fetchSummary exposes natureza and recorrencia fields correctly	passou	passou	Portado; mesmo arquivo e fullName
+composables/__tests__/useBudgets.test.ts	useBudgets fetchSummary exposes numeric budget fields correctly	passou	passou	Portado; mesmo arquivo e fullName
+composables/__tests__/useBudgets.test.ts	useBudgets fetchSummary ignores an old summary after switching month	passou	passou	Portado; mesmo arquivo e fullName
+composables/__tests__/useBudgets.test.ts	useBudgets fetchSummary mostra erro, e não valores, quando a API ainda está na versão anterior	passou	passou	Portado; mesmo arquivo e fullName
+composables/__tests__/useBudgets.test.ts	useBudgets fetchSummary populates summary state with API response	passou	passou	Portado; mesmo arquivo e fullName
+composables/__tests__/useBudgets.test.ts	useBudgets fetchSummary sets isLoading to false and error on a failed fetch	passou	passou	Portado; mesmo arquivo e fullName
+composables/__tests__/useBudgets.test.ts	useBudgets fetchSummary sets summary to empty array when API returns none	passou	passou	Portado; mesmo arquivo e fullName
+composables/__tests__/useBudgets.test.ts	useBudgets fetchSummary uses provided year and month when given	passou	passou	Portado; mesmo arquivo e fullName
+composables/__tests__/useCategories.test.ts	useCategories fetchCategories compartilha uma requisição só quando duas telas pedem categorias ao mesmo tempo	passou	passou	Portado; mesmo arquivo e fullName
+composables/__tests__/useCategories.test.ts	useCategories fetchCategories sets isLoading to false and error on a failed fetch	passou	passou	Portado; mesmo arquivo e fullName
+composables/__tests__/useCategories.test.ts	useCategories fetchCategories uma busca iniciada antes de criar não desfaz a lista nova quando termina depois	passou	passou	Portado; mesmo arquivo e fullName
+composables/__tests__/useCategories.test.ts	useCategories updateCategory calls PATCH on the correct endpoint with the given payload	passou	passou	Portado; mesmo arquivo e fullName
+composables/__tests__/useCategories.test.ts	useCategories updateCategory leaves other categories in state untouched	passou	passou	Portado; mesmo arquivo e fullName
+composables/__tests__/useCategories.test.ts	useCategories updateCategory propagates API errors without mutating local state	passou	passou	Portado; mesmo arquivo e fullName
+composables/__tests__/useCategories.test.ts	useCategories updateCategory replaces the matching category in state with the API response	passou	passou	Portado; mesmo arquivo e fullName
+composables/__tests__/useCategories.test.ts	useCategories updateCategory shows a success toast after updating	passou	passou	Portado; mesmo arquivo e fullName
+composables/__tests__/useConnectionStatus.test.ts	useConnectionStatus reflete navigator.onLine e reage aos eventos do navegador	passou	passou	Portado; mesmo arquivo e fullName
+composables/__tests__/useDashboardKpis.test.ts	isDebtAlarmVisible is false when the report is null	passou	passou	Portado; mesmo arquivo e fullName
+composables/__tests__/useDashboardKpis.test.ts	isDebtAlarmVisible is false when the top-ranked card has zero charges	passou	passou	Portado; mesmo arquivo e fullName
+composables/__tests__/useDashboardKpis.test.ts	isDebtAlarmVisible is false when there are no cards	passou	passou	Portado; mesmo arquivo e fullName
+composables/__tests__/useDashboardKpis.test.ts	isDebtAlarmVisible is true when the top-ranked card has charges	passou	passou	Portado; mesmo arquivo e fullName
+composables/__tests__/useDashboardKpis.test.ts	mapNaturezaSplitToBars maps each row to a bar with its category color	passou	passou	Portado; mesmo arquivo e fullName
+composables/__tests__/useDashboardKpis.test.ts	mapNaturezaSplitToBars returns an empty array for an empty input	passou	passou	Portado; mesmo arquivo e fullName
+composables/__tests__/useDashboardKpis.test.ts	pctOfIncome divides total by income	passou	passou	Portado; mesmo arquivo e fullName
+composables/__tests__/useDashboardKpis.test.ts	pctOfIncome returns null when income is negative	passou	passou	Portado; mesmo arquivo e fullName
+composables/__tests__/useDashboardKpis.test.ts	pctOfIncome returns null when income is null	passou	passou	Portado; mesmo arquivo e fullName
+composables/__tests__/useDashboardKpis.test.ts	pctOfIncome returns null when income is zero	passou	passou	Portado; mesmo arquivo e fullName
+composables/__tests__/useDashboardKpis.test.ts	pickIncomeHighlight ignores credits whose category is not income	passou	passou	Portado; mesmo arquivo e fullName
+composables/__tests__/useDashboardKpis.test.ts	pickIncomeHighlight ignores debit transactions even with an income category	passou	passou	Portado; mesmo arquivo e fullName
+composables/__tests__/useDashboardKpis.test.ts	pickIncomeHighlight ignores transactions without a category_id	passou	passou	Portado; mesmo arquivo e fullName
+composables/__tests__/useDashboardKpis.test.ts	pickIncomeHighlight returns null when there are no transactions	passou	passou	Portado; mesmo arquivo e fullName
+composables/__tests__/useDashboardKpis.test.ts	pickIncomeHighlight returns the largest credit transaction with an income category	passou	passou	Portado; mesmo arquivo e fullName
+composables/__tests__/useFormatters.test.ts	currentMonthLabel capitaliza a primeira letra do mês	passou	passou	Portado; mesmo arquivo e fullName
+composables/__tests__/useFormatters.test.ts	currentMonthLabel retorna mês abreviado e ano	passou	passou	Portado; mesmo arquivo e fullName
+composables/__tests__/useFormatters.test.ts	daysLeftInMonth no último dia retorna 0	passou	passou	Portado; mesmo arquivo e fullName
+composables/__tests__/useFormatters.test.ts	daysLeftInMonth retorna 8 em 22 de junho de 2026	passou	passou	Portado; mesmo arquivo e fullName
+composables/__tests__/useFormatters.test.ts	daysLeftInMonth retorna número >= 0 e <= 31	passou	passou	Portado; mesmo arquivo e fullName
+composables/__tests__/useFormatters.test.ts	fmtMonthFull capitaliza a primeira letra do mês	passou	passou	Portado; mesmo arquivo e fullName
+composables/__tests__/useFormatters.test.ts	fmtMonthFull retorna mês por extenso e ano	passou	passou	Portado; mesmo arquivo e fullName
+composables/__tests__/useFormatters.test.ts	"formatDaysAgo retorna ""atualizado hoje"" para o momento atual"	passou	passou	Portado; mesmo arquivo e fullName
+composables/__tests__/useFormatters.test.ts	"formatDaysAgo retorna ""atualizado há 1 dia"" para ontem"	passou	passou	Portado; mesmo arquivo e fullName
+composables/__tests__/useFormatters.test.ts	"formatDaysAgo retorna ""atualizado há 1 mês"" para 30-59 dias"	passou	passou	Portado; mesmo arquivo e fullName
+composables/__tests__/useFormatters.test.ts	"formatDaysAgo retorna ""atualizado há N dias"" para menos de 30 dias"	passou	passou	Portado; mesmo arquivo e fullName
+composables/__tests__/useFormatters.test.ts	"formatDaysAgo retorna ""atualizado há N meses"" para 60+ dias"	passou	passou	Portado; mesmo arquivo e fullName
+composables/__tests__/useFormatters.test.ts	"parseBRLAmount parseBRLAmount(""  1.234,56  "") === 1234.56"	passou	passou	Portado; mesmo arquivo e fullName
+composables/__tests__/useFormatters.test.ts	"parseBRLAmount parseBRLAmount("""") === null"	passou	passou	Portado; mesmo arquivo e fullName
+composables/__tests__/useFormatters.test.ts	"parseBRLAmount parseBRLAmount(""-1234,56"") === -1234.56"	passou	passou	Portado; mesmo arquivo e fullName
+composables/__tests__/useFormatters.test.ts	"parseBRLAmount parseBRLAmount(""0"") === 0"	passou	passou	Portado; mesmo arquivo e fullName
+composables/__tests__/useFormatters.test.ts	"parseBRLAmount parseBRLAmount(""0,00"") === 0"	passou	passou	Portado; mesmo arquivo e fullName
+composables/__tests__/useFormatters.test.ts	"parseBRLAmount parseBRLAmount(""1,234,56"") === null"	passou	passou	Portado; mesmo arquivo e fullName
+composables/__tests__/useFormatters.test.ts	"parseBRLAmount parseBRLAmount(""1,234.56"") === null"	passou	passou	Portado; mesmo arquivo e fullName
+composables/__tests__/useFormatters.test.ts	"parseBRLAmount parseBRLAmount(""1.234,56"") === 1234.56"	passou	passou	Portado; mesmo arquivo e fullName
+composables/__tests__/useFormatters.test.ts	"parseBRLAmount parseBRLAmount(""1.234.56"") === null"	passou	passou	Portado; mesmo arquivo e fullName
+composables/__tests__/useFormatters.test.ts	"parseBRLAmount parseBRLAmount(""1.234.567,89"") === 1234567.89"	passou	passou	Portado; mesmo arquivo e fullName
+composables/__tests__/useFormatters.test.ts	"parseBRLAmount parseBRLAmount(""1234,56"") === 1234.56"	passou	passou	Portado; mesmo arquivo e fullName
+composables/__tests__/useFormatters.test.ts	"parseBRLAmount parseBRLAmount(""1234.56"") === 1234.56"	passou	passou	Portado; mesmo arquivo e fullName
+composables/__tests__/useFormatters.test.ts	"parseBRLAmount parseBRLAmount(""R$ 1.234,56"") === 1234.56"	passou	passou	Portado; mesmo arquivo e fullName
+composables/__tests__/useFormatters.test.ts	"parseBRLAmount parseBRLAmount(""abc"") === null"	passou	passou	Portado; mesmo arquivo e fullName
+composables/__tests__/useFormatters.test.ts	todayISO / isFutureDate — boundary de meia-noite em America/Sao_Paulo (UTC-3) isFutureDate() nunca rejeita o resultado de todayISO() como futuro	passou	passou	Portado; mesmo arquivo e fullName
+composables/__tests__/useFormatters.test.ts	todayISO / isFutureDate — boundary de meia-noite em America/Sao_Paulo (UTC-3) isFutureDate() rejeita o dia seguinte local mesmo perto da virada de UTC	passou	passou	Portado; mesmo arquivo e fullName
+composables/__tests__/useFormatters.test.ts	todayISO / isFutureDate — boundary de meia-noite em America/Sao_Paulo (UTC-3) todayISO() usa o dia calendário local, não o dia UTC	passou	passou	Portado; mesmo arquivo e fullName
+composables/__tests__/useFormatters.test.ts	useFormatters date formatting formats a date-only ISO as day + short month	passou	passou	Portado; mesmo arquivo e fullName
+composables/__tests__/useFormatters.test.ts	useFormatters date formatting formats a date-only ISO as full pt-BR date	passou	passou	Portado; mesmo arquivo e fullName
+composables/__tests__/useFormatters.test.ts	useFormatters date formatting keeps the calendar day on a month boundary	passou	passou	Portado; mesmo arquivo e fullName
+composables/__tests__/useFormatters.test.ts	useFormatters date formatting keeps the calendar day on a year boundary	passou	passou	Portado; mesmo arquivo e fullName
+composables/__tests__/useFormatters.test.ts	useFormatters deltaClass returns val-negative for negative values	passou	passou	Portado; mesmo arquivo e fullName
+composables/__tests__/useFormatters.test.ts	useFormatters deltaClass returns val-neutral for zero	passou	passou	Portado; mesmo arquivo e fullName
+composables/__tests__/useFormatters.test.ts	useFormatters deltaClass returns val-positive for positive values	passou	passou	Portado; mesmo arquivo e fullName
+composables/__tests__/useFormatters.test.ts	useFormatters deltaSign returns ▲ for positive values	passou	passou	Portado; mesmo arquivo e fullName
+composables/__tests__/useFormatters.test.ts	useFormatters deltaSign returns ▲ for zero	passou	passou	Portado; mesmo arquivo e fullName
+composables/__tests__/useFormatters.test.ts	useFormatters deltaSign returns ▼ for negative values	passou	passou	Portado; mesmo arquivo e fullName
+composables/__tests__/useFormatters.test.ts	useFormatters formatBRL always has two decimal places	passou	passou	Portado; mesmo arquivo e fullName
+composables/__tests__/useFormatters.test.ts	useFormatters formatBRL formats a typical decimal value	passou	passou	Portado; mesmo arquivo e fullName
+composables/__tests__/useFormatters.test.ts	useFormatters formatBRL formats negative values	passou	passou	Portado; mesmo arquivo e fullName
+composables/__tests__/useFormatters.test.ts	useFormatters formatBRL formats one million	passou	passou	Portado; mesmo arquivo e fullName
+composables/__tests__/useFormatters.test.ts	useFormatters formatBRL formats zero	passou	passou	Portado; mesmo arquivo e fullName
+composables/__tests__/useFormatters.test.ts	useFormatters formatBRL includes BRL currency symbol	passou	passou	Portado; mesmo arquivo e fullName
+composables/__tests__/useFormatters.test.ts	useFormatters formatBRLCompact compacts millions	passou	passou	Portado; mesmo arquivo e fullName
+composables/__tests__/useFormatters.test.ts	useFormatters formatBRLCompact compacts thousands	passou	passou	Portado; mesmo arquivo e fullName
+composables/__tests__/useFormatters.test.ts	useFormatters formatBRLCompact includes BRL currency symbol	passou	passou	Portado; mesmo arquivo e fullName
+composables/__tests__/useFormatters.test.ts	useFormatters formatPercent formats a fraction (0.05 → ~5%)	passou	passou	Portado; mesmo arquivo e fullName
+composables/__tests__/useFormatters.test.ts	useFormatters formatPercent formats zero without sign	passou	passou	Portado; mesmo arquivo e fullName
+composables/__tests__/useFormatters.test.ts	useFormatters formatPercent shows negative sign for negative values	passou	passou	Portado; mesmo arquivo e fullName
+composables/__tests__/useFormatters.test.ts	useFormatters formatPercent shows positive sign for positive values	passou	passou	Portado; mesmo arquivo e fullName
+composables/__tests__/useFormatters.test.ts	useFormatters formatPercentRaw formats 100 as ~100%	passou	passou	Portado; mesmo arquivo e fullName
+composables/__tests__/useFormatters.test.ts	useFormatters formatPercentRaw formats raw percentage (5 → ~5%)	passou	passou	Portado; mesmo arquivo e fullName
+composables/__tests__/useImport.test.ts	useImport confirmImport SEC-17: keeps the signed token intact when member_id is set on a row	passou	passou	Portado; mesmo arquivo e fullName
+composables/__tests__/useImport.test.ts	useImport confirmImport envia kind transfer somente para as linhas marcadas como transferência	passou	passou	Portado; mesmo arquivo e fullName
+composables/__tests__/useImport.test.ts	useImport confirmImport passes through a member_id set on a row to /api/v1/imports/confirm	passou	passou	Portado; mesmo arquivo e fullName
+composables/__tests__/useImport.test.ts	useImport confirmImport sends rows and account_id to /api/v1/imports/confirm	passou	passou	Portado; mesmo arquivo e fullName
+composables/__tests__/useImport.test.ts	useImport confirmImport sets error and isLoading=false on confirm failure	passou	passou	Portado; mesmo arquivo e fullName
+composables/__tests__/useImport.test.ts	useImport confirmImport sets result and clears preview on success	passou	passou	Portado; mesmo arquivo e fullName
+composables/__tests__/useImport.test.ts	useImport fetchImports lê só os lotes de importação do log de auditoria	passou	passou	Portado; mesmo arquivo e fullName
+composables/__tests__/useImport.test.ts	useImport previewFile exposes suggested_member_id from the backend on preview rows	passou	passou	Portado; mesmo arquivo e fullName
+composables/__tests__/useImport.test.ts	useImport previewFile sends CSV files to /api/v1/imports/csv_preview with the destination account	passou	passou	Portado; mesmo arquivo e fullName
+composables/__tests__/useImport.test.ts	useImport previewFile sends FormData with file to /api/v1/imports/preview	passou	passou	Portado; mesmo arquivo e fullName
+composables/__tests__/useImport.test.ts	useImport previewFile sets error and isLoading=false when preview fails	passou	passou	Portado; mesmo arquivo e fullName
+composables/__tests__/useImport.test.ts	useImport previewFile sets preview state on successful PDF preview	passou	passou	Portado; mesmo arquivo e fullName
+composables/__tests__/useImport.test.ts	useImport previewFile shows the backend 422 message when CSV columns are not recognized	passou	passou	Portado; mesmo arquivo e fullName
+composables/__tests__/useImport.test.ts	useImport reset clears result and error	passou	passou	Portado; mesmo arquivo e fullName
+composables/__tests__/useInvestments.test.ts	useInvestments fetchInvestments clears a previous error on a successful fetch	passou	passou	Portado; mesmo arquivo e fullName
+composables/__tests__/useInvestments.test.ts	useInvestments fetchInvestments populates investments state with API response	passou	passou	Portado; mesmo arquivo e fullName
+composables/__tests__/useInvestments.test.ts	useInvestments fetchInvestments sets isLoading to false and error on a failed fetch	passou	passou	Portado; mesmo arquivo e fullName
+composables/__tests__/useInvestments.test.ts	useInvestments fetchPortfolio populates portfolio state with API response	passou	passou	Portado; mesmo arquivo e fullName
+composables/__tests__/useInvestments.test.ts	useInvestments fetchPortfolio sets error on a failed fetch	passou	passou	Portado; mesmo arquivo e fullName
+composables/__tests__/useLancamentoForm.test.ts	buildPayload maps each tipo onto the transaction_type the API expects	passou	passou	Portado; mesmo arquivo e fullName
+composables/__tests__/useLancamentoForm.test.ts	buildPayload preserves the transaction kind when editing a refund	passou	passou	Portado; mesmo arquivo e fullName
+composables/__tests__/useLancamentoForm.test.ts	buildPayload sends no account_id when none was chosen, and a null category as null	passou	passou	Portado; mesmo arquivo e fullName
+composables/__tests__/useLancamentoForm.test.ts	buildPayload sends null member_id to clear a portador and restores it while editing	passou	passou	Portado; mesmo arquivo e fullName
+composables/__tests__/useLancamentoForm.test.ts	buildPayload sends the amount as a plain decimal string and trims the description	passou	passou	Portado; mesmo arquivo e fullName
+composables/__tests__/useLancamentoForm.test.ts	fillFrom loads a transaction into the form and clears a previous error	passou	passou	Portado; mesmo arquivo e fullName
+composables/__tests__/useLancamentoForm.test.ts	fillFrom round-trips the amount back to the same value when submitted unedited	passou	passou	Portado; mesmo arquivo e fullName
+composables/__tests__/useLancamentoForm.test.ts	fillFrom writes the amount in the BR format the input expects, with two decimals	passou	passou	Portado; mesmo arquivo e fullName
+composables/__tests__/useLancamentoForm.test.ts	txTypeToTipo maps the API transaction_type onto the form tipo	passou	passou	Portado; mesmo arquivo e fullName
+composables/__tests__/useLancamentoForm.test.ts	validate accepts today, which is the default	passou	passou	Portado; mesmo arquivo e fullName
+composables/__tests__/useLancamentoForm.test.ts	validate rejects a description made only of whitespace	passou	passou	Portado; mesmo arquivo e fullName
+composables/__tests__/useLancamentoForm.test.ts	validate rejects a future date	passou	passou	Portado; mesmo arquivo e fullName
+composables/__tests__/useLancamentoForm.test.ts	validate rejects an amount that does not parse	passou	passou	Portado; mesmo arquivo e fullName
+composables/__tests__/useLancamentoForm.test.ts	validate rejects zero and negative amounts	passou	passou	Portado; mesmo arquivo e fullName
+composables/__tests__/useMemberSpending.test.ts	fetchMemberSpends calls apiFetch once per member with year/month/member_id in the query	passou	passou	Portado; mesmo arquivo e fullName
+composables/__tests__/useMemberSpending.test.ts	fetchMemberSpends falls back to totalDebits 0 for a member whose fetch rejects, without throwing	passou	passou	Portado; mesmo arquivo e fullName
+composables/__tests__/useMemberSpending.test.ts	fetchMemberSpends fetches one report per member and returns distinct totals with no cross-talk	passou	passou	Portado; mesmo arquivo e fullName
+composables/__tests__/useMemberSpending.test.ts	fetchMemberSpends returns an empty array for an empty memberIds list	passou	passou	Portado; mesmo arquivo e fullName
+composables/__tests__/useMemberSpending.test.ts	toMemberSpendList maps results to memberId/totalDebits pairs, preserving order	passou	passou	Portado; mesmo arquivo e fullName
+composables/__tests__/useMemberSpending.test.ts	toMemberSpendList returns an empty array for an empty input	passou	passou	Portado; mesmo arquivo e fullName
+composables/__tests__/useMemberSpending.test.ts	toMemberSpendList returns totalDebits 0 when the report is null	passou	passou	Portado; mesmo arquivo e fullName
+composables/__tests__/useMembers.test.ts	useMembers createMember appends the new member to members state	passou	passou	Portado; mesmo arquivo e fullName
+composables/__tests__/useMembers.test.ts	useMembers createMember returns the created member	passou	passou	Portado; mesmo arquivo e fullName
+composables/__tests__/useMembers.test.ts	useMembers createMember shows a success toast after creating a member	passou	passou	Portado; mesmo arquivo e fullName
+composables/__tests__/useMembers.test.ts	useMembers deleteMember removes the member from state	passou	passou	Portado; mesmo arquivo e fullName
+composables/__tests__/useMembers.test.ts	useMembers deleteMember shows success toast after deletion	passou	passou	Portado; mesmo arquivo e fullName
+composables/__tests__/useMembers.test.ts	useMembers fetchMembers clears error state before a new fetch	passou	passou	Portado; mesmo arquivo e fullName
+composables/__tests__/useMembers.test.ts	useMembers fetchMembers compartilha uma requisição só quando duas telas pedem portadores ao mesmo tempo	passou	passou	Portado; mesmo arquivo e fullName
+composables/__tests__/useMembers.test.ts	useMembers fetchMembers populates members state with API response	passou	passou	Portado; mesmo arquivo e fullName
+composables/__tests__/useMembers.test.ts	useMembers fetchMembers replaces members on subsequent fetch	passou	passou	Portado; mesmo arquivo e fullName
+composables/__tests__/useMembers.test.ts	useMembers fetchMembers sets error state on API failure	passou	passou	Portado; mesmo arquivo e fullName
+composables/__tests__/useMembers.test.ts	useMembers fetchMembers sets isLoading to false after successful fetch	passou	passou	Portado; mesmo arquivo e fullName
+composables/__tests__/useMembers.test.ts	useMembers fetchMembers uma busca iniciada antes de criar não desfaz a lista nova quando termina depois	passou	passou	Portado; mesmo arquivo e fullName
+composables/__tests__/useMembers.test.ts	useMembers updateMember replaces the matching member in state	passou	passou	Portado; mesmo arquivo e fullName
+composables/__tests__/useMembers.test.ts	useMembers updateMember shows success toast after update	passou	passou	Portado; mesmo arquivo e fullName
+composables/__tests__/useOnboarding.test.ts	useOnboarding creates a budget for the goal category when savingsGoal is a valid amount	passou	passou	Portado; mesmo arquivo e fullName
+composables/__tests__/useOnboarding.test.ts	useOnboarding creates a category from the selected goal	passou	passou	Portado; mesmo arquivo e fullName
+composables/__tests__/useOnboarding.test.ts	useOnboarding creates no account when no bank is selected	passou	passou	Portado; mesmo arquivo e fullName
+composables/__tests__/useOnboarding.test.ts	useOnboarding creates one account per selected bank	passou	passou	Portado; mesmo arquivo e fullName
+composables/__tests__/useOnboarding.test.ts	useOnboarding does not create a budget when savingsGoal is empty or zero	passou	passou	Portado; mesmo arquivo e fullName
+composables/__tests__/useOnboarding.test.ts	useOnboarding does nothing when no goal and no banks are selected	passou	passou	Portado; mesmo arquivo e fullName
+composables/__tests__/useReports.test.ts	useReports fetchDataHealth populates dataHealth state with API response	passou	passou	Portado; mesmo arquivo e fullName
+composables/__tests__/useReports.test.ts	useReports fetchDataHealth sets error on a failed fetch	passou	passou	Portado; mesmo arquivo e fullName
+composables/__tests__/useReports.test.ts	useReports fetchDebtRanking calls the debt_ranking endpoint with no query params	passou	passou	Portado; mesmo arquivo e fullName
+composables/__tests__/useReports.test.ts	useReports fetchDebtRanking populates debtRanking state with API response	passou	passou	Portado; mesmo arquivo e fullName
+composables/__tests__/useReports.test.ts	useReports fetchDebtRanking preserves null pagamento_minimo and iof_projetado without coercion	passou	passou	Portado; mesmo arquivo e fullName
+composables/__tests__/useReports.test.ts	useReports fetchDebtRanking sets error on a failed fetch	passou	passou	Portado; mesmo arquivo e fullName
+composables/__tests__/useReports.test.ts	useReports fetchDebtRanking sets isLoading to false after successful fetch	passou	passou	Portado; mesmo arquivo e fullName
+composables/__tests__/useReports.test.ts	useReports fetchMonthly defaults to current year/month when no args provided	passou	passou	Portado; mesmo arquivo e fullName
+composables/__tests__/useReports.test.ts	useReports fetchMonthly passes member_id as a query param when provided	passou	passou	Portado; mesmo arquivo e fullName
+composables/__tests__/useReports.test.ts	useReports fetchMonthly passes year and month as query params when provided	passou	passou	Portado; mesmo arquivo e fullName
+composables/__tests__/useReports.test.ts	useReports fetchMonthly populates monthly state with API response	passou	passou	Portado; mesmo arquivo e fullName
+composables/__tests__/useReports.test.ts	useReports fetchMonthly sets error on a failed fetch	passou	passou	Portado; mesmo arquivo e fullName
+composables/__tests__/useReports.test.ts	useReports fetchMonthly sets isLoading to false after successful fetch	passou	passou	Portado; mesmo arquivo e fullName
+composables/__tests__/useReports.test.ts	useReports fetchMonthlySeries passes the window and the member as query params	passou	passou	Portado; mesmo arquivo e fullName
+composables/__tests__/useReports.test.ts	useReports fetchMonthlySeries populates monthlySeries state with API response	passou	passou	Portado; mesmo arquivo e fullName
+composables/__tests__/useReports.test.ts	useReports fetchMonthlySeries sets error on a failed fetch	passou	passou	Portado; mesmo arquivo e fullName
+composables/__tests__/useReports.test.ts	useReports fetchNaturezaSplit defaults to current year/month when no args provided	passou	passou	Portado; mesmo arquivo e fullName
+composables/__tests__/useReports.test.ts	useReports fetchNaturezaSplit passes member_id as a query param when provided	passou	passou	Portado; mesmo arquivo e fullName
+composables/__tests__/useReports.test.ts	useReports fetchNaturezaSplit passes year and month as query params when provided	passou	passou	Portado; mesmo arquivo e fullName
+composables/__tests__/useReports.test.ts	useReports fetchNaturezaSplit populates naturezaSplit state with API response	passou	passou	Portado; mesmo arquivo e fullName
+composables/__tests__/useReports.test.ts	useReports fetchNaturezaSplit sets error on a failed fetch	passou	passou	Portado; mesmo arquivo e fullName
+composables/__tests__/useReports.test.ts	useReports fetchNaturezaSplit sets isLoading to false after successful fetch	passou	passou	Portado; mesmo arquivo e fullName
+composables/__tests__/useReports.test.ts	useReports fetchNetWorth populates netWorth state with API response	passou	passou	Portado; mesmo arquivo e fullName
+composables/__tests__/useReports.test.ts	useReports fetchNetWorth sets error on a failed fetch	passou	passou	Portado; mesmo arquivo e fullName
+composables/__tests__/useReports.test.ts	useReports fetchNetWorth sets isLoading to false after successful fetch	passou	passou	Portado; mesmo arquivo e fullName
+composables/__tests__/useReports.test.ts	useReports fetchReimbursementCoverage defaults to current year/month when no args provided	passou	passou	Portado; mesmo arquivo e fullName
+composables/__tests__/useReports.test.ts	useReports fetchReimbursementCoverage passes year, month and category_id as query params when provided	passou	passou	Portado; mesmo arquivo e fullName
+composables/__tests__/useReports.test.ts	useReports fetchReimbursementCoverage populates reimbursementCoverage state with API response	passou	passou	Portado; mesmo arquivo e fullName
+composables/__tests__/useReports.test.ts	useReports fetchReimbursementCoverage preserves null coverage_pct and true alert values without coercion	passou	passou	Portado; mesmo arquivo e fullName
+composables/__tests__/useReports.test.ts	useReports fetchReimbursementCoverage sets error on a failed fetch	passou	passou	Portado; mesmo arquivo e fullName
+composables/__tests__/useReports.test.ts	useReports fetchReimbursementCoverage sets isLoading to false after successful fetch	passou	passou	Portado; mesmo arquivo e fullName
+composables/__tests__/useReports.test.ts	useReports parallel fetches handles the three fetches relatorios.vue fires on mount	passou	passou	Portado; mesmo arquivo e fullName
+composables/__tests__/useReports.test.ts	useReports parallel fetches ignores old responses after changing period and preserves unrelated errors	passou	passou	Portado; mesmo arquivo e fullName
+composables/__tests__/useReports.test.ts	useReports parallel fetches stays loading until the last fetch in flight settles	passou	passou	Portado; mesmo arquivo e fullName
+composables/__tests__/useReports.test.ts	useReports parallel fetches stays loading when one of the parallel fetches fails	passou	passou	Portado; mesmo arquivo e fullName
+composables/__tests__/useServerWaking.test.ts	useServerWaking avisa quando a requisição passa de 1 segundo sem resposta	passou	passou	Portado; mesmo arquivo e fullName
+composables/__tests__/useServerWaking.test.ts	useServerWaking mantém o aviso enquanto outra requisição lenta continua em voo	passou	passou	Portado; mesmo arquivo e fullName
+composables/__tests__/useServerWaking.test.ts	useServerWaking não avisa quando a resposta chega antes de 1 segundo	passou	passou	Portado; mesmo arquivo e fullName
+composables/__tests__/useServerWaking.test.ts	useServerWaking tira o aviso mesmo quando a requisição falha	passou	passou	Portado; mesmo arquivo e fullName
+composables/__tests__/useServerWaking.test.ts	useServerWaking tira o aviso quando a resposta finalmente chega	passou	passou	Portado; mesmo arquivo e fullName
+composables/__tests__/useTransactions.test.ts	filterTransactions assignAccountToOrphans envia a conta escolhida e devolve quantos lançamentos foram ligados	passou	passou	Portado; mesmo arquivo e fullName
+composables/__tests__/useTransactions.test.ts	filterTransactions retorna array vazio se nenhuma transação bater	passou	passou	Portado; mesmo arquivo e fullName
+composables/__tests__/useTransactions.test.ts	"filterTransactions retorna só créditos com filtro ""credit"""	passou	passou	Portado; mesmo arquivo e fullName
+composables/__tests__/useTransactions.test.ts	"filterTransactions retorna só débitos com filtro ""debit"""	passou	passou	Portado; mesmo arquivo e fullName
+composables/__tests__/useTransactions.test.ts	"filterTransactions retorna todas com filtro ""all"""	passou	passou	Portado; mesmo arquivo e fullName
+composables/__tests__/useTransactions.test.ts	useTransactions createTransaction prepends the new transaction to the list	passou	passou	Portado; mesmo arquivo e fullName
+composables/__tests__/useTransactions.test.ts	useTransactions createTransaction returns the created transaction	passou	passou	Portado; mesmo arquivo e fullName
+composables/__tests__/useTransactions.test.ts	useTransactions createTransaction shows success toast after creation	passou	passou	Portado; mesmo arquivo e fullName
+composables/__tests__/useTransactions.test.ts	useTransactions deleteTransaction removes both transfer legs and restores both through the toast action without duplicates	passou	passou	Portado; mesmo arquivo e fullName
+composables/__tests__/useTransactions.test.ts	useTransactions deleteTransaction removes the transaction from state	passou	passou	Portado; mesmo arquivo e fullName
+composables/__tests__/useTransactions.test.ts	useTransactions deleteTransaction shows success toast after deletion	passou	passou	Portado; mesmo arquivo e fullName
+composables/__tests__/useTransactions.test.ts	useTransactions fetchTransactions accepts filter arguments (passes them to API)	passou	passou	Portado; mesmo arquivo e fullName
+composables/__tests__/useTransactions.test.ts	useTransactions fetchTransactions ignores obsolete page responses after changing month	passou	passou	Portado; mesmo arquivo e fullName
+composables/__tests__/useTransactions.test.ts	useTransactions fetchTransactions populates transactions state with API response	passou	passou	Portado; mesmo arquivo e fullName
+composables/__tests__/useTransactions.test.ts	useTransactions fetchTransactions reports the latest-date lookup failure without changing the list error	passou	passou	Portado; mesmo arquivo e fullName
+composables/__tests__/useTransactions.test.ts	useTransactions fetchTransactions sets error state on API failure	passou	passou	Portado; mesmo arquivo e fullName
+composables/__tests__/useTransactions.test.ts	useTransactions fetchTransactions sets isLoading to false after a failed fetch	passou	passou	Portado; mesmo arquivo e fullName
+composables/__tests__/useTransactions.test.ts	useTransactions fetchTransactions sets isLoading to false after successful fetch	passou	passou	Portado; mesmo arquivo e fullName
+composables/__tests__/useTransactions.test.ts	useTransactions paginação por cursor carrega apenas 50 de 2000 linhas na primeira visita, sem perdas ao avançar	passou	passou	Portado; mesmo arquivo e fullName
+composables/__tests__/useTransactions.test.ts	useTransactions paginação por cursor carrega apenas 50 de 50 linhas na primeira visita, sem perdas ao avançar	passou	passou	Portado; mesmo arquivo e fullName
+composables/__tests__/useTransactions.test.ts	useTransactions paginação por cursor carrega apenas 50 de 500 linhas na primeira visita, sem perdas ao avançar	passou	passou	Portado; mesmo arquivo e fullName
+composables/__tests__/useTransactions.test.ts	useTransactions paginação por cursor concatena as páginas seguintes até esgotar	passou	passou	Portado; mesmo arquivo e fullName
+composables/__tests__/useTransactions.test.ts	useTransactions paginação por cursor envia a busca no cabeçalho, nunca na query, também ao carregar mais	passou	passou	Portado; mesmo arquivo e fullName
+composables/__tests__/useTransactions.test.ts	useTransactions paginação por cursor envia o cursor retornado pela página anterior	passou	passou	Portado; mesmo arquivo e fullName
+composables/__tests__/useTransactions.test.ts	useTransactions paginação por cursor faz uma só chamada quando tudo cabe na primeira página	passou	passou	Portado; mesmo arquivo e fullName
+composables/__tests__/useTransactions.test.ts	useTransactions paginação por cursor mantém os filtros em todas as páginas	passou	passou	Portado; mesmo arquivo e fullName
+composables/__tests__/useTransactions.test.ts	useTransactions paginação por cursor não anexa página de um recorte que já mudou	passou	passou	Portado; mesmo arquivo e fullName
+composables/__tests__/useTransactions.test.ts	useTransactions paginação por cursor para na primeira página se a API não anunciar paginação	passou	passou	Portado; mesmo arquivo e fullName
+composables/__tests__/useTransactions.test.ts	useTransactions paginação por cursor para numa página vazia mesmo se o cursor continuar presente	passou	passou	Portado; mesmo arquivo e fullName
+composables/__tests__/useTransactions.test.ts	useTransactions paginação por cursor preserva a página anterior após falha e permite tentar novamente	passou	passou	Portado; mesmo arquivo e fullName
+composables/__tests__/useTransactions.test.ts	useTransactions totalCredits returns 0 when there are no credit transactions	passou	passou	Portado; mesmo arquivo e fullName
+composables/__tests__/useTransactions.test.ts	useTransactions totalCredits sums only credit transactions	passou	passou	Portado; mesmo arquivo e fullName
+composables/__tests__/useTransactions.test.ts	useTransactions totalDebits returns 0 when there are no debit transactions	passou	passou	Portado; mesmo arquivo e fullName
+composables/__tests__/useTransactions.test.ts	useTransactions totalDebits returns 0 when transactions list is empty	passou	passou	Portado; mesmo arquivo e fullName
+composables/__tests__/useTransactions.test.ts	useTransactions totalDebits sums only debit transactions	passou	passou	Portado; mesmo arquivo e fullName
+composables/__tests__/useTransactions.test.ts	useTransactions updateTransaction replaces the matching transaction in state	passou	passou	Portado; mesmo arquivo e fullName
+composables/__tests__/useTransactions.test.ts	useTransactions updateTransaction shows success toast after update	passou	passou	Portado; mesmo arquivo e fullName
+composables/__tests__/useTransfers.test.ts	useTransfers creates one atomic transfer through its dedicated endpoint	passou	passou	Portado; mesmo arquivo e fullName
+config/__tests__/apiProxyHeaders.test.ts	proxy /api/** em tempo de execução (h3 proxyRequest) devolve o set-cookie da API sem Domain, preso à origem do front	passou	não executado (infra Nitro/h3)	Porta 2: validar Set-Cookie host-only, Path e continuidade da sessão
+config/__tests__/apiProxyHeaders.test.ts	proxy /api/** em tempo de execução (h3 proxyRequest) repassa à API o x-forwarded-host do domínio visitado e o cookie de sessão	passou	não executado (infra Nitro/h3)	Porta 2: validar no proxy real x-forwarded-host, x-forwarded-proto e Cookie
+config/__tests__/apiRouting.test.ts	resolveApiRouting aceita http só para a API local	passou	não executado (infra Nitro/h3)	Porta 2: permitir HTTP somente no desenvolvimento local; teste Nitro não executado
+config/__tests__/apiRouting.test.ts	resolveApiRouting com proxy, chama a API na mesma origem e encaminha /api/** ao destino	passou	não executado (infra Nitro/h3)	Porta 2: validar rewrite /api em HTTPS na Vercel e mesma origem
+config/__tests__/apiRouting.test.ts	resolveApiRouting com proxy, ignora barra final no destino	passou	não executado (infra Nitro/h3)	Porta 2: validar normalização da URL upstream
+config/__tests__/apiRouting.test.ts	resolveApiRouting com proxy, mesma origem prevalece sobre NUXT_PUBLIC_API_URL cross-site	passou	não executado (infra Nitro/h3)	Porta 2: validar precedência da configuração e mesma origem
+config/__tests__/apiRouting.test.ts	resolveApiRouting na Vercel sem URL da API, mantém o padrão local sem proxy	passou	não executado (infra Nitro/h3)	Porta 2: falhar com segurança se destino externo não configurado
+config/__tests__/apiRouting.test.ts	resolveApiRouting na Vercel, KLIPPER_API_PROXY_TARGET prevalece sobre NUXT_PUBLIC_API_URL	passou	não executado (infra Nitro/h3)	Porta 2: validar precedência da configuração e mesma origem
+config/__tests__/apiRouting.test.ts	resolveApiRouting na Vercel, usa o NUXT_PUBLIC_API_URL https do build como destino do proxy	passou	não executado (infra Nitro/h3)	Porta 2: validar rewrite /api em HTTPS na Vercel e mesma origem
+config/__tests__/apiRouting.test.ts	resolveApiRouting rejeita destino de proxy que não seja https	passou	não executado (infra Nitro/h3)	Porta 2: HTTPS obrigatório para destino externo; teste antigo de configuração Nitro não executado
+config/__tests__/apiRouting.test.ts	resolveApiRouting sem proxy, aponta para a API local por padrão e não cria regras	passou	não executado (infra Nitro/h3)	Porta 2: verificar proxy de desenvolvimento e fallback de configuração; contrato antigo mudou
+config/__tests__/apiRouting.test.ts	resolveApiRouting sem proxy, respeita NUXT_PUBLIC_API_URL explícito	passou	não executado (infra Nitro/h3)	Porta 2: decidir configuração explícita da API; variável antiga substituída por VITE_API_BASE_URL
+config/__tests__/pwaManifest.test.ts	pwaManifest /icons/icon-192.png tem exatamente as dimensões declaradas (192x192)	passou	passou	Portado; mesmo arquivo e fullName
+config/__tests__/pwaManifest.test.ts	pwaManifest /icons/icon-512.png tem exatamente as dimensões declaradas (512x512)	passou	passou	Portado; mesmo arquivo e fullName
+config/__tests__/pwaManifest.test.ts	pwaManifest /icons/icon-maskable-512.png tem exatamente as dimensões declaradas (512x512)	passou	passou	Portado; mesmo arquivo e fullName
+config/__tests__/pwaManifest.test.ts	pwaManifest apple-touch-icon é PNG 180x180 para o iPhone	passou	passou	Portado; mesmo arquivo e fullName
+config/__tests__/pwaManifest.test.ts	"pwaManifest declara ícones 192 e 512 de propósito ""any"" para a instalação no Android"	passou	passou	Portado; mesmo arquivo e fullName
+config/__tests__/pwaManifest.test.ts	"pwaManifest tem ícone maskable separado, sem misturar ""any maskable"""	passou	passou	Portado; mesmo arquivo e fullName
+layouts/__tests__/app.test.ts	layouts/app.vue — atalhos de teclado globais abre a command palette com Cmd+K mesmo com um input comum focado (sem modal aberto)	passou	passou	Portado; mesmo arquivo e fullName
+layouts/__tests__/app.test.ts	layouts/app.vue — atalhos de teclado globais ignora atalhos de letra única quando já há um modal aberto	passou	passou	Portado; mesmo arquivo e fullName
+layouts/__tests__/app.test.ts	"layouts/app.vue — atalhos de teclado globais navega para /dashboard ao pressionar ""d"" sem modificador"	passou	passou	Portado; mesmo arquivo e fullName
+layouts/__tests__/app.test.ts	layouts/app.vue — atalhos de teclado globais não sequestra Alt+D (atalho nativo de foco na barra de endereço)	passou	passou	Portado; mesmo arquivo e fullName
+layouts/__tests__/app.test.ts	layouts/app.vue — atalhos de teclado globais não sequestra Ctrl+T nem Cmd+O	passou	passou	Portado; mesmo arquivo e fullName
+layouts/__tests__/app.test.ts	layouts/app.vue — atalhos de teclado globais não troca um modal já aberto pela command palette ao pressionar Cmd+K	passou	passou	Portado; mesmo arquivo e fullName
+pages/__tests__/account-history.test.ts	histórico paginado compara a próxima página vazia anterior ao saldo inicial, não a undefined	passou	passou	Portado; mesmo arquivo e fullName
+pages/__tests__/account-history.test.ts	histórico paginado mostra a data do movimento em pt-BR, com ano	passou	passou	Portado; mesmo arquivo e fullName
+pages/__tests__/account-history.test.ts	"histórico paginado no erro, oferece ""Tentar novamente"" e recarrega o mesmo período"	passou	passou	Portado; mesmo arquivo e fullName
+pages/__tests__/account-history.test.ts	histórico paginado preserva o nome depois de recarregar um período com erro	passou	passou	Portado; mesmo arquivo e fullName
+pages/__tests__/configuracoes.test.ts	configuracoes.vue edita perfil e identidade própria, salvando ambos via PATCH	passou	passou	Portado; mesmo arquivo e fullName
+pages/__tests__/contas-route-structure.test.ts	rotas de contas mantém a listagem em index.vue para não capturar a rota filha no Nuxt	passou	passou	Portado; mesmo arquivo e fullName
+pages/__tests__/contas.test.ts	contas — saldo antes da abertura distingue ausência de saldo de um valor existente em contas e cartões	passou	passou	Portado; mesmo arquivo e fullName
+pages/__tests__/dashboard.test.ts	dashboard.vue — densidade do hero mostra entradas e saídas como dois números, não como frase	passou	passou	Portado; mesmo arquivo e fullName
+pages/__tests__/dashboard.test.ts	dashboard.vue — densidade do hero no mês corrente, mostra quanto do mês já passou	passou	passou	Portado; mesmo arquivo e fullName
+pages/__tests__/dashboard.test.ts	dashboard.vue — densidade do hero quando o painel recuou, o mês está fechado e não tem ritmo a medir	passou	passou	Portado; mesmo arquivo e fullName
+pages/__tests__/dashboard.test.ts	dashboard.vue — estado vazio com histórico em outro mês, diz até quando vão os dados e oferece o caminho	passou	passou	Portado; mesmo arquivo e fullName
+pages/__tests__/dashboard.test.ts	dashboard.vue — estado vazio não apresenta base vazia quando a busca do mês mais recente falha	passou	passou	Portado; mesmo arquivo e fullName
+pages/__tests__/dashboard.test.ts	dashboard.vue — estado vazio sem nenhum lançamento na base, mantém a mensagem de mês vazio	passou	passou	Portado; mesmo arquivo e fullName
+pages/__tests__/dashboard.test.ts	dashboard.vue — faixa de categorização aparece mesmo com o mês sem lançamento	passou	passou	Portado; mesmo arquivo e fullName
+pages/__tests__/dashboard.test.ts	dashboard.vue — faixa de categorização pede a contagem ao montar e mostra a faixa	passou	passou	Portado; mesmo arquivo e fullName
+pages/__tests__/dashboard.test.ts	dashboard.vue — faixa de categorização recarrega a contagem e o mês depois de ligar os lançamentos à conta	passou	passou	Portado; mesmo arquivo e fullName
+pages/__tests__/dashboard.test.ts	dashboard.vue — hero do resultado do mês FIN-004: com entradas no ciclo, desenha a barra na proporção das saídas	passou	passou	Portado; mesmo arquivo e fullName
+pages/__tests__/dashboard.test.ts	dashboard.vue — hero do resultado do mês FIN-004: sem nenhuma entrada no ciclo, mostra ausência de base em vez de barra zerada	passou	passou	Portado; mesmo arquivo e fullName
+pages/__tests__/dashboard.test.ts	dashboard.vue — hero do resultado do mês não apresenta zero realizado quando o relatório mensal está indisponível	passou	passou	Portado; mesmo arquivo e fullName
+pages/__tests__/dashboard.test.ts	dashboard.vue — hero do resultado do mês usa o destaque agregado e exibe o hero sem aguardar a série	passou	passou	Portado; mesmo arquivo e fullName
+pages/__tests__/dashboard.test.ts	dashboard.vue — mês mostrado segue o movimento base inteira vazia: segue na tela vazia, sem inventar mês	passou	passou	Portado; mesmo arquivo e fullName
+pages/__tests__/dashboard.test.ts	dashboard.vue — mês mostrado segue o movimento com lançamentos no mês corrente, não volta no tempo	passou	passou	Portado; mesmo arquivo e fullName
+pages/__tests__/dashboard.test.ts	dashboard.vue — mês mostrado segue o movimento os relatórios do mês seguem o mês mostrado, não o do calendário	passou	passou	Portado; mesmo arquivo e fullName
+pages/__tests__/dashboard.test.ts	dashboard.vue — mês mostrado segue o movimento setembro vazio com histórico até junho: mostra junho e diz que é o último mês com movimento	passou	passou	Portado; mesmo arquivo e fullName
+pages/__tests__/dashboard.test.ts	dashboard.vue — série mensal desenha uma coluna por mês da janela	passou	passou	Portado; mesmo arquivo e fullName
+pages/__tests__/dashboard.test.ts	dashboard.vue — série mensal pede a janela de seis meses terminando no mês mostrado	passou	passou	Portado; mesmo arquivo e fullName
+pages/__tests__/dashboard.test.ts	dashboard.vue — série mensal sem série carregada, não desenha o bloco	passou	passou	Portado; mesmo arquivo e fullName
+pages/__tests__/dashboard.test.ts	dashboard.vue — totais operacionais mensais usa o resumo mensal da API, não a soma ingênua que inclui movimentações não operacionais	passou	passou	Portado; mesmo arquivo e fullName
+pages/__tests__/esqueci-senha.test.ts	esqueci-senha.vue ends any current session before returning to login	passou	passou	Portado; mesmo arquivo e fullName
+pages/__tests__/esqueci-senha.test.ts	esqueci-senha.vue shows an error message when the request fails	passou	passou	Portado; mesmo arquivo e fullName
+pages/__tests__/esqueci-senha.test.ts	esqueci-senha.vue shows the generic success message after submitting an e-mail	passou	passou	Portado; mesmo arquivo e fullName
+pages/__tests__/importar.test.ts	importar.vue — conta de destino obrigatória com arquivo escolhido, o upload só libera depois da conta	passou	passou	Portado; mesmo arquivo e fullName
+pages/__tests__/importar.test.ts	importar.vue — conta de destino obrigatória importações anteriores (UX-10) falha ao carregar o histórico é dita e não impede importar	passou	passou	Portado; mesmo arquivo e fullName
+pages/__tests__/importar.test.ts	importar.vue — conta de destino obrigatória importações anteriores (UX-10) lote antigo diz que a origem não foi registrada, sem inventar contagem	passou	passou	Portado; mesmo arquivo e fullName
+pages/__tests__/importar.test.ts	importar.vue — conta de destino obrigatória importações anteriores (UX-10) mostra origem, conta e resultado de cada lote	passou	passou	Portado; mesmo arquivo e fullName
+pages/__tests__/importar.test.ts	importar.vue — conta de destino obrigatória não oferece mais importar sem conta vinculada	passou	passou	Portado; mesmo arquivo e fullName
+pages/__tests__/importar.test.ts	importar.vue — conta de destino obrigatória para CSV abre a prévia, mostra avisos e confirma os tokens selecionados	passou	passou	Portado; mesmo arquivo e fullName
+pages/__tests__/importar.test.ts	importar.vue — conta de destino obrigatória pré-seleciona só a transferência pareada e confirma kind transfer sem alterar linha comum	passou	passou	Portado; mesmo arquivo e fullName
+pages/__tests__/importar.test.ts	importar.vue — conta de destino obrigatória sem nenhuma conta cadastrada, explica o problema e abre o cadastro	passou	passou	Portado; mesmo arquivo e fullName
+pages/__tests__/investimentos.test.ts	investimentos.vue — alocação por classe desenha a barra e os percentuais quando a carteira tem base positiva	passou	passou	Portado; mesmo arquivo e fullName
+pages/__tests__/investimentos.test.ts	"investimentos.vue — alocação por classe escreve ""—"" na legenda, sem sinal de porcentagem solto, quando não há base"	passou	passou	Portado; mesmo arquivo e fullName
+pages/__tests__/investimentos.test.ts	investimentos.vue — alocação por classe troca a barra por uma explicação quando o custo líquido da carteira não é positivo	passou	passou	Portado; mesmo arquivo e fullName
+pages/__tests__/onboarding.test.ts	"onboarding.vue — promessas fiéis ao que existe (UX-07) ""Cadastrar investimentos"" conclui e leva à tela de investimentos"	passou	passou	Portado; mesmo arquivo e fullName
+pages/__tests__/onboarding.test.ts	"onboarding.vue — promessas fiéis ao que existe (UX-07) ""Importar extrato"" cria as contas escolhidas e leva ao importador"	passou	passou	Portado; mesmo arquivo e fullName
+pages/__tests__/onboarding.test.ts	onboarding.vue — promessas fiéis ao que existe (UX-07) concluir pelo fim continua levando ao painel	passou	passou	Portado; mesmo arquivo e fullName
+pages/__tests__/onboarding.test.ts	onboarding.vue — promessas fiéis ao que existe (UX-07) o passo 1 explica que cada banco escolhido vira uma conta manual	passou	passou	Portado; mesmo arquivo e fullName
+pages/__tests__/onboarding.test.ts	onboarding.vue — promessas fiéis ao que existe (UX-07) o passo 1 não promete integração inexistente nem mostra botão desativado	passou	passou	Portado; mesmo arquivo e fullName
+pages/__tests__/onboarding.test.ts	onboarding.vue — promessas fiéis ao que existe (UX-07) o passo 2 não promete integração inexistente nem mostra botão desativado	passou	passou	Portado; mesmo arquivo e fullName
+pages/__tests__/onboarding.test.ts	onboarding.vue — step 1 (conectar banco) lists only banks with a real import adapter	passou	passou	Portado; mesmo arquivo e fullName
+pages/__tests__/onboarding.test.ts	onboarding.vue — step 1 (conectar banco) renders bank badges via UiBankIcon instead of a hardcoded letter	passou	passou	Portado; mesmo arquivo e fullName
+pages/__tests__/orcamento.test.ts	orcamento.vue — seletor de período mostra o total do servidor, sem somar o limite da subcategoria ao da categoria	passou	passou	Portado; mesmo arquivo e fullName
+pages/__tests__/orcamento.test.ts	orcamento.vue — seletor de período não exibe totais zerados durante carregamento ou falha	passou	passou	Portado; mesmo arquivo e fullName
+pages/__tests__/orcamento.test.ts	orcamento.vue — seletor de período recarrega resumo e reembolsos ao navegar para o mês anterior e voltar ao atual	passou	passou	Portado; mesmo arquivo e fullName
+pages/__tests__/redefinir-senha.test.ts	redefinir-senha.vue confirms the reset and ends the current session on success	passou	passou	Portado; mesmo arquivo e fullName
+pages/__tests__/redefinir-senha.test.ts	redefinir-senha.vue shows a backend error message when the token is invalid or expired	passou	passou	Portado; mesmo arquivo e fullName
+pages/__tests__/redefinir-senha.test.ts	redefinir-senha.vue shows an error when the passwords do not match	passou	passou	Portado; mesmo arquivo e fullName
+pages/__tests__/redefinir-senha.test.ts	redefinir-senha.vue shows an invalid-link message when there is no token in the URL	passou	passou	Portado; mesmo arquivo e fullName
+pages/__tests__/relatorios.test.ts	"relatorios.vue mostra ""—"" no patrimônio, não R$ 0,00, quando o dado não chegou"	passou	passou	Portado; mesmo arquivo e fullName
+pages/__tests__/relatorios.test.ts	relatorios.vue renderiza os ícones de categoria via UiAppIcon (SVG), sem emoji cru no DOM	passou	passou	Portado; mesmo arquivo e fullName
+pages/__tests__/relatorios.test.ts	"relatorios.vue usa o ícone ""budget"" como fallback quando a categoria não tem ícone"	passou	passou	Portado; mesmo arquivo e fullName
+pages/__tests__/transacoes.test.ts	"transacoes.vue ""Selecionar todas"" marca todas as transações visíveis"	passou	passou	Portado; mesmo arquivo e fullName
+pages/__tests__/transacoes.test.ts	transacoes.vue abre o modal de edição ao clicar na linha do lançamento	passou	passou	Portado; mesmo arquivo e fullName
+pages/__tests__/transacoes.test.ts	transacoes.vue alterna entre visualização compacta e confortável	passou	passou	Portado; mesmo arquivo e fullName
+pages/__tests__/transacoes.test.ts	transacoes.vue com as duas pontas de uma transferência selecionadas, envia um DELETE só	passou	passou	Portado; mesmo arquivo e fullName
+pages/__tests__/transacoes.test.ts	transacoes.vue exclui em lote com no máximo 4 exclusões em voo	passou	passou	Portado; mesmo arquivo e fullName
+pages/__tests__/transacoes.test.ts	transacoes.vue exclui em lote e some com toast de resumo	passou	passou	Portado; mesmo arquivo e fullName
+pages/__tests__/transacoes.test.ts	"transacoes.vue filtros de movimento na URL (UX-09) ""Limpar filtros"" com busca e outros filtros faz uma consulta só"	passou	passou	Portado; mesmo arquivo e fullName
+pages/__tests__/transacoes.test.ts	"transacoes.vue filtros de movimento na URL (UX-09) ""Limpar filtros"" funciona só com a busca ativa"	passou	passou	Portado; mesmo arquivo e fullName
+pages/__tests__/transacoes.test.ts	"transacoes.vue filtros de movimento na URL (UX-09) ""Limpar filtros"" remove tipo, conta e situação e mantém o mês"	passou	passou	Portado; mesmo arquivo e fullName
+pages/__tests__/transacoes.test.ts	"transacoes.vue filtros de movimento na URL (UX-09) ""Limpar filtros"" também limpa a busca e a categoria"	passou	passou	Portado; mesmo arquivo e fullName
+pages/__tests__/transacoes.test.ts	transacoes.vue filtros de movimento na URL (UX-09) a lista mostra só o que bate com categoria e busca, sem diferenciar maiúsculas	passou	passou	Portado; mesmo arquivo e fullName
+pages/__tests__/transacoes.test.ts	transacoes.vue filtros de movimento na URL (UX-09) aplica o recorte que vem na URL	passou	passou	Portado; mesmo arquivo e fullName
+pages/__tests__/transacoes.test.ts	transacoes.vue filtros de movimento na URL (UX-09) busca por Enter vai à API e não aparece na URL	passou	passou	Portado; mesmo arquivo e fullName
+pages/__tests__/transacoes.test.ts	transacoes.vue filtros de movimento na URL (UX-09) categoria grava o id na URL, busca no servidor e vira chip	passou	passou	Portado; mesmo arquivo e fullName
+pages/__tests__/transacoes.test.ts	transacoes.vue filtros de movimento na URL (UX-09) escolher a conta grava na URL, busca no servidor e mostra um chip removível	passou	passou	Portado; mesmo arquivo e fullName
+pages/__tests__/transacoes.test.ts	transacoes.vue filtros de movimento na URL (UX-09) ignora valores inválidos da URL	passou	passou	Portado; mesmo arquivo e fullName
+pages/__tests__/transacoes.test.ts	transacoes.vue filtros de movimento na URL (UX-09) mudar a busca limpa a seleção do lote	passou	passou	Portado; mesmo arquivo e fullName
+pages/__tests__/transacoes.test.ts	transacoes.vue filtros de movimento na URL (UX-09) remover o chip da busca refaz a consulta sem o termo	passou	passou	Portado; mesmo arquivo e fullName
+pages/__tests__/transacoes.test.ts	"transacoes.vue filtros de movimento na URL (UX-09) sem filtro ativo, não mostra chips nem ""Limpar filtros"""	passou	passou	Portado; mesmo arquivo e fullName
+pages/__tests__/transacoes.test.ts	transacoes.vue filtros de movimento na URL (UX-09) situação combina com tipo e conta	passou	passou	Portado; mesmo arquivo e fullName
+pages/__tests__/transacoes.test.ts	transacoes.vue filtros de movimento na URL (UX-09) trocar a conta limpa a seleção do lote	passou	passou	Portado; mesmo arquivo e fullName
+pages/__tests__/transacoes.test.ts	transacoes.vue filtros de movimento na URL (UX-09) voltar no histórico do navegador restaura o recorte anterior	passou	passou	Portado; mesmo arquivo e fullName
+pages/__tests__/transacoes.test.ts	transacoes.vue identifica a seleção como parcial, carrega mais e filtra no servidor	passou	passou	Portado; mesmo arquivo e fullName
+pages/__tests__/transacoes.test.ts	transacoes.vue limpa a seleção ao trocar de filtro (linhas que somem não continuam marcadas)	passou	passou	Portado; mesmo arquivo e fullName
+pages/__tests__/transacoes.test.ts	transacoes.vue mantém selecionados só os que falharam, quando a exclusão em lote falha parcialmente	passou	passou	Portado; mesmo arquivo e fullName
+pages/__tests__/transacoes.test.ts	transacoes.vue marca uma transação pelo checkbox e mostra a barra de ações em lote	passou	passou	Portado; mesmo arquivo e fullName
+pages/__tests__/transacoes.test.ts	transacoes.vue mostra CTAs de ação no estado vazio e abre o modal de novo lançamento	passou	passou	Portado; mesmo arquivo e fullName
+pages/__tests__/transacoes.test.ts	transacoes.vue mostra o erro de carregamento em vez de uma lista vazia sem explicação	passou	passou	Portado; mesmo arquivo e fullName
+pages/__tests__/transacoes.test.ts	transacoes.vue não abre o modal de edição ao clicar em excluir	passou	passou	Portado; mesmo arquivo e fullName
+pages/__tests__/transacoes.test.ts	transacoes.vue se a exclusão da transferência falha, as duas pontas continuam selecionadas	passou	passou	Portado; mesmo arquivo e fullName
+pages/__tests__/transacoes.test.ts	transacoes.vue troca para o mês anterior e busca as transações daquele período	passou	passou	Portado; mesmo arquivo e fullName
+utils/__tests__/settleWithConcurrency.test.ts	settleWithConcurrency executa todos os itens uma vez e devolve na ordem de entrada	passou	passou	Portado; mesmo arquivo e fullName
+utils/__tests__/settleWithConcurrency.test.ts	settleWithConcurrency lista vazia não chama nada	passou	passou	Portado; mesmo arquivo e fullName
+utils/__tests__/settleWithConcurrency.test.ts	settleWithConcurrency nunca passa do limite de chamadas em voo	passou	passou	Portado; mesmo arquivo e fullName
+utils/__tests__/settleWithConcurrency.test.ts	settleWithConcurrency uma falha não interrompe os demais e aparece como rejected na posição dela	passou	passou	Portado; mesmo arquivo e fullName
+utils/__tests__/singleFlight.test.ts	singleFlight a requisição esquecida, ao terminar, não libera a chave da requisição nova	passou	passou	Portado; mesmo arquivo e fullName
+utils/__tests__/singleFlight.test.ts	singleFlight compartilha uma única execução entre chamadas simultâneas da mesma chave	passou	passou	Portado; mesmo arquivo e fullName
+utils/__tests__/singleFlight.test.ts	singleFlight executa de novo depois que a requisição anterior terminou (sem cache)	passou	passou	Portado; mesmo arquivo e fullName
+utils/__tests__/singleFlight.test.ts	singleFlight forgetInFlight() sem chave esquece todas (logout)	passou	passou	Portado; mesmo arquivo e fullName
+utils/__tests__/singleFlight.test.ts	singleFlight forgetInFlight() sem chave muda a geração de todas	passou	passou	Portado; mesmo arquivo e fullName
+utils/__tests__/singleFlight.test.ts	singleFlight forgetInFlight(chave) faz a próxima chamada buscar de novo mesmo com a anterior em voo	passou	passou	Portado; mesmo arquivo e fullName
+utils/__tests__/singleFlight.test.ts	singleFlight inFlightGeneration muda quando a chave é esquecida, e só a dela	passou	passou	Portado; mesmo arquivo e fullName
+utils/__tests__/singleFlight.test.ts	singleFlight não mistura chaves diferentes	passou	passou	Portado; mesmo arquivo e fullName
+utils/__tests__/singleFlight.test.ts	singleFlight propaga a falha a todos que esperavam e libera a chave para nova tentativa	passou	passou	Portado; mesmo arquivo e fullName

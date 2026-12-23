@@ -1,0 +1,6 @@
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> klipper-web-spike@0.1.0 test
+> vitest run --reporter=json --outputFile=../vite-tests-repeat.json
+
+JSON report written to $WORK/vite-tests-repeat.json

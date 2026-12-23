@@ -1,0 +1,51 @@
+PASS sem sessão, rota protegida vai ao login e CSP estrita
+PASS só refresh HttpOnly recupera sessão
+PASS token vencido com refresh válido; rajada de 401
+PASS token vencido com refresh recusado encerra sessão
+PASS recarga completa com token vencido e refresh válido
+FAIL recarga completa com token vencido e refresh recusado [{"p":"/api/v1/users/me","method":"GET","query":"","search":null,"hasRefresh":false,"authorized":false},{"p":"/api/v1/auth/refresh","method":"POST","query":"","search":null,"hasRefresh":true,"authorized":false},{"p":"/api/v1/accounts","method":"GET","query":"","search":null,"hasRefresh":false,"authorized":false},{"p":"/api/v1/categories","method":"GET","query":"","search":null,"hasRefresh":false,"authorized":false},{"p":"/api/v1/transactions","method":"GET","query":"?year=2026&month=12&per_page=50","search":null,"hasRefresh":false,"authorized":false},{"p":"/api/v1/auth/refresh","method":"POST","query":"","search":null,"hasRefresh":false,"authorized":false}]
+
+2 !== 1
+
+PASS entrada direta em rota dinâmica autenticada
+PASS mutação de saldo com falha 503 não é repetida
+PASS PWA instala SW, fontes locais, API não cacheada e atualização de build
+[
+  {
+    "name": "sem sessão, rota protegida vai ao login e CSP estrita",
+    "status": "passed"
+  },
+  {
+    "name": "só refresh HttpOnly recupera sessão",
+    "status": "passed"
+  },
+  {
+    "name": "token vencido com refresh válido; rajada de 401",
+    "status": "passed"
+  },
+  {
+    "name": "token vencido com refresh recusado encerra sessão",
+    "status": "passed"
+  },
+  {
+    "name": "recarga completa com token vencido e refresh válido",
+    "status": "passed"
+  },
+  {
+    "name": "recarga completa com token vencido e refresh recusado",
+    "status": "failed",
+    "error": "[{\"p\":\"/api/v1/users/me\",\"method\":\"GET\",\"query\":\"\",\"search\":null,\"hasRefresh\":false,\"authorized\":false},{\"p\":\"/api/v1/auth/refresh\",\"method\":\"POST\",\"query\":\"\",\"search\":null,\"hasRefresh\":true,\"authorized\":false},{\"p\":\"/api/v1/accounts\",\"method\":\"GET\",\"query\":\"\",\"search\":null,\"hasRefresh\":false,\"authorized\":false},{\"p\":\"/api/v1/categories\",\"method\":\"GET\",\"query\":\"\",\"search\":null,\"hasRefresh\":false,\"authorized\":false},{\"p\":\"/api/v1/transactions\",\"method\":\"GET\",\"query\":\"?year=2026&month=12&per_page=50\",\"search\":null,\"hasRefresh\":false,\"authorized\":false},{\"p\":\"/api/v1/auth/refresh\",\"method\":\"POST\",\"query\":\"\",\"search\":null,\"hasRefresh\":false,\"authorized\":false}]\n\n2 !== 1\n"
+  },
+  {
+    "name": "entrada direta em rota dinâmica autenticada",
+    "status": "passed"
+  },
+  {
+    "name": "mutação de saldo com falha 503 não é repetida",
+    "status": "passed"
+  },
+  {
+    "name": "PWA instala SW, fontes locais, API não cacheada e atualização de build",
+    "status": "passed"
+  }
+]

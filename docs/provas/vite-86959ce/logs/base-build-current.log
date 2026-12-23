@@ -1,0 +1,133 @@
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> klipper-web@0.1.0 build
+> nuxt build
+
+┌  Building Nuxt for production...
+│
+●  Nuxt 3.21.11 (with Nitro 2.13.4, Vite 7.3.8 and Vue 3.5.44)
+│
+●  Nitro preset: node-server
+ℹ Building client...
+ℹ vite v7.3.8 building client environment for production...
+ℹ transforming...
+ℹ ✓ 1870 modules transformed.
+ℹ rendering chunks...
+ℹ computing gzip size...
+ℹ .nuxt/dist/client/manifest.json                              16.44 kB │ gzip:  2.30 kB
+ℹ .nuxt/dist/client/_nuxt/ModalEditarCartao.BUg23bL5.css        0.04 kB │ gzip:  0.06 kB
+ℹ .nuxt/dist/client/_nuxt/orcamento.CAR5KX91.css                0.13 kB │ gzip:  0.11 kB
+ℹ .nuxt/dist/client/_nuxt/ModalNovoAporte.NLkP96WS.css          0.18 kB │ gzip:  0.16 kB
+ℹ .nuxt/dist/client/_nuxt/investimentos.Z0sXGSe4.css            0.20 kB │ gzip:  0.14 kB
+ℹ .nuxt/dist/client/_nuxt/EmptyState.dyXG9RkY.css               0.35 kB │ gzip:  0.19 kB
+ℹ .nuxt/dist/client/_nuxt/SkeletonLine.BYG_1_6m.css             0.37 kB │ gzip:  0.22 kB
+ℹ .nuxt/dist/client/_nuxt/ModalNovaConta.DbsRuMrK.css           0.38 kB │ gzip:  0.23 kB
+ℹ .nuxt/dist/client/_nuxt/ModalNovoMembro.CTN_JMNR.css          0.38 kB │ gzip:  0.23 kB
+ℹ .nuxt/dist/client/_nuxt/ModalEditarReembolso.CtGaE9cI.css     0.38 kB │ gzip:  0.23 kB
+ℹ .nuxt/dist/client/_nuxt/portadores.CjWJZiAf.css               0.55 kB │ gzip:  0.29 kB
+ℹ .nuxt/dist/client/_nuxt/index.B4JeHqo6.css                    0.57 kB │ gzip:  0.31 kB
+ℹ .nuxt/dist/client/_nuxt/configuracoes.CASnNN8N.css            0.86 kB │ gzip:  0.34 kB
+ℹ .nuxt/dist/client/_nuxt/onboarding.Dq7WOzPY.css               1.03 kB │ gzip:  0.34 kB
+ℹ .nuxt/dist/client/_nuxt/ModalConfirmDelete.CCOQ_j1b.css       1.10 kB │ gzip:  0.44 kB
+ℹ .nuxt/dist/client/_nuxt/importar.D63OL7H7.css                 1.46 kB │ gzip:  0.53 kB
+ℹ .nuxt/dist/client/_nuxt/_id_.BapAUbbY.css                     1.69 kB │ gzip:  0.56 kB
+ℹ .nuxt/dist/client/_nuxt/InstrumentReadout.qaCWdea7.css        1.87 kB │ gzip:  0.68 kB
+ℹ .nuxt/dist/client/_nuxt/BaseModal.CnrjOrpV.css                2.24 kB │ gzip:  0.74 kB
+ℹ .nuxt/dist/client/_nuxt/transacoes.DqodtVR3.css               3.20 kB │ gzip:  0.99 kB
+ℹ .nuxt/dist/client/_nuxt/ModalNovaCategoria.CMm-veFu.css       6.72 kB │ gzip:  1.21 kB
+ℹ .nuxt/dist/client/_nuxt/ModalEditarLancamento.DnrSPZAH.css    7.68 kB │ gzip:  1.51 kB
+ℹ .nuxt/dist/client/_nuxt/ModalNovoLancamento.DZuZYrRR.css      7.88 kB │ gzip:  1.54 kB
+ℹ .nuxt/dist/client/_nuxt/CommandPalette.CSBs5afn.css           8.03 kB │ gzip:  1.62 kB
+ℹ .nuxt/dist/client/_nuxt/relatorios.wOdQUWH9.css               8.61 kB │ gzip:  1.82 kB
+ℹ .nuxt/dist/client/_nuxt/app.BjguRoZX.css                     21.49 kB │ gzip:  3.80 kB
+ℹ .nuxt/dist/client/_nuxt/entry.BLNOjBgd.css                   29.48 kB │ gzip:  5.00 kB
+ℹ .nuxt/dist/client/_nuxt/dashboard.DYN2kj86.css               30.39 kB │ gzip:  3.21 kB
+ℹ .nuxt/dist/client/_nuxt/DOUnSYKD.js                           0.08 kB │ gzip:  0.10 kB
+ℹ .nuxt/dist/client/_nuxt/CvecuRxA.js                           0.20 kB │ gzip:  0.18 kB
+ℹ .nuxt/dist/client/_nuxt/D5V3tJvj.js                           0.42 kB │ gzip:  0.32 kB
+ℹ .nuxt/dist/client/_nuxt/fBK_5IGU.js                           0.48 kB │ gzip:  0.33 kB
+ℹ .nuxt/dist/client/_nuxt/GGLVvPSI.js                           0.67 kB │ gzip:  0.37 kB
+ℹ .nuxt/dist/client/_nuxt/8l1iFCDC.js                           0.73 kB │ gzip:  0.46 kB
+ℹ .nuxt/dist/client/_nuxt/DgHOq6eV.js                           0.75 kB │ gzip:  0.42 kB
+ℹ .nuxt/dist/client/_nuxt/rgmopDS1.js                           0.97 kB │ gzip:  0.49 kB
+ℹ .nuxt/dist/client/_nuxt/ChGCuIOa.js                           1.11 kB │ gzip:  0.51 kB
+ℹ .nuxt/dist/client/_nuxt/BlsEtdiT.js                           1.16 kB │ gzip:  0.55 kB
+ℹ .nuxt/dist/client/_nuxt/BogatNnY.js                           1.25 kB │ gzip:  0.63 kB
+ℹ .nuxt/dist/client/_nuxt/BHZ86n5B.js                           1.26 kB │ gzip:  0.64 kB
+ℹ .nuxt/dist/client/_nuxt/CEUysZfy.js                           1.57 kB │ gzip:  0.68 kB
+ℹ .nuxt/dist/client/_nuxt/B0IyVanC.js                           1.75 kB │ gzip:  0.88 kB
+ℹ .nuxt/dist/client/_nuxt/DBVSW3xY.js                           1.79 kB │ gzip:  0.95 kB
+ℹ .nuxt/dist/client/_nuxt/oPkzzQ19.js                           1.94 kB │ gzip:  0.97 kB
+ℹ .nuxt/dist/client/_nuxt/mY-iIIxa.js                           1.98 kB │ gzip:  0.92 kB
+ℹ .nuxt/dist/client/_nuxt/1KZPwwax.js                           2.04 kB │ gzip:  1.19 kB
+ℹ .nuxt/dist/client/_nuxt/Lq-xxYab.js                           2.13 kB │ gzip:  1.20 kB
+ℹ .nuxt/dist/client/_nuxt/Ccufduj5.js                           2.21 kB │ gzip:  0.84 kB
+ℹ .nuxt/dist/client/_nuxt/DfplIHkw.js                           2.53 kB │ gzip:  0.99 kB
+ℹ .nuxt/dist/client/_nuxt/BJr13EKe.js                           2.75 kB │ gzip:  1.13 kB
+ℹ .nuxt/dist/client/_nuxt/B4-RqYSP.js                           3.17 kB │ gzip:  1.30 kB
+ℹ .nuxt/dist/client/_nuxt/BDlPcov-.js                           3.20 kB │ gzip:  1.43 kB
+ℹ .nuxt/dist/client/_nuxt/CYZfrnu8.js                           3.50 kB │ gzip:  1.41 kB
+ℹ .nuxt/dist/client/_nuxt/Cg73g5r7.js                           3.69 kB │ gzip:  1.75 kB
+ℹ .nuxt/dist/client/_nuxt/JJJ7Y7KQ.js                           3.77 kB │ gzip:  1.86 kB
+ℹ .nuxt/dist/client/_nuxt/tATeCxwx.js                           3.82 kB │ gzip:  1.55 kB
+ℹ .nuxt/dist/client/_nuxt/lVf_op75.js                           4.17 kB │ gzip:  1.75 kB
+ℹ .nuxt/dist/client/_nuxt/DPjWNAiA.js                           4.73 kB │ gzip:  1.84 kB
+ℹ .nuxt/dist/client/_nuxt/D7xose2Y.js                           4.97 kB │ gzip:  2.25 kB
+ℹ .nuxt/dist/client/_nuxt/DKMdARPJ.js                           5.70 kB │ gzip:  2.27 kB
+ℹ .nuxt/dist/client/_nuxt/BBnX5xw4.js                           5.75 kB │ gzip:  2.36 kB
+ℹ .nuxt/dist/client/_nuxt/CuLWkpa-.js                           6.01 kB │ gzip:  2.44 kB
+ℹ .nuxt/dist/client/_nuxt/CcYl6Vcc.js                           6.44 kB │ gzip:  2.68 kB
+ℹ .nuxt/dist/client/_nuxt/BNSUiePF.js                           6.48 kB │ gzip:  2.49 kB
+ℹ .nuxt/dist/client/_nuxt/DTiw2AyD.js                           6.59 kB │ gzip:  2.75 kB
+ℹ .nuxt/dist/client/_nuxt/pVaV0sEi.js                           6.76 kB │ gzip:  2.06 kB
+ℹ .nuxt/dist/client/_nuxt/90vKCHPB.js                           7.23 kB │ gzip:  2.71 kB
+ℹ .nuxt/dist/client/_nuxt/Nul3aACt.js                           7.89 kB │ gzip:  2.97 kB
+ℹ .nuxt/dist/client/_nuxt/BxDMxqLE.js                          10.25 kB │ gzip:  3.78 kB
+ℹ .nuxt/dist/client/_nuxt/CPhapCIg.js                          10.72 kB │ gzip:  3.77 kB
+ℹ .nuxt/dist/client/_nuxt/CnP64jpj.js                          12.94 kB │ gzip:  4.93 kB
+ℹ .nuxt/dist/client/_nuxt/d5Kf0X6r.js                          13.29 kB │ gzip:  5.12 kB
+ℹ .nuxt/dist/client/_nuxt/CsyTUVsb.js                          14.97 kB │ gzip:  5.17 kB
+ℹ .nuxt/dist/client/_nuxt/D123kCvJ.js                          20.19 kB │ gzip:  7.61 kB
+ℹ .nuxt/dist/client/_nuxt/Dyqv3HNb.js                          24.36 kB │ gzip:  7.09 kB
+ℹ .nuxt/dist/client/_nuxt/DWvnHcy7.js                         116.73 kB │ gzip: 48.65 kB
+ℹ .nuxt/dist/client/_nuxt/BV6n8F_s.js                         165.52 kB │ gzip: 38.27 kB
+ℹ .nuxt/dist/client/_nuxt/BSBgTjSi.js                         213.51 kB │ gzip: 79.96 kB
+ℹ ✓ built in 5.82s
+✔ Client built in 5834ms
+ℹ Building server...
+ℹ vite v7.3.8 building ssr environment for production...
+ℹ transforming...
+ℹ ✓ 1 modules transformed.
+ℹ rendering chunks...
+ℹ ✓ built in 12ms
+✔ Server built in 26ms
+[nitro] ✔ Generated public .output/public
+
+PWA v1.3.0
+mode      generateSW
+precache  85 entries (1071.12 KiB)
+files generated
+  .output/public/sw.js
+  .output/public/workbox-9c191d2f.js
+[nitro] ℹ Building Nuxt Nitro server (preset: node-server, compatibility date: 2024-10-24)
+[nitro] ✔ Nuxt Nitro server built
+  ├─ .output/server/chunks/_/error-500.mjs (4.9 kB) (2.06 kB gzip)
+  ├─ .output/server/chunks/_/error-500.mjs.map (182 B) (154 B gzip)
+  ├─ .output/server/chunks/build/client.precomputed.mjs (67.2 kB) (5.57 kB gzip)
+  ├─ .output/server/chunks/build/client.precomputed.mjs.map (50 kB) (2.32 kB gzip)
+  ├─ .output/server/chunks/nitro/nitro.mjs (186 kB) (46.7 kB gzip)
+  ├─ .output/server/chunks/nitro/nitro.mjs.map (3.21 kB) (799 B gzip)
+  ├─ .output/server/chunks/routes/renderer.mjs (11.6 kB) (3.99 kB gzip)
+  ├─ .output/server/chunks/routes/renderer.mjs.map (717 B) (248 B gzip)
+  ├─ .output/server/chunks/virtual/_virtual_spa-template.mjs (94 B) (100 B gzip)
+  ├─ .output/server/chunks/virtual/_virtual_spa-template.mjs.map (90 B) (98 B gzip)
+  ├─ .output/server/index.mjs (353 B) (204 B gzip)
+  └─ .output/server/package.json (658 B) (298 B gzip)
+Σ Total size: 1.87 MB (437 kB gzip)
+[nitro] ✔ You can preview this build using node .output/server/index.mjs
+│
+└  ✨ Build complete!
+
+real	0m11.680s
+user	0m14.505s
+sys	0m4.307s
