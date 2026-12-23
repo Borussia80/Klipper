@@ -1,5 +1,31 @@
 # CLAUDE-process.md — Klipper · Processo de Desenvolvimento
-> Carregue este arquivo ao criar qualquer novo arquivo ou novo teste.
+> Carregue este arquivo antes de qualquer mudança no repositório.
+
+---
+
+## PONYTAIL FULL — ANTES DE ESCREVER CÓDIGO
+
+Pare na primeira alternativa suficiente:
+
+1. A mudança é mesmo necessária?
+2. O projeto já tem isso?
+3. A biblioteca padrão resolve?
+4. O framework ou a plataforma resolve?
+5. Uma dependência já instalada resolve?
+6. Poucas linhas resolvem?
+7. Só então, código novo.
+
+**Regras:**
+- Corrigir a causa raiz com o menor número de arquivos; preferir remover a acrescentar.
+- Sem evidência, não criar abstração, dependência, cache, índice, fila, endpoint ou migração.
+- Sem refatoração preventiva ou estética. Performance só com medição antes e depois.
+- Demanda já atendida se encerra com evidência, sem código.
+
+**Inegociáveis:** integridade dos cálculos financeiros, segurança e privacidade, isolamento entre usuários, validação de entradas, consistência e persistência, acessibilidade, cobertura de testes e requisitos aprovados. Simplificar nunca justifica reduzir um deles.
+
+**Todo PR informa:** linhas de produção e de testes (+/−), saldo líquido, arquivos modificados, dependências adicionadas, alternativas descartadas, evidências de funcionamento e riscos residuais.
+
+**Validação:** só dados fictícios em testes, logs e relatórios. Não declarar risco eliminado sem evidência. Merge só com CI verde e aprovação de Roberto; depois dele, conferir a CI da `main` e os deployments.
 
 ---
 
@@ -17,6 +43,7 @@
 - Um teste escrito após o código é auditoria post-mortem — não é TDD e não conta.
 - Se há um bug: primeiro escreva o teste que o reproduz. Só então corrija.
 - Features sem teste de aceitação não são iniciadas.
+- Mudança só de documentação ou de lockfile não exige teste novo; se alterar comportamento, exige.
 
 ---
 
@@ -38,7 +65,8 @@ Cada módulo, classe e função tem **exatamente um motivo para mudar**.
 
 **Heurísticas de detecção de violação:**
 - Nome contém "e" ou "ou" → `processa_e_salva`, `valida_ou_formata` → responsabilidade dupla.
-- Função ultrapassa ~25 linhas → questione a divisão. Acima de 40 linhas → divida.
+- Função mistura assuntos ou níveis de abstração, ou é difícil de ler e testar → avalie separar por responsabilidade.
+- Quantidade de linhas não decide: função longa, coesa e legível fica inteira. Não fragmentar em partes que só fazem sentido juntas.
 - Adicionar feature exige modificar classe que "não deveria precisar mudar" → responsabilidade errada.
 
 ---
@@ -58,9 +86,9 @@ Nenhum merge com CI vermelho. "Vou corrigir depois do merge" não existe.
 ### Refactoring Contínuo
 Não é sprint separado. Acontece no passo **Refactor** de cada ciclo TDD.
 
-**Sinais que disparam refactoring imediato:**
+**Sinais de refactoring, só no código que a demanda já altera:**
 - Duplicação de lógica (DRY)
-- Função > ~25 linhas
+- Função sem coesão ou difícil de ler (não pelo número de linhas)
 - Classe com mais de uma responsabilidade (SRP)
 - Teste que depende de outro teste (F.I.R.S.T.-I)
 - Nome que precisa de comentário para ser entendido
