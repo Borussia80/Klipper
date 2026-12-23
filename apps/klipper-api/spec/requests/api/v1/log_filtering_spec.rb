@@ -80,10 +80,11 @@ RSpec.describe "Filtragem de dados pessoais e financeiros no log", type: :reques
   end
 
   it "filtra toda coluna decimal, para que um campo novo não escape" do
-    columns = [ Account, Budget, Investment, Transaction ].flat_map { |model| model.columns.select { |c| c.type == :decimal } }.map(&:name).uniq
+    connection = ActiveRecord::Base.connection
+    columns = connection.tables.flat_map { |table| connection.columns(table) }.select { |c| c.type == :decimal }.map(&:name).uniq
     filter = ActiveSupport::ParameterFilter.new(Rails.application.config.filter_parameters)
 
-    expect(columns).to include("amount", "balance")
+    expect(columns).to include("amount", "balance", "net_worth")
     expect(filter.filter(columns.index_with("98765")).values.uniq).to eq([ "[FILTERED]" ])
   end
 
