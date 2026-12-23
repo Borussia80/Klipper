@@ -21,9 +21,11 @@ if fase == "antes"
     sit, r = ler.(svc.call, pdf); n[sit] += 1
     next({ pdf:, conta: conta.id, sit:, rows: [] }) unless r
     a = svc.call.confirm(r.rows); b = svc.call.confirm(r.rows)
-    ok = a.imported == r.rows.size && b.imported.zero? && b.duplicates == r.rows.size && (a.errors + b.errors).empty?
+    zeros = r.rows.count { |q| BigDecimal(q[:amount]).zero? }
+    (a.errors + b.errors).each { |e| n[e.sub(/Linha \d+: /, "erro: ")] += 1 }
+    ok = a.errors.size == zeros && b.errors.size == zeros && a.imported == r.rows.size - zeros && b.imported.zero? && b.duplicates == a.imported
     n[ok ? :idempotente : :FALHA] += 1; n[:lancamentos] += a.imported
-    { pdf:, conta: conta.id, sit:, rows: campos.(r) }
+    { pdf:, conta: conta.id, sit:, erros: a.errors.size, rows: campos.(r) }
   end
   File.write(estado, JSON.generate(salvo)); puts "resultado: #{n.to_h}"; exit!(1) if n[:FALHA] > 0
 else
@@ -36,10 +38,10 @@ else
       nome = File.basename(x["pdf"], ".pdf")
       cls = if velho.empty? then novo.empty? ? :nada_lido_nas_duas : :passou_a_ler
             elsif perdidos.any? then :REGRESSAO
-            elsif imp.errors.any? || imp.imported != extras.size || imp.duplicates != velho.size then :DUPLICOU
+            elsif imp.errors.size != x['erros'] || imp.imported != extras.size || imp.duplicates != velho.size - x['erros'] then :DUPLICOU
             elsif extras.any? then :igual_com_lancamento_antes_perdido
             else :igual_e_idempotente end
-      n[cls] += 1; n[:duplicatas_criadas] += [ imp.imported - (novo.size - velho.size), 0 ].max if imp && velho.any?
+      n[cls] += 1; n[:duplicatas_criadas] += perdidos.size.clamp(0, imp.imported) if imp && velho.any?
       puts "  #{cls} #{nome}: #{x['sit']}/#{velho.size} -> #{sit}/#{novo.size}, reimportação criou #{imp&.imported.to_i}" unless %i[igual_e_idempotente nada_lido_nas_duas].include?(cls)
       raise ActiveRecord::Rollback
     end
