@@ -20,7 +20,7 @@ Uma demanda por PR, conforme [processo](CLAUDE-process.md). Antes de implementar
 | Etapa | Escopo | Estado | Critério de encerramento |
 |---|---|---|---|
 | 0 | Recuperação da CI ([#278](https://github.com/Borussia80/Klipper/pull/278)) | Concluída em `513f1e7` | CI da `main` verde e deployments de API e web confirmados. |
-| 1 | Reconciliação dos relatórios acumulados | Achados classificados em 23/12; falta encerrar os PRs substituídos | Cada achado com causa, evidência e destino no [histórico](docs/history/WORKFLOW.md#reconciliação-por-causa-raiz-23122026); PRs substituídos encerrados com aprovação. |
+| 1 | Reconciliação dos relatórios acumulados | Concluída em 23/12 (#287, #288, #290); #261, #266 e #274 seguem abertos pelos ADRs exclusivos | Cada achado com causa, evidência e destino no [histórico](docs/history/WORKFLOW.md#reconciliação-por-causa-raiz-23122026); PRs substituídos encerrados com aprovação. |
 | 2 | Segurança, privacidade e recuperação de dados | A iniciar | Itens da [etapa 2](#etapa-2--segurança-privacidade-e-recuperação) resolvidos ou aceitos com justificativa. Backup diário e restauração comprovada são requisitos para a operação definitiva, não para o desenvolvimento. |
 | 3 | Integridade do motor financeiro | A iniciar | D0–D8 verificados contra as specs com cenários sintéticos; idempotência da importação; achados FIN reconciliados; correção só com falha reproduzida. |
 | 4 | Diagnóstico arquitetural e baseline de performance | Análise preliminar do frontend antecipada para logo após a etapa 1 | ADR com a decisão de frontend e infraestrutura; achados ARCH reconciliados; medições de PERF-06/10/11/12/14 registradas, sem otimizar. |
@@ -51,7 +51,7 @@ Uma demanda por PR, conforme [processo](CLAUDE-process.md). Antes de implementar
 
 ### Etapa 4 — decisão de frontend e infraestrutura
 
-São duas decisões independentes. O resultado é um ADR com recomendação, custo, riscos e reversão, submetido à aprovação; nenhuma alternativa está escolhida.
+São duas decisões independentes. O resultado é um ADR com recomendação, custo, riscos e reversão, submetido à aprovação. **Frontend:** Vue 3 com Vite é a arquitetura-alvo aprovada em 23/12; a migração depende da prova do Codex e do aceite do [ADR 010](docs/adrs/ADR-2026-12-23-010.md). **Infraestrutura:** nenhuma alternativa escolhida.
 
 **Análise preliminar antecipada:** o Nuxt 3 está sem suporte, então a comparação de frontend vem logo após a etapa 1. É só documental: levantamento, custos, riscos e ADR proposto. Sem protótipo extenso nem reescrita; a migração continua condicionada ao ADR aprovado e à etapa 5. O diagnóstico completo e as medições seguem na ordem. O Codex conduz a investigação e a prova de conceito; ela só entra neste roadmap depois do ADR formalmente aprovado, e ninguém a repete em paralelo.
 
