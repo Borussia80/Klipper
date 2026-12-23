@@ -228,6 +228,14 @@ describe('useBudgets', () => {
       expect(isLoading.value).toBe(false)
       expect(error.value).toBe('Erro ao carregar orçamento.')
     })
+
+    it('mostra erro, e não valores, quando a API ainda está na versão anterior', async () => {
+      mockApiFetch.mockResolvedValue([makeSummaryRow({ spent: 600 })])
+      const { summary, error, fetchSummary } = useBudgets()
+      await fetchSummary(2026, 6)
+      expect(summary.value).toEqual([])
+      expect(error.value).toBe('Erro ao carregar orçamento.')
+    })
   })
 
   // ── createBudget ───────────────────────────────────────────────────────────

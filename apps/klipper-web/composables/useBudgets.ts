@@ -66,6 +66,8 @@ export function useBudgets() {
           totals: true,
         },
       })
+      // Durante a publicação, a API anterior ainda devolve só a lista: melhor erro que total errado.
+      if (!result.totals) throw new Error('resumo sem totais')
       if (version === summaryVersion.value) {
         summary.value = result.rows
         totals.value = result.totals
