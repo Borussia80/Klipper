@@ -41,6 +41,86 @@
         "date": "2026-11-19T23:34:04.614Z",
         "commit": "92b87fef5abd2e1242a68dd5cdc298e17585aad6",
         "score": 70
+      },
+      {
+        "date": "2026-12-21T01:44:32.803Z",
+        "commit": "3a615fb022ab37673e71d2a2b844999b123b25eb",
+        "score": 68
+      },
+      {
+        "date": "2026-12-21T02:51:28.945Z",
+        "commit": "58266c37f4ca38e2394ae5ad658c0b2f2e817ea8",
+        "score": 63
+      },
+      {
+        "date": "2026-12-21T04:28:35.039Z",
+        "commit": "53adb0b02a6a5676d497e1d60b3c8bbd9ba5e44d",
+        "score": 64
+      },
+      {
+        "date": "2026-12-21T04:45:18.925Z",
+        "commit": "86755a8c01f5620568dfed45e998aeb3671d47d7",
+        "score": 70
+      },
+      {
+        "date": "2026-12-22T01:45:39.325Z",
+        "commit": "51a5d067c7aa3169208e31623cd6faa52125e859",
+        "score": 72
+      },
+      {
+        "date": "2026-12-22T02:03:41.795Z",
+        "commit": "3b84e6f5f2a80e71509aefe8cb74f1d62d6d3fcb",
+        "score": 68
+      },
+      {
+        "date": "2026-12-22T02:32:41.442Z",
+        "commit": "0b9d26a84710ae367e21e3a51fc1d57f2a0ba173",
+        "score": 68
+      },
+      {
+        "date": "2026-12-22T03:00:49.309Z",
+        "commit": "a65a013ec5d4b81608e5a161032677ebead3f892",
+        "score": 72
+      },
+      {
+        "date": "2026-12-22T11:47:19.260Z",
+        "commit": "2c3fb345121e68279cf563bb28f98712fa723da2",
+        "score": 7
+      },
+      {
+        "date": "2026-12-22T12:22:53.733Z",
+        "commit": "4776e88b8dd09cd203b55a88df14108db3de2c53",
+        "score": 70
+      },
+      {
+        "date": "2026-12-23T01:58:34.467Z",
+        "commit": "513f1e7bed63abccf72ec4ccf79d5657121d13be",
+        "score": 72
+      },
+      {
+        "date": "2026-12-23T02:41:59.492Z",
+        "commit": "eb810cf81c18867228004c24e5d7918e4c1380a0",
+        "score": 62
+      },
+      {
+        "date": "2026-12-23T02:58:14.181Z",
+        "commit": "a911396dd8ed9692b641f9b817bcda251c22805c",
+        "score": 57
+      },
+      {
+        "date": "2026-12-23T12:53:22.410Z",
+        "commit": "683d9286779d99c5f2deaabc31f920d2013e098d",
+        "score": 72
+      },
+      {
+        "date": "2026-12-23T13:46:47.180Z",
+        "commit": "1f465f4972b85211fb54d0c3906ddd9dab842058",
+        "score": 70
+      },
+      {
+        "date": "2026-12-23T14:24:09.212Z",
+        "commit": "b659a5a2a57ead52960d263c3443489438f8a9f8",
+        "score": 73
       }
     ],
     "finance": [
@@ -88,6 +168,86 @@
         "date": "2026-11-19T23:34:04.614Z",
         "commit": "92b87fef5abd2e1242a68dd5cdc298e17585aad6",
         "score": 58
+      },
+      {
+        "date": "2026-12-21T01:44:32.803Z",
+        "commit": "3a615fb022ab37673e71d2a2b844999b123b25eb",
+        "score": 62
+      },
+      {
+        "date": "2026-12-21T02:51:28.945Z",
+        "commit": "58266c37f4ca38e2394ae5ad658c0b2f2e817ea8",
+        "score": 64
+      },
+      {
+        "date": "2026-12-21T04:28:35.039Z",
+        "commit": "53adb0b02a6a5676d497e1d60b3c8bbd9ba5e44d",
+        "score": 58
+      },
+      {
+        "date": "2026-12-21T04:45:18.925Z",
+        "commit": "86755a8c01f5620568dfed45e998aeb3671d47d7",
+        "score": 64
+      },
+      {
+        "date": "2026-12-21T10:44:14.413Z",
+        "commit": "c157c374690e1e5f720ea15f88108ad2e963e8e7",
+        "score": 6
+      },
+      {
+        "date": "2026-12-22T01:45:39.325Z",
+        "commit": "51a5d067c7aa3169208e31623cd6faa52125e859",
+        "score": 62
+      },
+      {
+        "date": "2026-12-22T02:03:41.795Z",
+        "commit": "3b84e6f5f2a80e71509aefe8cb74f1d62d6d3fcb",
+        "score": 58
+      },
+      {
+        "date": "2026-12-22T02:32:41.442Z",
+        "commit": "0b9d26a84710ae367e21e3a51fc1d57f2a0ba173",
+        "score": 6
+      },
+      {
+        "date": "2026-12-22T11:47:19.260Z",
+        "commit": "2c3fb345121e68279cf563bb28f98712fa723da2",
+        "score": 68
+      },
+      {
+        "date": "2026-12-22T12:22:53.733Z",
+        "commit": "4776e88b8dd09cd203b55a88df14108db3de2c53",
+        "score": 45
+      },
+      {
+        "date": "2026-12-23T01:58:34.467Z",
+        "commit": "513f1e7bed63abccf72ec4ccf79d5657121d13be",
+        "score": 58
+      },
+      {
+        "date": "2026-12-23T02:41:59.492Z",
+        "commit": "eb810cf81c18867228004c24e5d7918e4c1380a0",
+        "score": 55
+      },
+      {
+        "date": "2026-12-23T02:58:14.181Z",
+        "commit": "a911396dd8ed9692b641f9b817bcda251c22805c",
+        "score": 6
+      },
+      {
+        "date": "2026-12-23T12:53:22.410Z",
+        "commit": "683d9286779d99c5f2deaabc31f920d2013e098d",
+        "score": 60
+      },
+      {
+        "date": "2026-12-23T13:46:47.180Z",
+        "commit": "1f465f4972b85211fb54d0c3906ddd9dab842058",
+        "score": 58
+      },
+      {
+        "date": "2026-12-23T14:24:09.212Z",
+        "commit": "b659a5a2a57ead52960d263c3443489438f8a9f8",
+        "score": 61
       }
     ],
     "security": [
@@ -130,6 +290,91 @@
         "date": "2026-11-19T23:34:04.614Z",
         "commit": "92b87fef5abd2e1242a68dd5cdc298e17585aad6",
         "score": 85
+      },
+      {
+        "date": "2026-12-21T01:44:32.803Z",
+        "commit": "3a615fb022ab37673e71d2a2b844999b123b25eb",
+        "score": 85
+      },
+      {
+        "date": "2026-12-21T02:51:28.945Z",
+        "commit": "58266c37f4ca38e2394ae5ad658c0b2f2e817ea8",
+        "score": 72
+      },
+      {
+        "date": "2026-12-21T04:28:35.039Z",
+        "commit": "53adb0b02a6a5676d497e1d60b3c8bbd9ba5e44d",
+        "score": 7
+      },
+      {
+        "date": "2026-12-21T04:45:18.925Z",
+        "commit": "86755a8c01f5620568dfed45e998aeb3671d47d7",
+        "score": 84
+      },
+      {
+        "date": "2026-12-21T10:44:14.413Z",
+        "commit": "c157c374690e1e5f720ea15f88108ad2e963e8e7",
+        "score": 85
+      },
+      {
+        "date": "2026-12-22T01:45:39.325Z",
+        "commit": "51a5d067c7aa3169208e31623cd6faa52125e859",
+        "score": 50
+      },
+      {
+        "date": "2026-12-22T02:03:41.795Z",
+        "commit": "3b84e6f5f2a80e71509aefe8cb74f1d62d6d3fcb",
+        "score": 78
+      },
+      {
+        "date": "2026-12-22T02:32:41.442Z",
+        "commit": "0b9d26a84710ae367e21e3a51fc1d57f2a0ba173",
+        "score": 85
+      },
+      {
+        "date": "2026-12-22T03:00:49.309Z",
+        "commit": "a65a013ec5d4b81608e5a161032677ebead3f892",
+        "score": 7
+      },
+      {
+        "date": "2026-12-22T11:47:19.260Z",
+        "commit": "2c3fb345121e68279cf563bb28f98712fa723da2",
+        "score": 83
+      },
+      {
+        "date": "2026-12-22T12:22:53.733Z",
+        "commit": "4776e88b8dd09cd203b55a88df14108db3de2c53",
+        "score": 82
+      },
+      {
+        "date": "2026-12-23T01:58:34.467Z",
+        "commit": "513f1e7bed63abccf72ec4ccf79d5657121d13be",
+        "score": 85
+      },
+      {
+        "date": "2026-12-23T02:41:59.492Z",
+        "commit": "eb810cf81c18867228004c24e5d7918e4c1380a0",
+        "score": 7
+      },
+      {
+        "date": "2026-12-23T02:58:14.181Z",
+        "commit": "a911396dd8ed9692b641f9b817bcda251c22805c",
+        "score": 8
+      },
+      {
+        "date": "2026-12-23T12:53:22.410Z",
+        "commit": "683d9286779d99c5f2deaabc31f920d2013e098d",
+        "score": 85
+      },
+      {
+        "date": "2026-12-23T13:46:47.180Z",
+        "commit": "1f465f4972b85211fb54d0c3906ddd9dab842058",
+        "score": 85
+      },
+      {
+        "date": "2026-12-23T14:24:09.212Z",
+        "commit": "b659a5a2a57ead52960d263c3443489438f8a9f8",
+        "score": 8
       }
     ]
   }
