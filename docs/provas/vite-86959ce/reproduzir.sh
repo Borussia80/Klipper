@@ -17,7 +17,7 @@ gzip -dc "$E/package-lock.vite.json.gz" > "$WORK/vite/package-lock.json"
 export KLIPPER_API_PROXY_TARGET=http://127.0.0.1:4010
 export NUXT_PUBLIC_API_URL=http://127.0.0.1:4010
 export VITE_API_BASE_URL=''
-(cd "$WORK/base"; npm ci --no-audit --no-fund; npm test -- --reporter=json --outputFile="$WORK/base.json"; npm run build)
+(cd "$WORK/base"; npm ci --no-audit --no-fund; npx nuxt prepare; npm test -- --reporter=json --outputFile="$WORK/base.json"; npm run build)
 mkdir -p "$WORK/vite/public/_fonts"
 cp "$WORK/base/.output/public/_fonts/"*.woff2 "$WORK/vite/public/_fonts/"
 (cd "$WORK/vite/public/_fonts"; sha256sum -c "$E/fonts.sha256")
