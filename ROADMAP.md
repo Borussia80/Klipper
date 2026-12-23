@@ -53,7 +53,7 @@ Uma demanda por PR, conforme [processo](CLAUDE-process.md). Antes de implementar
 | Isolamento entre usuários | Verificar por recurso, com duas contas fictícias. Inclui ARCH-016 (transferências). |
 | Projeto Supabase, provavelmente legado | Confirmar primeiro o provedor do banco na configuração de produção (ver etapa 4). Depois, verificar se o projeto guarda dados pessoais ou financeiros. Nenhuma exclusão de dados ou integração sem autorização. |
 | Nuxt 3 sem suporte | [Fim da vida em 31/07/2026](https://nuxt.com/docs/3.x/community/roadmap): não recebe mais correção de segurança. Destino definido no [ADR 010](docs/adrs/ADR-2026-12-23-010.md). Até a etapa 5, falha sem correção para a 3.x tem precedência sobre a sequência. |
-| Dependências abertas | #250, #249, #244: avaliar por segurança. O #250 deve ser refeito sobre a `main`, que já tem o `bootsnap` 1.27.1 (#294), e avaliado por grupos; nenhuma das outras atualizações foi descartada. As ligadas ao Nuxt (#242, #214, #212, #210) aguardam a etapa 4. |
+| Dependências abertas | #295, #249, #244: avaliar por segurança. O #295 substituiu o #250, fechado pelo Dependabot após o #294, e traz 7 atualizações da API, entre elas `pg`, `puma` e `jwt`. A comparar com o #250 e avaliar; nenhuma foi descartada. As ligadas ao Nuxt (#242, #214, #212, #210) aguardam a etapa 4. |
 
 #### Limitações do filtro de logs (SEC-007)
 
