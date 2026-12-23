@@ -1,5 +1,7 @@
 # Prova experimental — Vue 3 + Vite (ADR 010, Porta 1)
 
+> **Atualização — rodada 2:** a revisão independente encontrou duas regressões no PWA. Estão corrigidas na prova; leia [rodada-2/README.md](rodada-2/README.md). O roteiro reproduzir.sh agora aplica também o patch complementar e usa os testes reforçados. Os resultados abaixo documentam a rodada 1, preservada no histórico. A Porta 1 continua à espera do parecer independente.
+
 **23/12/2026 | Base imutável:** `86959ce676a8ad9dddef6f1010a9451131db072b`, após #292. Prova isolada, sem decisão de arquitetura, sem PR, sem mudança da main. Dados de teste fictícios. Todos os 184 arquivos rastreados do frontend foram conferidos, por SHA-1 Git blob, contra a árvore da base (`base-tree.json`). Backend, dados, infraestrutura e deploy não foram alterados.
 
 ## Resultado e decisão solicitada

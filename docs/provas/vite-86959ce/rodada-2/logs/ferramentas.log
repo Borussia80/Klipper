@@ -1,0 +1,54 @@
+--- install (saída relevante) ---
+v22.24.0
+11.21.3
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+npm warn deprecated glob@13.0.7: Old versions of glob are not supported, and contain widely publicized security vulnerabilities, which have been fixed in the current version. Please update. Support for old versions may be purchased (at exorbitant rates) by contacting [contato do mantenedor omitido]
+npm warn deprecated glob@11.1.0: Old versions of glob are not supported, and contain widely publicized security vulnerabilities, which have been fixed in the current version. Please update. Support for old versions may be purchased (at exorbitant rates) by contacting [contato do mantenedor omitido]
+
+added 512 packages in 19s
+npm warn install-scripts 1 package has install scripts not yet covered by allowScripts:
+npm warn install-scripts   esbuild@0.28.2 (postinstall: node install.js)
+npm warn install-scripts
+npm warn install-scripts Run `npm install-scripts ls` to review, or `npm install-scripts approve <pkg>` to allow.
+
+--- lint-final (saída relevante) ---
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> klipper-web-spike@0.1.0 lint
+> eslint .
+
+
+--- typecheck-final (saída relevante) ---
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> klipper-web-spike@0.1.0 typecheck
+> vue-tsc --noEmit
+
+
+--- clean-build-final (saída relevante) ---
+dist/assets/orcamento-K8_08oNQ.js                                                     10.88 kB │ gzip:  3.82 kB
+dist/assets/relatorios-DkqZqMCp.js                                                    13.13 kB │ gzip:  4.97 kB
+dist/assets/transacoes-DMKICL2n.js                                                    13.57 kB │ gzip:  5.19 kB
+dist/assets/importar-BfnV3dG6.js                                                      14.96 kB │ gzip:  5.16 kB
+dist/assets/dashboard-Ch36XWwa.js                                                     20.58 kB │ gzip:  7.70 kB
+dist/assets/BankIcon.vue_vue_type_script_setup_true_lang-BLg-MYFb.js                 116.76 kB │ gzip: 48.64 kB
+dist/assets/index-mnDXIP9b.js                                                        162.72 kB │ gzip: 59.78 kB
+dist/assets/AppIcon.vue_vue_type_script_setup_true_lang-wJLIFLVt.js                  165.52 kB │ gzip: 38.26 kB
+✓ built in 2.62s
+
+PWA v1.3.0
+mode      generateSW
+precache  82 entries (931.23 KiB)
+files generated
+  dist/sw.js
+  dist/workbox-9c191d2f.js
+
+--- mutations-final (saída relevante) ---
+mutation-session 2 falhas esperadas
+mutation-finance 3 falhas esperadas
+ Test Files  68 passed (68)
+      Tests  618 passed (618)
+
+--- conferência ---
+184 arquivos da baseline: hash Git blob confirmado; 182 arquivos da prova: identidade byte a byte após aplicar os dois patches + lock; 17 WOFF2: SHA-256 confirmado.
+Matriz original: idêntica após as duas repetições.

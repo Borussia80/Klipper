@@ -1,0 +1,73 @@
+diff --git a/apps/klipper-web/main.ts b/apps/klipper-web/main.ts
+index 4a264d0..0f3b4a8 100644
+--- a/apps/klipper-web/main.ts
++++ b/apps/klipper-web/main.ts
+@@ -1,4 +1,5 @@
+ import { createApp } from 'vue'
++import { registerSW } from 'virtual:pwa-register'
+ import App from './app.vue'
+ import { router } from './router'
+ import { useAuth } from './composables/useAuth'
+@@ -6,6 +7,8 @@ import { token } from './session'
+ import './assets/css/tokens.css'
+ import './assets/css/main.css'
+ import './assets/css/fonts.css'
++// Use the plugin's autoUpdate lifecycle, not the generated registration-only script.
++registerSW({ immediate: true })
+ const app = createApp(App)
+ app.use(router)
+ router.isReady().then(async () => {
+diff --git a/apps/klipper-web/router.ts b/apps/klipper-web/router.ts
+index f7c29ca..79c9a63 100644
+--- a/apps/klipper-web/router.ts
++++ b/apps/klipper-web/router.ts
+@@ -24,7 +24,13 @@ const router = createRouter({
+   ],
+ })
+ const publicRoutes = ['/login', '/onboarding', '/esqueci-senha', '/redefinir-senha']
++// Only recover Vite chunk/preload errors, not arbitrary router or API errors.
++const preloadErrors = new Set<unknown>()
++window.addEventListener('vite:preloadError', event => {
++  preloadErrors.add((event as Event & { payload: unknown }).payload)
++})
+ router.beforeEach(async (to) => {
++  preloadErrors.clear()
+   if (!token.value && !publicRoutes.includes(to.path)) {
+     try {
+       const data = await useApi().apiFetch<{ token: string }>('/api/v1/auth/refresh', { method: 'POST' })
+@@ -35,4 +41,22 @@ router.beforeEach(async (to) => {
+   }
+   if (token.value && to.path === '/login') return '/dashboard'
+ })
++const reloadKey = 'klipper:chunk-reload'
++router.afterEach((_to, _from, failure) => {
++  if (!failure) {
++    try { sessionStorage.removeItem(reloadKey) } catch { /* storage unavailable */ }
++  }
++})
++router.onError((error, to) => {
++  if (!preloadErrors.has(error) || !navigator.onLine) return
++  const target = new URL(to.fullPath, location.origin)
++  if (target.origin !== location.origin) return
++  // One recovery per target until a navigation succeeds, even across reloads.
++  // If storage is unavailable, fail normally instead of risking a reload loop.
++  try {
++    if (sessionStorage.getItem(reloadKey) === target.href) return
++    sessionStorage.setItem(reloadKey, target.href)
++  } catch { return }
++  location.assign(target.href)
++})
+ export { router }
+diff --git a/apps/klipper-web/tsconfig.json b/apps/klipper-web/tsconfig.json
+index 3d5feef..d871b2e 100644
+--- a/apps/klipper-web/tsconfig.json
++++ b/apps/klipper-web/tsconfig.json
+@@ -2,7 +2,7 @@
+   "compilerOptions": {
+     "target": "ESNext", "module": "ESNext", "moduleResolution": "Bundler",
+     "strict": true, "skipLibCheck": true, "lib": ["ESNext","DOM","DOM.Iterable"],
+-    "types": ["vite/client","node"], "paths": {"~/*": ["./*"]}
++    "types": ["vite/client","vite-plugin-pwa/client","node"], "paths": {"~/*": ["./*"]}
+   },
+   "include": ["**/*.ts","**/*.vue"],
+   "exclude": ["node_modules","dist","config/__tests__/apiRouting.test.ts","config/__tests__/apiProxyHeaders.test.ts"]

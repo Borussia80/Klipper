@@ -1,0 +1,66 @@
+(node:149) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+PASS sem sessão, rota protegida vai ao login e CSP estrita
+PASS só refresh HttpOnly recupera sessão
+PASS token vencido com refresh válido; rajada de 401
+PASS token vencido com refresh recusado encerra sessão
+PASS recarga completa com token vencido e refresh válido
+PASS recarga completa com token vencido e refresh recusado
+PASS entrada direta em rota dinâmica autenticada
+PASS mutação de saldo com falha 503 não é repetida
+PASS PWA controla página, fontes locais e API não cacheada
+  publicação B: verificação de atualização do SW em duas abas A
+PASS PWA atualiza automaticamente duas abas abertas após publicação
+  chunk da publicação A: servidor B confirma 404
+PASS aba anterior sem SW navega após publicação e recupera o chunk removido
+PASS falha persistente de chunk não entra em loop de recarga
+[
+  {
+    "name": "sem sessão, rota protegida vai ao login e CSP estrita",
+    "status": "passed"
+  },
+  {
+    "name": "só refresh HttpOnly recupera sessão",
+    "status": "passed"
+  },
+  {
+    "name": "token vencido com refresh válido; rajada de 401",
+    "status": "passed"
+  },
+  {
+    "name": "token vencido com refresh recusado encerra sessão",
+    "status": "passed"
+  },
+  {
+    "name": "recarga completa com token vencido e refresh válido",
+    "status": "passed"
+  },
+  {
+    "name": "recarga completa com token vencido e refresh recusado",
+    "status": "passed"
+  },
+  {
+    "name": "entrada direta em rota dinâmica autenticada",
+    "status": "passed"
+  },
+  {
+    "name": "mutação de saldo com falha 503 não é repetida",
+    "status": "passed"
+  },
+  {
+    "name": "PWA controla página, fontes locais e API não cacheada",
+    "status": "passed"
+  },
+  {
+    "name": "PWA atualiza automaticamente duas abas abertas após publicação",
+    "status": "passed"
+  },
+  {
+    "name": "aba anterior sem SW navega após publicação e recupera o chunk removido",
+    "status": "passed"
+  },
+  {
+    "name": "falha persistente de chunk não entra em loop de recarga",
+    "status": "passed"
+  }
+]

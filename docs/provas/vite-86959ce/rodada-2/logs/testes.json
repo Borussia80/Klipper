@@ -1,0 +1,70 @@
+{
+  "base-tests": {
+    "numTotalTestSuites": 227,
+    "numPassedTestSuites": 227,
+    "numTotalTests": 630,
+    "numPassedTests": 630,
+    "numFailedTests": 0,
+    "success": true
+  },
+  "base-repeat": {
+    "numTotalTestSuites": 227,
+    "numPassedTestSuites": 227,
+    "numTotalTests": 630,
+    "numPassedTests": 630,
+    "numFailedTests": 0,
+    "success": true
+  },
+  "vite-tests-final": {
+    "numTotalTestSuites": 223,
+    "numPassedTestSuites": 223,
+    "numTotalTests": 618,
+    "numPassedTests": 618,
+    "numFailedTests": 0,
+    "success": true
+  },
+  "vite-repeat-final": {
+    "numTotalTestSuites": 223,
+    "numPassedTestSuites": 223,
+    "numTotalTests": 618,
+    "numPassedTests": 618,
+    "numFailedTests": 0,
+    "success": true
+  },
+  "mutation-session": {
+    "numTotalTests": 20,
+    "numPassedTests": 18,
+    "numFailedTests": 2,
+    "success": false,
+    "failed": [
+      {
+        "file": "composables/__tests__/useApi.test.ts",
+        "test": "useApi rajada de 401 dez chamadas com 401 simultâneo fazem um refresh só e todas são repetidas"
+      },
+      {
+        "file": "composables/__tests__/useApi.test.ts",
+        "test": "useApi rajada de 401 com o refresh recusado, encerra a sessão uma vez só"
+      }
+    ]
+  },
+  "mutation-finance": {
+    "numTotalTests": 9,
+    "numPassedTests": 6,
+    "numFailedTests": 3,
+    "success": false,
+    "failed": [
+      {
+        "file": "composables/__tests__/useBudgetKpis.test.ts",
+        "test": "freeAmount subtracts spent from allocated"
+      },
+      {
+        "file": "composables/__tests__/useBudgetKpis.test.ts",
+        "test": "freeAmount can be negative when spent exceeds allocated"
+      },
+      {
+        "file": "pages/__tests__/orcamento.test.ts",
+        "test": "orcamento.vue — seletor de período mostra o total do servidor, sem somar o limite da subcategoria ao da categoria"
+      }
+    ]
+  }
+}

@@ -1,14 +1,15 @@
 import { chromium } from './vite/node_modules/playwright/index.mjs'
 import assert from 'node:assert/strict'
+import { readdirSync } from 'node:fs'
 const browser = await chromium.launch({ ...(process.env.CHROMIUM ? { executablePath: process.env.CHROMIUM } : {}), headless: true, args: ['--no-sandbox'] })
 const origin = 'http://127.0.0.1:4104'
 const ctrl = async path => (await fetch('http://127.0.0.1:4010/__test/' + path)).json()
 const scenarios = []
 let context, page, errors, violations
-async function scenario(name, fn) {
+async function scenario(name, fn, options = {}) {
   try {
     await ctrl('reset')
-    context = await browser.newContext({ viewport: { width: 390, height: 844 }, hasTouch: true })
+    context = await browser.newContext({ viewport: { width: 390, height: 844 }, hasTouch: true, ...options })
     page = await context.newPage()
     page.setDefaultTimeout(10000)
     errors = []; violations = []
@@ -116,7 +117,7 @@ await scenario('mutação de saldo com falha 503 não é repetida', async () => 
   const mutations = (await ctrl('events')).events.slice(before).filter(e => e.method === 'PATCH' && e.p.endsWith('/accounts/1'))
   assert.equal(mutations.length, 1)
 })
-await scenario('PWA instala SW, fontes locais, API não cacheada e atualização de build', async () => {
+await scenario('PWA controla página, fontes locais e API não cacheada', async () => {
   await login()
   await goto('/transacoes')
   await transactions()
@@ -138,14 +139,76 @@ await scenario('PWA instala SW, fontes locais, API não cacheada e atualização
   const offline = await page.evaluate(async () => { try { return (await fetch('/api/v1/transactions')).status } catch { return null } })
   assert.equal(offline, null)
   await context.setOffline(false)
-  await ctrl('switch')
-  // Reload on controllerchange; autoUpdate clientsClaim may already reload.
-  await page.evaluate(async () => { const reg = await navigator.serviceWorker.ready; await reg.update() }).catch(() => {})
-  await page.waitForFunction(() => document.querySelector('meta[name="proof-build"]')?.getAttribute('content') === '2', { timeout: 20000 }).catch(async () => { await page.reload({ waitUntil: 'domcontentloaded' }); await page.waitForFunction(() => document.querySelector('meta[name="proof-build"]')?.getAttribute('content') === '2') })
-  await transactions()
-  assert.ok(await page.evaluate(() => !!navigator.serviceWorker.controller))
-  assert.deepEqual(await cachedApi(), [])
 })
+const build2 = page => page.waitForFunction(() => document.querySelector('meta[name="proof-build"]')?.getAttribute('content') === '2', undefined, { timeout: 15000 })
+await scenario('PWA atualiza automaticamente duas abas abertas após publicação', async () => {
+  await login()
+  await page.waitForFunction(() => !!navigator.serviceWorker.controller)
+  const other = await context.newPage()
+  other.on('pageerror', e => errors.push(e.message))
+  other.on('console', msg => { if (/violat.*content security policy|content security policy.*violat/i.test(msg.text())) violations.push(msg.text()) })
+  await other.goto(origin + '/transacoes')
+  await other.getByText('Compra de teste 1', { exact: true }).first().waitFor()
+  await other.waitForFunction(() => !!navigator.serviceWorker.controller)
+  await other.waitForLoadState('networkidle')
+  // Induce only a real SW update check; the app must reload both clients itself.
+  await ctrl('switch')
+  console.log('  publicação B: verificação de atualização do SW em duas abas A')
+  await page.evaluate(async () => { const reg = await navigator.serviceWorker.ready; await reg.update() }).catch(e => {
+    if (!String(e).includes('Execution context was destroyed')) throw e
+  })
+  await Promise.all([build2(page), build2(other)])
+  await dashboard()
+  await other.getByText('Compra de teste 1', { exact: true }).first().waitFor()
+  assert.ok(await page.evaluate(() => !!navigator.serviceWorker.controller))
+  assert.ok(await other.evaluate(() => !!navigator.serviceWorker.controller))
+  assert.equal(await page.evaluate(async () => (await Promise.all((await caches.keys()).map(async k => (await (await caches.open(k)).keys()).map(r => r.url)))).flat().filter(u => new URL(u).pathname.startsWith('/api/')).length), 0)
+  await other.close()
+})
+await scenario('aba anterior sem SW navega após publicação e recupera o chunk removido', async () => {
+  await login()
+  assert.equal(await page.evaluate(() => !!navigator.serviceWorker.controller), false)
+  // The old route must never have been loaded. Capture the exact old URL from disk.
+  const oldBudget = readdirSync('vite/dist/assets').filter(f => /^orcamento-.*\.js$/.test(f))
+  assert.equal(oldBudget.length, 1, JSON.stringify(oldBudget))
+  const oldUrl = origin + '/assets/' + oldBudget[0]
+  assert.equal((await page.request.get(oldUrl)).status(), 200)
+  assert.ok(!page.url().endsWith('/orcamento'))
+  await ctrl('switch')
+  assert.equal((await page.request.get(oldUrl)).status(), 404)
+  console.log('  chunk da publicação A: servidor B confirma 404')
+  const missing = page.waitForResponse(r => r.url() === oldUrl && r.status() === 404)
+  await page.getByRole('link', { name: 'Orçamento', exact: true }).click()
+  await missing
+  await build2(page)
+  await page.waitForURL('**/orcamento')
+  await page.getByRole('heading', { name: 'Orçamento', exact: true }).waitFor()
+  assert.equal(await page.locator('h1').getAttribute('data-proof-build'), '2')
+  assert.equal(await page.evaluate(() => sessionStorage.getItem('klipper:chunk-reload')), null, 'successful recovery clears guard')
+}, { serviceWorkers: 'block' })
+
+await scenario('falha persistente de chunk não entra em loop de recarga', async () => {
+  await login()
+  await ctrl('switch')
+  const nextBudget = readdirSync('dist-b/assets').filter(f => /^orcamento-.*\.js$/.test(f))
+  assert.equal(nextBudget.length, 1)
+  // Deliberately break the new version too; old chunk is already absent on B.
+  await page.route('**/assets/' + nextBudget[0], route => route.fulfill({ status: 404, body: 'synthetic unavailable' }))
+  let documents = 0
+  page.on('request', request => { if (request.isNavigationRequest() && request.frame() === page.mainFrame()) documents++ })
+  const failure = page.waitForResponse(r => r.url().endsWith('/' + nextBudget[0]) && r.status() === 404)
+  await page.getByRole('link', { name: 'Orçamento', exact: true }).click()
+  await failure
+  await page.waitForURL('**/orcamento')
+  await page.waitForTimeout(1500)
+  assert.equal(documents, 1, 'one document recovery; do not loop')
+  const guard = await page.evaluate(() => sessionStorage.getItem('klipper:chunk-reload'))
+  assert.equal(new URL(guard).pathname, '/orcamento')
+  // The deliberate missing module may reject startup; no other page error is accepted.
+  assert.ok(errors.every(e => /dynamically imported module|Importing a module script failed|Failed to fetch/i.test(e)), JSON.stringify(errors))
+  errors.length = 0
+}, { serviceWorkers: 'block' })
+
 await browser.close()
 console.log(JSON.stringify(scenarios, null, 2))
 if(scenarios.some(s => s.status !== 'passed')) process.exitCode=1
