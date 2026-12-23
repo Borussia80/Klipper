@@ -1,6 +1,6 @@
 # Klipper — Roadmap
 
-**Referência:** 23/12/2026 · `main` [`86959ce`](https://github.com/Borussia80/Klipper/commit/86959ce676a8ad9dddef6f1010a9451131db072b).
+**Referência:** 23/12/2026 · `main` [`9a9526f`](https://github.com/Borussia80/Klipper/commit/9a9526f5f095d5e417afe35a1d4d5ffae361839e).
 
 Este é o **único roadmap operacional** do monorepo. [README](README.md) apresenta o projeto; [histórico do workflow](docs/history/WORKFLOW.md) cataloga os planos substituídos, auditorias, registros de achados e PRs. Specs, ADRs e protocolos continuam normativos em seus respectivos escopos.
 
@@ -44,16 +44,25 @@ Uma demanda por PR, conforme [processo](CLAUDE-process.md). Antes de implementar
 | Item | Evidência / critério |
 |---|---|
 | Backup e restauração | **Não é P0:** o Klipper está em desenvolvimento e homologação, e dados descartáveis ou reproduzíveis não justificam infraestrutura permanente. **Requisitos para a operação definitiva**, conforme a [operação segura](docs/alpha/01-operacao-segura.md): cópia diária, retenção mínima de 30 dias e restauração testada em banco isolado. **Até lá:** backup preventivo antes de intervenção destrutiva, quando houver dados relevantes a preservar. Preservar `scripts/backup/create-encrypted-backup.sh` (`pg_dump` com criptografia age). Estado em 22/12: `main` sem backup automático desde 08/12 (`92a62da`), workflow descontinuado no [#245](https://github.com/Borussia80/Klipper/pull/245); o Neon guarda 6 horas de histórico. |
-| Log de parâmetros | SEC-007: `amount`, `description` e `own_cpf_mask` sem filtro. |
+| Log de parâmetros | **SEC-007 corrigido no [#296](https://github.com/Borussia80/Klipper/pull/296).** O escopo passou de 3 campos para todos os dados pessoais e financeiros recebidos pela API, com o filtro nativo do Rails, inclusive aninhados e no SQL em nível `debug`. Evidência: 14 testes falharam antes da correção. Um teste percorre as colunas decimais, para que um campo novo não escape. Limitações [abaixo](#limitações-do-filtro-de-logs-sec-007). |
 | Limite de tentativas | SEC-005: `auth/refresh`, uso do token de redefinição, troca de senha/e-mail e exclusão de conta. Uma correção só. |
 | Autenticação da SPA | ARCH-017, 028 e 029: `login.vue`, `auth.global` e nonce do CSP sem teste direto. |
 | Agentes de auditoria | Leem o repositório com Bash e token de escrita. Reduzir a permissão. |
-| Itens baixos | Tempo de resposta e token na URL da redefinição de senha; cabeçalhos da SPA; SEC-013. |
+| Itens baixos | Tempo de resposta e token na URL da redefinição de senha (o token vai no caminho, que o filtro do Rails não cobre, e aparece no log); cabeçalhos da SPA; SEC-013. |
 | Privacidade da busca | [Aceite operacional pendente](#privacidade-da-busca--acompanhamento-após-273) do #273. |
 | Isolamento entre usuários | Verificar por recurso, com duas contas fictícias. Inclui ARCH-016 (transferências). |
 | Projeto Supabase, provavelmente legado | Confirmar primeiro o provedor do banco na configuração de produção (ver etapa 4). Depois, verificar se o projeto guarda dados pessoais ou financeiros. Nenhuma exclusão de dados ou integração sem autorização. |
 | Nuxt 3 sem suporte | [Fim da vida em 31/07/2026](https://nuxt.com/docs/3.x/community/roadmap): não recebe mais correção de segurança. Destino definido no [ADR 010](docs/adrs/ADR-2026-12-23-010.md). Até a etapa 5, falha sem correção para a 3.x tem precedência sobre a sequência. |
-| Dependências abertas | #250, #249, #244: avaliar por segurança. As ligadas ao Nuxt (#242, #214, #212, #210) aguardam a etapa 4. |
+| Dependências abertas | #250, #249, #244: avaliar por segurança. O #250 deve ser refeito sobre a `main`, que já tem o `bootsnap` 1.27.1 (#294), e avaliado por grupos; nenhuma das outras atualizações foi descartada. As ligadas ao Nuxt (#242, #214, #212, #210) aguardam a etapa 4. |
+
+#### Limitações do filtro de logs (SEC-007)
+
+O filtro age pelo nome do parâmetro. Não cobre:
+
+- **Mensagens de exceção não tratada:** o Rails grava a mensagem original. Um erro do PostgreSQL pode trazer valores da linha, e um JSON malformado, um trecho do corpo.
+- **SQL em `debug`:** textos embutidos na consulta, como o termo da busca, e o corpo de um JSON malformado. A produção usa `info` por padrão, sem SQL; em 23/12, uma busca por transações SQL em 7 dias de log do Render não achou nenhuma. **Não usar `RAILS_LOG_LEVEL=debug` em produção.**
+- **Tarefas `rake` manuais:** imprimem valores no terminal de quem as executa, de propósito.
+- **Fora do Rails:** logs do Neon, da Vercel e da Cloudflare, e o que o Render já gravou antes da correção, até expirar a retenção.
 
 ### Etapa 4 — decisão de frontend e infraestrutura
 
