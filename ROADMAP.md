@@ -136,6 +136,8 @@ Verificar o que já existe é da etapa 3; ampliar é da etapa 10. Status anterio
 | D0–D3 | Núcleo financeiro integrado parcialmente (#181); verificar saldo, correção, transferência e estorno. C-4: validar recusa de lançamento manual anterior à abertura e aviso de importação (saldo/histórico corrigidos no #203). |
 | D4 | Cartão, fatura, vencimento, parcelas; verificar critérios e dependências de painel. |
 | D5 | Importação e conciliação: CSV/PDF existentes; validar idempotência, mapeamento e desfazer; relacionar UX-10. |
+| D2/D5 | **Três operações distintas sobre saldo.** *Correção do saldo inicial* (existe, #285): conserta o cadastro e muda todo o histórico derivado. *Ajuste de saldo* (C-8; `kind: adjustment` já existe no modelo, sem tela): um lançamento visível na data, sem mexer no passado. *Conciliação bancária* (C-7 a C-10b, não implementada): compara com o banco, cria o ajuste e marca os lançamentos conferidos. Avaliar em D5 o reaproveitamento do que já existe; nada a criar agora. |
+| Limites do #285 | Cartões têm saldo inicial, mas não passam por "Editar conta": um cartão cadastrado com valor errado não se corrige pela tela. Registros mensais de patrimônio já salvos não são recalculados, e o gráfico pode mostrar um degrau após a correção. Recálculo retroativo não autorizado. |
 | D6–D8 | Recorrência, regras de categorização e orçamento/ritmo; verificar implementação. |
 | Módulo P | Patrimônio, preço, desempenho e projeção; após D1–D8. |
 | Kakebo | [Spec](docs/KAKEBO.md); persistência do ciclo mensal a verificar. |
