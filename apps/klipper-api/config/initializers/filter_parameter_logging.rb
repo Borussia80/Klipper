@@ -7,7 +7,7 @@ Rails.application.config.filter_parameters += [
   :passw, :email, :secret, :token, :_key, :crypt, :salt, :certificate, :otp, :ssn, :cvv, :cvc,
   # Dados pessoais e financeiros (SEC-007). Ids, datas, tipos e status ficam visíveis para diagnóstico.
   :name, :cpf, :description, :notes, :institution, :ticker,
-  :amount, /balance\z/, :saldo, :pagamento_minimo, :juros, :iof, :price, :quantity,
+  :amount, /balance\z/, :net_worth, :accounts_total, :investments_cost, :saldo, :pagamento_minimo, :juros, :iof, :price, :quantity,
   /\Afile\z/, # o nome do arquivo de extrato pode identificar a pessoa
   :rows, # linhas do extrato em imports/confirm (UX-10)
   /\Aq\z/ # busca de abas com o frontend antigo; o atual usa o cabeçalho X-Search
