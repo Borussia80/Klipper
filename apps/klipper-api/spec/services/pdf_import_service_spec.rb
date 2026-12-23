@@ -17,6 +17,23 @@ RSpec.describe PdfImportService do
       )
     end
 
+    def pdf_with(content)
+      objects = [
+        "<</Type/Catalog/Pages 2 0 R>>",
+        "<</Type/Pages/Kids[3 0 R]/Count 1>>",
+        "<</Type/Page/Parent 2 0 R/MediaBox[0 0 595 842]/Contents 4 0 R/Resources<</Font<</F1 5 0 R>>>>>>",
+        "<</Length #{content.bytesize}>>\nstream\n#{content}\nendstream",
+        "<</Type/Font/Subtype/Type1/BaseFont/Helvetica/Encoding/WinAnsiEncoding>>"
+      ]
+      pdf = +"%PDF-1.4\n"
+      offsets = objects.each.with_index(1).map do |object, number|
+        pdf.bytesize.tap { pdf << "#{number} 0 obj\n#{object}\nendobj\n" }
+      end
+      xref = pdf.bytesize
+      pdf << "xref\n0 6\n0000000000 65535 f \n" << offsets.map { |offset| format("%010d 00000 n \n", offset) }.join
+      pdf << "trailer\n<</Size 6/Root 1 0 R>>\nstartxref\n#{xref}\n%%EOF"
+    end
+
     def parsed_row(description:, amount:, occurred_on: Date.new(2026, 6, 25))
       PdfAdapters::Registry # Row mora em base_adapter.rb; o Registry carrega os adapters na ordem certa
       PdfAdapters::Row.new(
@@ -74,6 +91,19 @@ RSpec.describe PdfImportService do
       expect(result.error?).to eq(true)
       expect(result.error).to match(/não reconhecido/i)
       expect(result.rows).to eq([])
+    end
+
+    it "mantém a descrição que identifica lançamentos já importados quando o PDF traz espaços estreitos" do
+      # Tc negativo aproxima as letras, como nos extratos em que a descrição chega colada
+      rows = [ [ 760, "ag\\352ncia:0001 conta:12345-6" ], [ 740, "02/12/2025", "PIX TRANSF FULANO TESTE", "-220,60" ] ]
+      content = rows.map do |y, *cells|
+        cells.zip([ 30, 100, 400 ]).map { |text, x| "BT /F1 8 Tf -0.8 Tc #{x} #{y} Td (#{text}) Tj ET" }
+      end.join("\n")
+
+      result = service.preview(StringIO.new(pdf_with(content)))
+
+      expect(result.adapter).to eq("itau_extrato")
+      expect(result.rows.map { |row| row[:description] }).to eq([ "PIXTRANSFFULANOTESTE" ])
     end
 
     it "extrai e serializa lançamentos do extrato Itaú real" do

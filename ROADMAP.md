@@ -11,7 +11,7 @@ Uma demanda por PR, conforme [processo](CLAUDE-process.md). Antes de implementar
 | Ordem | Entrega | Estado na referência | Critério de encerramento |
 |---|---|---|---|
 | 1 | Consolidação documental ([#275](https://github.com/Borussia80/Klipper/pull/275)) | Integrada em `4776e88` | Uma fonte de prioridade, arquivos históricos identificados e catálogos sem perda de proveniência; CI e aprovação antes do merge. |
-| 2 | UX-10 — rastreabilidade das importações ([#276](https://github.com/Borussia80/Klipper/pull/276)) | Fecha com merge e CI da main | Lote no `AuditLog` existente (origem, conta, resultado, lançamentos), sem migração; atende FIN-008. Desfazer lote e o modelo `import_batch` (spec 06, I-8a a I-12) seguem em D5. |
+| 2 | UX-10 — rastreabilidade das importações ([#276](https://github.com/Borussia80/Klipper/pull/276)) | Integrada em `e006252` | Lote no `AuditLog` existente (origem, conta, resultado, lançamentos), sem migração; atende FIN-008. Desfazer lote e o modelo `import_batch` (spec 06, I-8a a I-12) seguem em D5. |
 | 3 | PR 10 — UX-12, UX-16, PERF-10 | A verificar | Componentes só diante de duplicação concreta, alternativa acessível aos gráficos, medição de assets/PWA. Encerrar sem código quando a evidência justificar. |
 | 4 | Documentação e design system | Direção visual aprovada; produção pendente | README de apresentação, arquitetura real, tokens e estados documentados a partir do código; sem reintroduzir roadmaps paralelos. |
 | 5 | Migração Nuxt 4 | Prioritária após a trilha de auditoria; PR próprio | Confirmar escopo de cada app e compatibilidades, lockfiles, testes, build, PWA, proxy e deploy. #215 foi encerrado sem merge; #212 é proposta separada do institucional. |
@@ -47,6 +47,12 @@ Uma demanda por PR, conforme [processo](CLAUDE-process.md). Antes de implementar
 | PERF-11 | Medir custo de auditoria nos relatórios em Postgres. |
 | PERF-12 | EXPLAIN e volume realista antes de criar índices. |
 | PERF-14 | Baseline de produção, sem dados financeiros identificáveis. |
+
+**Segurança das dependências:** a CI de `main` ficou vermelha por avisos novos em `pdf-reader` (2.16.0) e `domutils` (3.2.2). A correção está no [#278](https://github.com/Borussia80/Klipper/pull/278), com precedência sobre a ordem 3, e fecha com merge e CI da main. O `overrides` de `domutils` nos dois frontends é temporário: remover quando a árvore do Nuxt resolver `domutils` 4.1.0 ou superior sem ele, com auditoria e build verdes.
+
+**Homologação pendente do `pdf-reader` 2.17.0:** o #278 foi validado só com PDFs sintéticos. Quando houver acesso aos extratos reais, rodar as specs com PDF real (12 puladas na CI) e reimportar um extrato já importado de cada banco, inclusive Santander, que não tem spec com PDF real; esperado: nenhum lançamento novo.
+
+**Initializer do `pdf-reader` temporário** (`apps/klipper-api/config/initializers/pdf_reader.rb`): remover quando a homologação com PDFs reais mostrar as mesmas descrições sem ele, ou quando a identidade dos lançamentos já importados e o reconhecimento dos layouts do Itaú deixarem de depender dos espaços. Reavaliar a cada atualização da gem, porque ele usa um método interno.
 
 A atualização de dependências [#260](https://github.com/Borussia80/Klipper/pull/260) substituiu #209 (`ipx` 4.1.0); não é um dos 30 itens. Evidência informada para #271: 602 testes Vitest, RSpec e CI obrigatória verdes; deploy frontend Vercel e backend Render. A CI de aplicação não valida automaticamente a geração dos relatórios de auditoria.
 
