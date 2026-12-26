@@ -417,11 +417,11 @@
         "date": "2026-09-16T12:59:00.473Z"
       },
       "last_seen": {
-        "commit": "b659a5a2a57ead52960d263c3443489438f8a9f8",
+        "commit": "11e5a6e00380d70ea3dc92466f498bdf22e59ed3",
         "branch": "main",
-        "date": "2026-12-23T14:24:09.212Z"
+        "date": "2026-12-26T11:52:10.675Z"
       },
-      "occurrences": 24,
+      "occurrences": 29,
       "severity_history": [
         {
           "date": "2026-09-16T12:59:00.473Z",
@@ -542,15 +542,40 @@
           "date": "2026-12-23T14:24:09.212Z",
           "commit": "b659a5a2a57ead52960d263c3443489438f8a9f8",
           "severity": "medium"
+        },
+        {
+          "date": "2026-12-23T14:55:49.161Z",
+          "commit": "e15ab106c542f1ce7e7e9e34b6fdd794aa2623ba",
+          "severity": "medium"
+        },
+        {
+          "date": "2026-12-23T20:22:06.088Z",
+          "commit": "9a9526f5f095d5e417afe35a1d4d5ffae361839e",
+          "severity": "medium"
+        },
+        {
+          "date": "2026-12-26T01:23:02.241Z",
+          "commit": "609beee35c76826d123a970d1acdc5fb29cfe1e9",
+          "severity": "medium"
+        },
+        {
+          "date": "2026-12-26T03:23:22.213Z",
+          "commit": "219bc074727c53e773019694f1c62e0e215d88b9",
+          "severity": "medium"
+        },
+        {
+          "date": "2026-12-26T11:52:10.675Z",
+          "commit": "11e5a6e00380d70ea3dc92466f498bdf22e59ed3",
+          "severity": "medium"
         }
       ],
-      "description": "De quatro modais financeiros sem nenhuma cobertura identificados na auditoria anterior, dois (ModalNovaConta, ModalEditarCartao) já ganharam teste de montagem; ModalNovoMembro e ModalEditarReembolso continuam sem nenhum teste. ModalMount.vue também não tem teste, mas é só um dispatcher condicional sem lógica própria — risco residual bem menor que os outros dois. Sem mudança desde a última auditoria.",
-      "recommendation": "Adicionar testes de montagem para ModalNovoMembro e ModalEditarReembolso seguindo o padrão já usado em ModalNovoLancamento.test.ts; ModalMount pode ficar de fora por não ter lógica a cobrir.",
-      "impact": 6,
-      "frequency": 4,
-      "reach": 6,
+      "description": "ModalNovoMembro e ModalEditarReembolso continuam sem nenhum teste de montagem, sem mudança desde a última auditoria.",
+      "recommendation": "Adicionar testes de montagem para ModalNovoMembro e ModalEditarReembolso seguindo o padrão já usado em ModalNovoLancamento.test.ts.",
+      "impact": 5,
+      "frequency": 5,
+      "reach": 5,
       "effort": 2,
-      "priority_score": 72,
+      "priority_score": 62.5,
       "adr_candidate": false
     },
     {
@@ -566,11 +591,11 @@
         "date": "2026-09-16T12:59:00.473Z"
       },
       "last_seen": {
-        "commit": "b659a5a2a57ead52960d263c3443489438f8a9f8",
+        "commit": "11e5a6e00380d70ea3dc92466f498bdf22e59ed3",
         "branch": "main",
-        "date": "2026-12-23T14:24:09.212Z"
+        "date": "2026-12-26T11:52:10.675Z"
       },
-      "occurrences": 24,
+      "occurrences": 31,
       "severity_history": [
         {
           "date": "2026-09-16T12:59:00.473Z",
@@ -691,10 +716,45 @@
           "date": "2026-12-23T14:24:09.212Z",
           "commit": "b659a5a2a57ead52960d263c3443489438f8a9f8",
           "severity": "low"
+        },
+        {
+          "date": "2026-12-23T14:55:49.161Z",
+          "commit": "e15ab106c542f1ce7e7e9e34b6fdd794aa2623ba",
+          "severity": "low"
+        },
+        {
+          "date": "2026-12-23T17:43:58.533Z",
+          "commit": "86959ce676a8ad9dddef6f1010a9451131db072b",
+          "severity": "low"
+        },
+        {
+          "date": "2026-12-23T20:22:06.088Z",
+          "commit": "9a9526f5f095d5e417afe35a1d4d5ffae361839e",
+          "severity": "low"
+        },
+        {
+          "date": "2026-12-26T01:23:02.241Z",
+          "commit": "609beee35c76826d123a970d1acdc5fb29cfe1e9",
+          "severity": "low"
+        },
+        {
+          "date": "2026-12-26T03:23:22.213Z",
+          "commit": "219bc074727c53e773019694f1c62e0e215d88b9",
+          "severity": "low"
+        },
+        {
+          "date": "2026-12-26T03:33:57.758Z",
+          "commit": "13e29b360df5061e2bacfba9efb3899e56f4925f",
+          "severity": "low"
+        },
+        {
+          "date": "2026-12-26T11:52:10.675Z",
+          "commit": "11e5a6e00380d70ea3dc92466f498bdf22e59ed3",
+          "severity": "low"
         }
       ],
-      "description": "Ambos os frontends continuam com dependências moderate/low desatualizadas — incluindo o próprio Nuxt — que o gate de CI aceita por design (só bloqueia high/critical), então o portão fica verde sem que a dívida seja corrigida.",
-      "recommendation": "Rodar npm audit fix / atualizar nuxt e as devDependencies transitivas em ambos apps/klipper-web e apps/quebec-web; revisitar se o apetite de risco justifica baixar audit-level para moderate no CI agora que a lista de moderate é maior do que quando SEC-003 foi aberto.",
+      "description": "Ambos os frontends continuam com dependências moderate/low desatualizadas (incluindo o próprio Nuxt), que o gate de CI aceita por design (só bloqueia high/critical).",
+      "recommendation": "Rodar npm audit fix / atualizar nuxt e as devDependencies transitivas em apps/klipper-web e apps/quebec-web; revisitar se o apetite de risco justifica baixar audit-level para moderate no CI agora que a lista é maior do que quando o finding foi aberto.",
       "impact": 2,
       "frequency": 3,
       "reach": 3,
@@ -715,11 +775,11 @@
         "date": "2026-09-16T12:59:00.473Z"
       },
       "last_seen": {
-        "commit": "b659a5a2a57ead52960d263c3443489438f8a9f8",
+        "commit": "11e5a6e00380d70ea3dc92466f498bdf22e59ed3",
         "branch": "main",
-        "date": "2026-12-23T14:24:09.212Z"
+        "date": "2026-12-26T11:52:10.675Z"
       },
-      "occurrences": 24,
+      "occurrences": 28,
       "severity_history": [
         {
           "date": "2026-09-16T12:59:00.473Z",
@@ -840,22 +900,42 @@
           "date": "2026-12-23T14:24:09.212Z",
           "commit": "b659a5a2a57ead52960d263c3443489438f8a9f8",
           "severity": "medium"
+        },
+        {
+          "date": "2026-12-23T14:55:49.161Z",
+          "commit": "e15ab106c542f1ce7e7e9e34b6fdd794aa2623ba",
+          "severity": "medium"
+        },
+        {
+          "date": "2026-12-26T01:23:02.241Z",
+          "commit": "609beee35c76826d123a970d1acdc5fb29cfe1e9",
+          "severity": "low"
+        },
+        {
+          "date": "2026-12-26T03:23:22.213Z",
+          "commit": "219bc074727c53e773019694f1c62e0e215d88b9",
+          "severity": "medium"
+        },
+        {
+          "date": "2026-12-26T11:52:10.675Z",
+          "commit": "11e5a6e00380d70ea3dc92466f498bdf22e59ed3",
+          "severity": "medium"
         }
       ],
-      "description": "De quatro páginas centrais do Wealth OS sem nenhum teste de página identificadas na auditoria anterior, três (dashboard, contas, orçamento) já foram corrigidas; só portadores.vue continua sem teste de página. Sem mudança desde a última auditoria.",
+      "description": "portadores.vue continua sendo a única página central do Wealth OS sem teste de página, sem mudança desde a última auditoria.",
       "recommendation": "Adicionar teste de página para portadores.vue seguindo o padrão já usado em contas.test.ts e orcamento.test.ts.",
-      "impact": 4,
-      "frequency": 3,
-      "reach": 4,
+      "impact": 5,
+      "frequency": 5,
+      "reach": 5,
       "effort": 2,
-      "priority_score": 24,
+      "priority_score": 62.5,
       "adr_candidate": false
     },
     {
       "id": "ARCH-006",
       "category": "architecture",
       "natural_key": "reports-controller-inline-aggregation",
-      "status": "not_seen_last_run",
+      "status": "open",
       "component": null,
       "adr": "docs/adrs/proposed/ADR-2026-09-16-001.md",
       "first_seen": {
@@ -864,11 +944,11 @@
         "date": "2026-09-16T12:59:00.473Z"
       },
       "last_seen": {
-        "commit": "58266c37f4ca38e2394ae5ad658c0b2f2e817ea8",
+        "commit": "11e5a6e00380d70ea3dc92466f498bdf22e59ed3",
         "branch": "main",
-        "date": "2026-12-21T02:51:28.945Z"
+        "date": "2026-12-26T11:52:10.675Z"
       },
-      "occurrences": 7,
+      "occurrences": 12,
       "severity_history": [
         {
           "date": "2026-09-16T12:59:00.473Z",
@@ -904,15 +984,40 @@
           "date": "2026-12-21T02:51:28.945Z",
           "commit": "58266c37f4ca38e2394ae5ad658c0b2f2e817ea8",
           "severity": "low"
+        },
+        {
+          "date": "2026-12-23T14:55:49.161Z",
+          "commit": "e15ab106c542f1ce7e7e9e34b6fdd794aa2623ba",
+          "severity": "medium"
+        },
+        {
+          "date": "2026-12-23T20:22:06.088Z",
+          "commit": "9a9526f5f095d5e417afe35a1d4d5ffae361839e",
+          "severity": "medium"
+        },
+        {
+          "date": "2026-12-26T01:23:02.241Z",
+          "commit": "609beee35c76826d123a970d1acdc5fb29cfe1e9",
+          "severity": "medium"
+        },
+        {
+          "date": "2026-12-26T03:23:22.213Z",
+          "commit": "219bc074727c53e773019694f1c62e0e215d88b9",
+          "severity": "low"
+        },
+        {
+          "date": "2026-12-26T11:52:10.675Z",
+          "commit": "11e5a6e00380d70ea3dc92466f498bdf22e59ed3",
+          "severity": "low"
         }
       ],
-      "description": "Reabriu parcialmente: a extração desenhada em ADR-2026-09-16-001.md foi aplicada à maioria das actions de ReportsController, mas data_health e net_worth continuam agregando dados inline no controller em vez de delegar a um Calculator, misturando os dois padrões no mesmo arquivo — agora numa superfície bem menor que antes.",
+      "description": "A extração para calculators desenhada em ADR-2026-09-16-001.md foi aplicada à maioria das actions de ReportsController, mas data_health e net_worth continuam agregando dados inline no controller em vez de delegar a um Calculator, misturando os dois padrões no mesmo arquivo.",
       "recommendation": "Mover a agregação de data_health e net_worth para calculators dedicados (ex: DataHealthCalculator, NetWorthBreakdownCalculator), alinhando as duas actions restantes com o padrão já adotado pelas demais.",
       "impact": 3,
-      "frequency": 2,
-      "reach": 4,
+      "frequency": 3,
+      "reach": 3,
       "effort": 3,
-      "priority_score": 8,
+      "priority_score": 9,
       "adr_candidate": false
     },
     {
@@ -981,11 +1086,11 @@
         "date": "2026-09-16T23:22:35.676Z"
       },
       "last_seen": {
-        "commit": "b659a5a2a57ead52960d263c3443489438f8a9f8",
+        "commit": "11e5a6e00380d70ea3dc92466f498bdf22e59ed3",
         "branch": "main",
-        "date": "2026-12-23T14:24:09.212Z"
+        "date": "2026-12-26T11:52:10.675Z"
       },
-      "occurrences": 23,
+      "occurrences": 27,
       "severity_history": [
         {
           "date": "2026-09-16T23:22:35.676Z",
@@ -1101,15 +1206,35 @@
           "date": "2026-12-23T14:24:09.212Z",
           "commit": "b659a5a2a57ead52960d263c3443489438f8a9f8",
           "severity": "medium"
+        },
+        {
+          "date": "2026-12-23T14:55:49.161Z",
+          "commit": "e15ab106c542f1ce7e7e9e34b6fdd794aa2623ba",
+          "severity": "medium"
+        },
+        {
+          "date": "2026-12-23T20:22:06.088Z",
+          "commit": "9a9526f5f095d5e417afe35a1d4d5ffae361839e",
+          "severity": "medium"
+        },
+        {
+          "date": "2026-12-26T03:23:22.213Z",
+          "commit": "219bc074727c53e773019694f1c62e0e215d88b9",
+          "severity": "medium"
+        },
+        {
+          "date": "2026-12-26T11:52:10.675Z",
+          "commit": "11e5a6e00380d70ea3dc92466f498bdf22e59ed3",
+          "severity": "medium"
         }
       ],
       "description": "ModalNovoLancamento e ModalEditarLancamento compartilham a lógica de formulário via useLancamentoForm, mas o template de apresentação e a maior parte do CSS scoped continuam duplicados quase byte a byte entre os dois arquivos — sem mudança desde a última auditoria.",
       "recommendation": "Extrair o template e o <style scoped> comuns para um componente de apresentação único (ex: LancamentoFormFields.vue), parametrizado por modo create/edit, deixando cada modal responsável só por título, CTA e chamada de submit.",
-      "impact": 4,
-      "frequency": 3,
+      "impact": 5,
+      "frequency": 4,
       "reach": 4,
-      "effort": 5,
-      "priority_score": 9.6,
+      "effort": 4,
+      "priority_score": 20,
       "adr_candidate": false
     },
     {
@@ -1175,11 +1300,11 @@
         "date": "2026-09-16T23:22:35.676Z"
       },
       "last_seen": {
-        "commit": "b659a5a2a57ead52960d263c3443489438f8a9f8",
+        "commit": "11e5a6e00380d70ea3dc92466f498bdf22e59ed3",
         "branch": "main",
-        "date": "2026-12-23T14:24:09.212Z"
+        "date": "2026-12-26T11:52:10.675Z"
       },
-      "occurrences": 24,
+      "occurrences": 31,
       "severity_history": [
         {
           "date": "2026-09-16T23:22:35.676Z",
@@ -1300,10 +1425,45 @@
           "date": "2026-12-23T14:24:09.212Z",
           "commit": "b659a5a2a57ead52960d263c3443489438f8a9f8",
           "severity": "low"
+        },
+        {
+          "date": "2026-12-23T14:55:49.161Z",
+          "commit": "e15ab106c542f1ce7e7e9e34b6fdd794aa2623ba",
+          "severity": "medium"
+        },
+        {
+          "date": "2026-12-23T17:43:58.533Z",
+          "commit": "86959ce676a8ad9dddef6f1010a9451131db072b",
+          "severity": "low"
+        },
+        {
+          "date": "2026-12-23T20:22:06.088Z",
+          "commit": "9a9526f5f095d5e417afe35a1d4d5ffae361839e",
+          "severity": "low"
+        },
+        {
+          "date": "2026-12-26T01:23:02.241Z",
+          "commit": "609beee35c76826d123a970d1acdc5fb29cfe1e9",
+          "severity": "low"
+        },
+        {
+          "date": "2026-12-26T03:23:22.213Z",
+          "commit": "219bc074727c53e773019694f1c62e0e215d88b9",
+          "severity": "low"
+        },
+        {
+          "date": "2026-12-26T03:33:57.758Z",
+          "commit": "13e29b360df5061e2bacfba9efb3899e56f4925f",
+          "severity": "low"
+        },
+        {
+          "date": "2026-12-26T11:52:10.675Z",
+          "commit": "11e5a6e00380d70ea3dc92466f498bdf22e59ed3",
+          "severity": "low"
         }
       ],
-      "description": "A rota de redenção do token de reset de senha (PATCH /api/v1/password_resets/:token) continua sem qualquer rate limiting, permitindo força bruta de token sem limite de tentativas por IP.",
-      "recommendation": "Adicionar uma regra de throttle dedicada no Rack::Attack para req.patch? && req.path.start_with?(\"/api/v1/password_resets/\"), por IP, espelhando a regra auth/ip existente em rack_attack.rb:3.",
+      "description": "A rota de redenção do token de reset de senha (PATCH /api/v1/password_resets e /:token) continua sem qualquer rate limiting por IP, diferente da rota de criação do pedido de reset.",
+      "recommendation": "Adicionar uma regra de throttle dedicada no Rack::Attack para `req.patch? && req.path.start_with?(\"/api/v1/password_resets\")`, por IP, espelhando a regra `auth/ip` já existente em rack_attack.rb:3.",
       "impact": 3,
       "frequency": 2,
       "reach": 2,
@@ -1384,11 +1544,11 @@
         "date": "2026-09-17T03:45:43.333Z"
       },
       "last_seen": {
-        "commit": "b659a5a2a57ead52960d263c3443489438f8a9f8",
+        "commit": "11e5a6e00380d70ea3dc92466f498bdf22e59ed3",
         "branch": "main",
-        "date": "2026-12-23T14:24:09.212Z"
+        "date": "2026-12-26T11:52:10.675Z"
       },
-      "occurrences": 22,
+      "occurrences": 26,
       "severity_history": [
         {
           "date": "2026-09-17T03:45:43.333Z",
@@ -1499,15 +1659,35 @@
           "date": "2026-12-23T14:24:09.212Z",
           "commit": "b659a5a2a57ead52960d263c3443489438f8a9f8",
           "severity": "medium"
+        },
+        {
+          "date": "2026-12-23T14:55:49.161Z",
+          "commit": "e15ab106c542f1ce7e7e9e34b6fdd794aa2623ba",
+          "severity": "medium"
+        },
+        {
+          "date": "2026-12-23T20:22:06.088Z",
+          "commit": "9a9526f5f095d5e417afe35a1d4d5ffae361839e",
+          "severity": "medium"
+        },
+        {
+          "date": "2026-12-26T03:23:22.213Z",
+          "commit": "219bc074727c53e773019694f1c62e0e215d88b9",
+          "severity": "medium"
+        },
+        {
+          "date": "2026-12-26T11:52:10.675Z",
+          "commit": "11e5a6e00380d70ea3dc92466f498bdf22e59ed3",
+          "severity": "medium"
         }
       ],
-      "description": "Desde a última auditoria, BaseModal.test.ts passou a cobrir indiretamente Escape->emit('close') e a restauração de foco ao elemento que disparou a abertura (a função deactivate de useFocusTrap). A lacuna real que resta é mais estreita do que o registrado antes: a função trap() em si — o comportamento de Tab/Shift+Tab que impede o foco de escapar do modal nas bordas da lista focável — continua sem nenhum teste, direto ou indireto.",
+      "description": "BaseModal.test.ts cobre indiretamente Escape->close e a restauração de foco ao elemento que disparou a abertura (deactivate de useFocusTrap), mas a função trap() em si — Tab/Shift+Tab que impede o foco de escapar do modal nas bordas da lista focável — continua sem nenhum teste, direto ou indireto. Sem mudança desde a última auditoria.",
       "recommendation": "Adicionar em BaseModal.test.ts (ou em um teste isolado de useFocusTrap.ts) um caso cobrindo: Tab no último elemento focável volta ao primeiro, e Shift+Tab no primeiro volta ao último.",
-      "impact": 5,
+      "impact": 4,
       "frequency": 4,
-      "reach": 7,
+      "reach": 6,
       "effort": 2,
-      "priority_score": 70,
+      "priority_score": 48,
       "adr_candidate": false
     },
     {
@@ -1523,11 +1703,11 @@
         "date": "2026-09-17T03:45:43.333Z"
       },
       "last_seen": {
-        "commit": "b659a5a2a57ead52960d263c3443489438f8a9f8",
+        "commit": "11e5a6e00380d70ea3dc92466f498bdf22e59ed3",
         "branch": "main",
-        "date": "2026-12-23T14:24:09.212Z"
+        "date": "2026-12-26T11:52:10.675Z"
       },
-      "occurrences": 23,
+      "occurrences": 30,
       "severity_history": [
         {
           "date": "2026-09-17T03:45:43.333Z",
@@ -1643,6 +1823,41 @@
           "date": "2026-12-23T14:24:09.212Z",
           "commit": "b659a5a2a57ead52960d263c3443489438f8a9f8",
           "severity": "critical"
+        },
+        {
+          "date": "2026-12-23T14:55:49.161Z",
+          "commit": "e15ab106c542f1ce7e7e9e34b6fdd794aa2623ba",
+          "severity": "critical"
+        },
+        {
+          "date": "2026-12-23T17:43:58.533Z",
+          "commit": "86959ce676a8ad9dddef6f1010a9451131db072b",
+          "severity": "critical"
+        },
+        {
+          "date": "2026-12-23T20:22:06.088Z",
+          "commit": "9a9526f5f095d5e417afe35a1d4d5ffae361839e",
+          "severity": "critical"
+        },
+        {
+          "date": "2026-12-26T01:23:02.241Z",
+          "commit": "609beee35c76826d123a970d1acdc5fb29cfe1e9",
+          "severity": "high"
+        },
+        {
+          "date": "2026-12-26T03:23:22.213Z",
+          "commit": "219bc074727c53e773019694f1c62e0e215d88b9",
+          "severity": "medium"
+        },
+        {
+          "date": "2026-12-26T03:33:57.758Z",
+          "commit": "13e29b360df5061e2bacfba9efb3899e56f4925f",
+          "severity": "critical"
+        },
+        {
+          "date": "2026-12-26T11:52:10.675Z",
+          "commit": "11e5a6e00380d70ea3dc92466f498bdf22e59ed3",
+          "severity": "medium"
         }
       ],
       "description": "BtgExtratoAdapter continua propagando o sinal de débito do extrato de conta-investimento BTG sob uma suposição não verificada, sem nenhum teste travando esse sinal.",
@@ -1707,11 +1922,11 @@
         "date": "2026-09-17T09:59:23.653Z"
       },
       "last_seen": {
-        "commit": "b659a5a2a57ead52960d263c3443489438f8a9f8",
+        "commit": "11e5a6e00380d70ea3dc92466f498bdf22e59ed3",
         "branch": "main",
-        "date": "2026-12-23T14:24:09.212Z"
+        "date": "2026-12-26T11:52:10.675Z"
       },
-      "occurrences": 22,
+      "occurrences": 28,
       "severity_history": [
         {
           "date": "2026-09-17T09:59:23.653Z",
@@ -1822,10 +2037,40 @@
           "date": "2026-12-23T14:24:09.212Z",
           "commit": "b659a5a2a57ead52960d263c3443489438f8a9f8",
           "severity": "low"
+        },
+        {
+          "date": "2026-12-23T14:55:49.161Z",
+          "commit": "e15ab106c542f1ce7e7e9e34b6fdd794aa2623ba",
+          "severity": "low"
+        },
+        {
+          "date": "2026-12-23T17:43:58.533Z",
+          "commit": "86959ce676a8ad9dddef6f1010a9451131db072b",
+          "severity": "low"
+        },
+        {
+          "date": "2026-12-23T20:22:06.088Z",
+          "commit": "9a9526f5f095d5e417afe35a1d4d5ffae361839e",
+          "severity": "low"
+        },
+        {
+          "date": "2026-12-26T01:23:02.241Z",
+          "commit": "609beee35c76826d123a970d1acdc5fb29cfe1e9",
+          "severity": "low"
+        },
+        {
+          "date": "2026-12-26T03:23:22.213Z",
+          "commit": "219bc074727c53e773019694f1c62e0e215d88b9",
+          "severity": "low"
+        },
+        {
+          "date": "2026-12-26T11:52:10.675Z",
+          "commit": "11e5a6e00380d70ea3dc92466f498bdf22e59ed3",
+          "severity": "low"
         }
       ],
-      "description": "O access token da SPA permanece exposto a JavaScript via cookie não-httpOnly, e o ADR que deveria formalizar essa decisão arquitetural (aceitar o risco com mitigação via CSP, ou migrar para cookie HttpOnly) segue sem resolução.",
-      "recommendation": "Decidir explicitamente o ADR-2026-09-17-003: aceitar o risco residual documentando a mitigação via CSP com nonce (já implementada em apps/klipper-web/server/middleware/csp.ts), ou migrar o access token para cookie HttpOnly + defesa CSRF. Nenhum sink de XSS explorável foi encontrado nesta auditoria (o único v-html em apps/klipper-web/components/layout/MobileNav.vue:23,35 recebe SVGs estáticos hardcoded no próprio componente, não entrada de usuário).",
+      "description": "O access token da SPA permanece exposto a JavaScript via cookie sem httpOnly, e o ADR que formalizaria essa decisão arquitetural (aceitar o risco com mitigação via CSP, ou migrar para cookie HttpOnly) segue sem resolução.",
+      "recommendation": "Decidir explicitamente o ADR-2026-09-17-003: aceitar o risco residual documentando a mitigação via CSP com nonce (apps/klipper-web/server/middleware/csp.ts), ou migrar o access token para cookie HttpOnly + defesa CSRF.",
       "impact": 4,
       "frequency": 1,
       "reach": 2,
@@ -2061,11 +2306,11 @@
         "date": "2026-09-17T19:54:53.368Z"
       },
       "last_seen": {
-        "commit": "b659a5a2a57ead52960d263c3443489438f8a9f8",
+        "commit": "11e5a6e00380d70ea3dc92466f498bdf22e59ed3",
         "branch": "main",
-        "date": "2026-12-23T14:24:09.212Z"
+        "date": "2026-12-26T11:52:10.675Z"
       },
-      "occurrences": 19,
+      "occurrences": 24,
       "severity_history": [
         {
           "date": "2026-09-17T19:54:53.368Z",
@@ -2161,15 +2406,40 @@
           "date": "2026-12-23T14:24:09.212Z",
           "commit": "b659a5a2a57ead52960d263c3443489438f8a9f8",
           "severity": "high"
+        },
+        {
+          "date": "2026-12-23T14:55:49.161Z",
+          "commit": "e15ab106c542f1ce7e7e9e34b6fdd794aa2623ba",
+          "severity": "high"
+        },
+        {
+          "date": "2026-12-23T20:22:06.088Z",
+          "commit": "9a9526f5f095d5e417afe35a1d4d5ffae361839e",
+          "severity": "medium"
+        },
+        {
+          "date": "2026-12-26T01:23:02.241Z",
+          "commit": "609beee35c76826d123a970d1acdc5fb29cfe1e9",
+          "severity": "medium"
+        },
+        {
+          "date": "2026-12-26T03:23:22.213Z",
+          "commit": "219bc074727c53e773019694f1c62e0e215d88b9",
+          "severity": "high"
+        },
+        {
+          "date": "2026-12-26T11:52:10.675Z",
+          "commit": "11e5a6e00380d70ea3dc92466f498bdf22e59ed3",
+          "severity": "high"
         }
       ],
       "description": "useModal (roteamento de todo modal financeiro do app) e useToast (todo feedback ao usuário) continuam sem nenhum teste direto — open()/close()/reset de payload e o auto-dismiss via setTimeout só são exercitados incidentalmente através de mocks em testes de componentes individuais. Sem mudança desde a última auditoria.",
       "recommendation": "Adicionar composables/__tests__/useModal.test.ts cobrindo open/close, reset de payload ao trocar de modal e chamadas sequenciais de open(); adicionar useToast.test.ts cobrindo addToast, auto-remoção após duration e removeToast manual.",
       "impact": 7,
-      "frequency": 6,
+      "frequency": 7,
       "reach": 8,
       "effort": 3,
-      "priority_score": 112,
+      "priority_score": 130.67,
       "adr_candidate": false
     },
     {
@@ -2220,11 +2490,11 @@
         "date": "2026-09-17T19:54:53.368Z"
       },
       "last_seen": {
-        "commit": "b659a5a2a57ead52960d263c3443489438f8a9f8",
+        "commit": "11e5a6e00380d70ea3dc92466f498bdf22e59ed3",
         "branch": "main",
-        "date": "2026-12-23T14:24:09.212Z"
+        "date": "2026-12-26T11:52:10.675Z"
       },
-      "occurrences": 19,
+      "occurrences": 22,
       "severity_history": [
         {
           "date": "2026-09-17T19:54:53.368Z",
@@ -2320,15 +2590,30 @@
           "date": "2026-12-23T14:24:09.212Z",
           "commit": "b659a5a2a57ead52960d263c3443489438f8a9f8",
           "severity": "medium"
+        },
+        {
+          "date": "2026-12-26T01:23:02.241Z",
+          "commit": "609beee35c76826d123a970d1acdc5fb29cfe1e9",
+          "severity": "high"
+        },
+        {
+          "date": "2026-12-26T03:23:22.213Z",
+          "commit": "219bc074727c53e773019694f1c62e0e215d88b9",
+          "severity": "medium"
+        },
+        {
+          "date": "2026-12-26T11:52:10.675Z",
+          "commit": "11e5a6e00380d70ea3dc92466f498bdf22e59ed3",
+          "severity": "medium"
         }
       ],
-      "description": "A lógica de sinal buy/sell (documentada no próprio arquivo como causa do bug real FIN-002 quando duplicada) continua com uma terceira reimplementação em sufficient_quantity_for_sell, fora do teste de paridade existente entre signed_cost e signed_cost_sql — uma mudança na regra de sinal pode divergir silenciosamente na validação de venda sem que esse teste acuse. Sem mudança desde a última auditoria.",
+      "description": "A lógica de sinal buy/sell continua com uma terceira reimplementação em sufficient_quantity_for_sell, fora do teste de paridade existente entre signed_cost e signed_cost_sql — uma mudança na regra de sinal pode divergir silenciosamente na validação de venda sem que esse teste acuse. Sem mudança desde a última auditoria.",
       "recommendation": "Extrair um único Investment.net_quantity(user_id:, ticker:, excluding: nil) que sufficient_quantity_for_sell chame, reaproveitando a mesma fonte de verdade do sinal buy/sell usada por signed_cost, e incluir esse método no teste de paridade já existente em investment_spec.rb.",
       "impact": 6,
       "frequency": 3,
       "reach": 5,
-      "effort": 4,
-      "priority_score": 22.5,
+      "effort": 3,
+      "priority_score": 30,
       "adr_candidate": false
     },
     {
@@ -2344,11 +2629,11 @@
         "date": "2026-09-17T19:54:53.368Z"
       },
       "last_seen": {
-        "commit": "b659a5a2a57ead52960d263c3443489438f8a9f8",
+        "commit": "11e5a6e00380d70ea3dc92466f498bdf22e59ed3",
         "branch": "main",
-        "date": "2026-12-23T14:24:09.212Z"
+        "date": "2026-12-26T11:52:10.675Z"
       },
-      "occurrences": 19,
+      "occurrences": 24,
       "severity_history": [
         {
           "date": "2026-09-17T19:54:53.368Z",
@@ -2444,9 +2729,34 @@
           "date": "2026-12-23T14:24:09.212Z",
           "commit": "b659a5a2a57ead52960d263c3443489438f8a9f8",
           "severity": "low"
+        },
+        {
+          "date": "2026-12-23T14:55:49.161Z",
+          "commit": "e15ab106c542f1ce7e7e9e34b6fdd794aa2623ba",
+          "severity": "medium"
+        },
+        {
+          "date": "2026-12-23T20:22:06.088Z",
+          "commit": "9a9526f5f095d5e417afe35a1d4d5ffae361839e",
+          "severity": "low"
+        },
+        {
+          "date": "2026-12-26T01:23:02.241Z",
+          "commit": "609beee35c76826d123a970d1acdc5fb29cfe1e9",
+          "severity": "low"
+        },
+        {
+          "date": "2026-12-26T03:23:22.213Z",
+          "commit": "219bc074727c53e773019694f1c62e0e215d88b9",
+          "severity": "low"
+        },
+        {
+          "date": "2026-12-26T11:52:10.675Z",
+          "commit": "11e5a6e00380d70ea3dc92466f498bdf22e59ed3",
+          "severity": "low"
         }
       ],
-      "description": "O padrão de label de campo (.flbl) já não está duplicado — hoje é uma classe utilitária global em main.css reaproveitada por praticamente todos os modais de entidade, o que resolve a maior parte do escopo original deste finding. O que ainda se repete, de forma restrita a dois arquivos, é a regra .form-error (mensagem de erro inline) declarada de forma idêntica em ModalEditarConta.vue e ModalEditarMembro.vue.",
+      "description": "O padrão de label de campo (.flbl) já não está duplicado — hoje é classe utilitária global reaproveitada pela maioria dos modais. O que ainda se repete, restrito a dois arquivos, é a regra .form-error declarada de forma idêntica em ModalEditarConta.vue e ModalEditarMembro.vue.",
       "recommendation": "Mover a regra .form-error para main.css (ao lado de .flbl) como classe utilitária global e remover a declaração scoped duplicada de ModalEditarConta.vue e ModalEditarMembro.vue.",
       "impact": 2,
       "frequency": 2,
@@ -2468,11 +2778,11 @@
         "date": "2026-09-17T19:54:53.368Z"
       },
       "last_seen": {
-        "commit": "b659a5a2a57ead52960d263c3443489438f8a9f8",
+        "commit": "11e5a6e00380d70ea3dc92466f498bdf22e59ed3",
         "branch": "main",
-        "date": "2026-12-23T14:24:09.212Z"
+        "date": "2026-12-26T11:52:10.675Z"
       },
-      "occurrences": 19,
+      "occurrences": 24,
       "severity_history": [
         {
           "date": "2026-09-17T19:54:53.368Z",
@@ -2568,6 +2878,31 @@
           "date": "2026-12-23T14:24:09.212Z",
           "commit": "b659a5a2a57ead52960d263c3443489438f8a9f8",
           "severity": "low"
+        },
+        {
+          "date": "2026-12-23T14:55:49.161Z",
+          "commit": "e15ab106c542f1ce7e7e9e34b6fdd794aa2623ba",
+          "severity": "low"
+        },
+        {
+          "date": "2026-12-23T20:22:06.088Z",
+          "commit": "9a9526f5f095d5e417afe35a1d4d5ffae361839e",
+          "severity": "medium"
+        },
+        {
+          "date": "2026-12-26T01:23:02.241Z",
+          "commit": "609beee35c76826d123a970d1acdc5fb29cfe1e9",
+          "severity": "low"
+        },
+        {
+          "date": "2026-12-26T03:23:22.213Z",
+          "commit": "219bc074727c53e773019694f1c62e0e215d88b9",
+          "severity": "low"
+        },
+        {
+          "date": "2026-12-26T11:52:10.675Z",
+          "commit": "11e5a6e00380d70ea3dc92466f498bdf22e59ed3",
+          "severity": "low"
         }
       ],
       "description": "A regra 'occurred_on não pode ser futuro' está duplicada verbatim entre Transaction e Investment em vez de viver num concern compartilhado — sem mudança desde a última auditoria.",
@@ -2575,8 +2910,8 @@
       "impact": 2,
       "frequency": 2,
       "reach": 3,
-      "effort": 2,
-      "priority_score": 6,
+      "effort": 1,
+      "priority_score": 12,
       "adr_candidate": false
     },
     {
@@ -2592,11 +2927,11 @@
         "date": "2026-09-18T13:03:39.167Z"
       },
       "last_seen": {
-        "commit": "b659a5a2a57ead52960d263c3443489438f8a9f8",
+        "commit": "11e5a6e00380d70ea3dc92466f498bdf22e59ed3",
         "branch": "main",
-        "date": "2026-12-23T14:24:09.212Z"
+        "date": "2026-12-26T11:52:10.675Z"
       },
-      "occurrences": 18,
+      "occurrences": 25,
       "severity_history": [
         {
           "date": "2026-09-18T13:03:39.167Z",
@@ -2687,6 +3022,41 @@
           "date": "2026-12-23T14:24:09.212Z",
           "commit": "b659a5a2a57ead52960d263c3443489438f8a9f8",
           "severity": "medium"
+        },
+        {
+          "date": "2026-12-23T14:55:49.161Z",
+          "commit": "e15ab106c542f1ce7e7e9e34b6fdd794aa2623ba",
+          "severity": "medium"
+        },
+        {
+          "date": "2026-12-23T17:43:58.533Z",
+          "commit": "86959ce676a8ad9dddef6f1010a9451131db072b",
+          "severity": "medium"
+        },
+        {
+          "date": "2026-12-23T20:22:06.088Z",
+          "commit": "9a9526f5f095d5e417afe35a1d4d5ffae361839e",
+          "severity": "medium"
+        },
+        {
+          "date": "2026-12-26T01:23:02.241Z",
+          "commit": "609beee35c76826d123a970d1acdc5fb29cfe1e9",
+          "severity": "medium"
+        },
+        {
+          "date": "2026-12-26T03:23:22.213Z",
+          "commit": "219bc074727c53e773019694f1c62e0e215d88b9",
+          "severity": "medium"
+        },
+        {
+          "date": "2026-12-26T03:33:57.758Z",
+          "commit": "13e29b360df5061e2bacfba9efb3899e56f4925f",
+          "severity": "medium"
+        },
+        {
+          "date": "2026-12-26T11:52:10.675Z",
+          "commit": "11e5a6e00380d70ea3dc92466f498bdf22e59ed3",
+          "severity": "low"
         }
       ],
       "description": "BudgetEngine#summary diverge da convenção nil já estabelecida em outros dois calculators financeiros para orçamento sem limite válido, mostrando '0% usado' em vez de sinalizar ausência de limite se algum dado legado tiver amount_limit <= 0.",
@@ -2711,11 +3081,11 @@
         "date": "2026-11-19T23:34:04.614Z"
       },
       "last_seen": {
-        "commit": "b659a5a2a57ead52960d263c3443489438f8a9f8",
+        "commit": "11e5a6e00380d70ea3dc92466f498bdf22e59ed3",
         "branch": "main",
-        "date": "2026-12-23T14:24:09.212Z"
+        "date": "2026-12-26T11:52:10.675Z"
       },
-      "occurrences": 17,
+      "occurrences": 24,
       "severity_history": [
         {
           "date": "2026-11-19T23:34:04.614Z",
@@ -2801,9 +3171,44 @@
           "date": "2026-12-23T14:24:09.212Z",
           "commit": "b659a5a2a57ead52960d263c3443489438f8a9f8",
           "severity": "critical"
+        },
+        {
+          "date": "2026-12-23T14:55:49.161Z",
+          "commit": "e15ab106c542f1ce7e7e9e34b6fdd794aa2623ba",
+          "severity": "critical"
+        },
+        {
+          "date": "2026-12-23T17:43:58.533Z",
+          "commit": "86959ce676a8ad9dddef6f1010a9451131db072b",
+          "severity": "critical"
+        },
+        {
+          "date": "2026-12-23T20:22:06.088Z",
+          "commit": "9a9526f5f095d5e417afe35a1d4d5ffae361839e",
+          "severity": "critical"
+        },
+        {
+          "date": "2026-12-26T01:23:02.241Z",
+          "commit": "609beee35c76826d123a970d1acdc5fb29cfe1e9",
+          "severity": "medium"
+        },
+        {
+          "date": "2026-12-26T03:23:22.213Z",
+          "commit": "219bc074727c53e773019694f1c62e0e215d88b9",
+          "severity": "high"
+        },
+        {
+          "date": "2026-12-26T03:33:57.758Z",
+          "commit": "13e29b360df5061e2bacfba9efb3899e56f4925f",
+          "severity": "critical"
+        },
+        {
+          "date": "2026-12-26T11:52:10.675Z",
+          "commit": "11e5a6e00380d70ea3dc92466f498bdf22e59ed3",
+          "severity": "medium"
         }
       ],
-      "description": "NaturezaSplitCalculator continua usando 0.0 em vez de nil quando o total do mês não é positivo, fazendo o gráfico de natureza exibir 0% para categorias com gasto real sempre que outra natureza (ex.: um estorno grande) derruba o total do mês a zero ou negativo.",
+      "description": "NaturezaSplitCalculator usa 0.0 em vez de nil quando o total do mês não é positivo, fazendo o gráfico de natureza exibir 0% para categorias com gasto real sempre que outra natureza (ex.: um estorno grande) derruba o total do mês a zero ou negativo.",
       "recommendation": "Usar nil (em vez de 0.0) quando total não é positivo, igual à convenção já adotada em PortfolioService#allocation e ReimbursementCoverageCalculator#call, e ajustar o consumidor no front (useDashboardKpis.mapNaturezaSplitToBars) para tratar ausência de base como estado distinto de 0%.",
       "impact": 6,
       "frequency": 3,
@@ -2825,11 +3230,11 @@
         "date": "2026-11-19T23:34:04.614Z"
       },
       "last_seen": {
-        "commit": "b659a5a2a57ead52960d263c3443489438f8a9f8",
+        "commit": "11e5a6e00380d70ea3dc92466f498bdf22e59ed3",
         "branch": "main",
-        "date": "2026-12-23T14:24:09.212Z"
+        "date": "2026-12-26T11:52:10.675Z"
       },
-      "occurrences": 17,
+      "occurrences": 24,
       "severity_history": [
         {
           "date": "2026-11-19T23:34:04.614Z",
@@ -2914,6 +3319,41 @@
         {
           "date": "2026-12-23T14:24:09.212Z",
           "commit": "b659a5a2a57ead52960d263c3443489438f8a9f8",
+          "severity": "medium"
+        },
+        {
+          "date": "2026-12-23T14:55:49.161Z",
+          "commit": "e15ab106c542f1ce7e7e9e34b6fdd794aa2623ba",
+          "severity": "medium"
+        },
+        {
+          "date": "2026-12-23T17:43:58.533Z",
+          "commit": "86959ce676a8ad9dddef6f1010a9451131db072b",
+          "severity": "medium"
+        },
+        {
+          "date": "2026-12-23T20:22:06.088Z",
+          "commit": "9a9526f5f095d5e417afe35a1d4d5ffae361839e",
+          "severity": "medium"
+        },
+        {
+          "date": "2026-12-26T01:23:02.241Z",
+          "commit": "609beee35c76826d123a970d1acdc5fb29cfe1e9",
+          "severity": "medium"
+        },
+        {
+          "date": "2026-12-26T03:23:22.213Z",
+          "commit": "219bc074727c53e773019694f1c62e0e215d88b9",
+          "severity": "medium"
+        },
+        {
+          "date": "2026-12-26T03:33:57.758Z",
+          "commit": "13e29b360df5061e2bacfba9efb3899e56f4925f",
+          "severity": "medium"
+        },
+        {
+          "date": "2026-12-26T11:52:10.675Z",
+          "commit": "11e5a6e00380d70ea3dc92466f498bdf22e59ed3",
           "severity": "medium"
         }
       ],
@@ -2939,11 +3379,11 @@
         "date": "2026-11-19T23:34:04.614Z"
       },
       "last_seen": {
-        "commit": "b659a5a2a57ead52960d263c3443489438f8a9f8",
+        "commit": "11e5a6e00380d70ea3dc92466f498bdf22e59ed3",
         "branch": "main",
-        "date": "2026-12-23T14:24:09.212Z"
+        "date": "2026-12-26T11:52:10.675Z"
       },
-      "occurrences": 17,
+      "occurrences": 24,
       "severity_history": [
         {
           "date": "2026-11-19T23:34:04.614Z",
@@ -3029,10 +3469,45 @@
           "date": "2026-12-23T14:24:09.212Z",
           "commit": "b659a5a2a57ead52960d263c3443489438f8a9f8",
           "severity": "medium"
+        },
+        {
+          "date": "2026-12-23T14:55:49.161Z",
+          "commit": "e15ab106c542f1ce7e7e9e34b6fdd794aa2623ba",
+          "severity": "medium"
+        },
+        {
+          "date": "2026-12-23T17:43:58.533Z",
+          "commit": "86959ce676a8ad9dddef6f1010a9451131db072b",
+          "severity": "medium"
+        },
+        {
+          "date": "2026-12-23T20:22:06.088Z",
+          "commit": "9a9526f5f095d5e417afe35a1d4d5ffae361839e",
+          "severity": "medium"
+        },
+        {
+          "date": "2026-12-26T01:23:02.241Z",
+          "commit": "609beee35c76826d123a970d1acdc5fb29cfe1e9",
+          "severity": "medium"
+        },
+        {
+          "date": "2026-12-26T03:23:22.213Z",
+          "commit": "219bc074727c53e773019694f1c62e0e215d88b9",
+          "severity": "medium"
+        },
+        {
+          "date": "2026-12-26T03:33:57.758Z",
+          "commit": "13e29b360df5061e2bacfba9efb3899e56f4925f",
+          "severity": "medium"
+        },
+        {
+          "date": "2026-12-26T11:52:10.675Z",
+          "commit": "11e5a6e00380d70ea3dc92466f498bdf22e59ed3",
+          "severity": "medium"
         }
       ],
-      "description": "A assinatura de NetWorthSnapshotService.call promete 'patrimônio em at', mas a implementação sempre calcula com saldos/posições de hoje, então uma chamada futura com data passada sobrescreveria silenciosamente um snapshot histórico com dados atuais.",
-      "recommendation": "Implementar o ADR-2026-11-19-008 já proposto: remover o parâmetro at: de NetWorthSnapshotService.call/#initialize e do at opcional de RecordNetWorthSnapshotsJob#perform até que .compute aceite e aplique de fato uma data para filtrar saldos e posições históricas.",
+      "description": "NetWorthSnapshotService.call aceita um parâmetro at: que não é de fato aplicado aos saldos/posições somados, podendo sobrescrever um snapshot histórico com dados de hoje se chamado com uma data passada.",
+      "recommendation": "Implementar o ADR-2026-11-19-008 já proposto: remover o parâmetro at: de .call/#initialize e do at opcional de RecordNetWorthSnapshotsJob#perform até que .compute aceite e aplique de fato uma data para filtrar saldos e posições históricas.",
       "impact": 6,
       "frequency": 1,
       "reach": 3,
@@ -3044,7 +3519,7 @@
       "id": "ARCH-016",
       "category": "architecture",
       "natural_key": "transfers-controller-notfound-path-untested",
-      "status": "not_seen_last_run",
+      "status": "open",
       "component": null,
       "adr": null,
       "first_seen": {
@@ -3053,32 +3528,52 @@
         "date": "2026-12-21T01:44:32.803Z"
       },
       "last_seen": {
-        "commit": "3a615fb022ab37673e71d2a2b844999b123b25eb",
+        "commit": "11e5a6e00380d70ea3dc92466f498bdf22e59ed3",
         "branch": "main",
-        "date": "2026-12-21T01:44:32.803Z"
+        "date": "2026-12-26T11:52:10.675Z"
       },
-      "occurrences": 1,
+      "occurrences": 5,
       "severity_history": [
         {
           "date": "2026-12-21T01:44:32.803Z",
           "commit": "3a615fb022ab37673e71d2a2b844999b123b25eb",
           "severity": "medium"
+        },
+        {
+          "date": "2026-12-23T20:22:06.088Z",
+          "commit": "9a9526f5f095d5e417afe35a1d4d5ffae361839e",
+          "severity": "medium"
+        },
+        {
+          "date": "2026-12-26T01:23:02.241Z",
+          "commit": "609beee35c76826d123a970d1acdc5fb29cfe1e9",
+          "severity": "high"
+        },
+        {
+          "date": "2026-12-26T03:23:22.213Z",
+          "commit": "219bc074727c53e773019694f1c62e0e215d88b9",
+          "severity": "medium"
+        },
+        {
+          "date": "2026-12-26T11:52:10.675Z",
+          "commit": "11e5a6e00380d70ea3dc92466f498bdf22e59ed3",
+          "severity": "medium"
         }
       ],
-      "description": "Os dois caminhos de erro `rescue ActiveRecord::RecordNotFound` de TransfersController (conta inválida/de outro usuário no create, transferência inexistente no update) não são exercitados por nenhum request spec.",
+      "description": "Os dois caminhos de erro rescue ActiveRecord::RecordNotFound de TransfersController (conta inválida/de outro usuário no create, transferência inexistente no update) não são exercitados por nenhum request spec.",
       "recommendation": "Adicionar casos em spec/requests/api/v1/transactions_spec.rb (ou extrair um transfers_spec.rb dedicado) cobrindo POST /api/v1/transfers com source_account_id/destination_account_id inexistente ou pertencente a outro usuário, e PATCH /api/v1/transfers/:id com id inexistente.",
-      "impact": 4,
-      "frequency": 3,
+      "impact": 5,
+      "frequency": 4,
       "reach": 5,
       "effort": 2,
-      "priority_score": 30,
+      "priority_score": 50,
       "adr_candidate": false
     },
     {
       "id": "ARCH-017",
       "category": "architecture",
       "natural_key": "login-page-auth-flow-untested",
-      "status": "not_seen_last_run",
+      "status": "open",
       "component": null,
       "adr": null,
       "first_seen": {
@@ -3087,25 +3582,40 @@
         "date": "2026-12-21T02:51:28.945Z"
       },
       "last_seen": {
-        "commit": "58266c37f4ca38e2394ae5ad658c0b2f2e817ea8",
+        "commit": "11e5a6e00380d70ea3dc92466f498bdf22e59ed3",
         "branch": "main",
-        "date": "2026-12-21T02:51:28.945Z"
+        "date": "2026-12-26T11:52:10.675Z"
       },
-      "occurrences": 1,
+      "occurrences": 4,
       "severity_history": [
         {
           "date": "2026-12-21T02:51:28.945Z",
           "commit": "58266c37f4ca38e2394ae5ad658c0b2f2e817ea8",
           "severity": "high"
+        },
+        {
+          "date": "2026-12-23T20:22:06.088Z",
+          "commit": "9a9526f5f095d5e417afe35a1d4d5ffae361839e",
+          "severity": "high"
+        },
+        {
+          "date": "2026-12-26T03:23:22.213Z",
+          "commit": "219bc074727c53e773019694f1c62e0e215d88b9",
+          "severity": "high"
+        },
+        {
+          "date": "2026-12-26T11:52:10.675Z",
+          "commit": "11e5a6e00380d70ea3dc92466f498bdf22e59ed3",
+          "severity": "high"
         }
       ],
-      "description": "login.vue é o único ponto de entrada de autenticação e criação de conta de todo o app, com lógica real de alternância de modo e validação, e não tem nenhum teste de página — ao contrário dos fluxos vizinhos (esqueci/redefinir senha), que já são cobertos.",
+      "description": "login.vue é o único ponto de entrada de autenticação e criação de conta de todo o app, com lógica real de alternância de modo e validação, e não tem nenhum teste de página. Este mesmo gap já recebeu dois IDs quase idênticos em auditorias anteriores (login-page-no-test, login-page-no-test-coverage), ambos consolidados como duplicatas deste natural_key — reabrindo agora.",
       "recommendation": "Adicionar pages/__tests__/login.test.ts cobrindo: alternância entre modo login/signup, bloqueio de submit quando senha e confirmação de senha divergem, e exibição de mensagem de erro retornada por useAuth().login/signUp.",
       "impact": 7,
-      "frequency": 9,
-      "reach": 10,
-      "effort": 3,
-      "priority_score": 210,
+      "frequency": 6,
+      "reach": 8,
+      "effort": 2,
+      "priority_score": 168,
       "adr_candidate": false
     },
     {
@@ -3121,32 +3631,52 @@
         "date": "2026-12-21T02:51:28.945Z"
       },
       "last_seen": {
-        "commit": "58266c37f4ca38e2394ae5ad658c0b2f2e817ea8",
+        "commit": "609beee35c76826d123a970d1acdc5fb29cfe1e9",
         "branch": "main",
-        "date": "2026-12-21T02:51:28.945Z"
+        "date": "2026-12-26T01:23:02.241Z"
       },
-      "occurrences": 1,
+      "occurrences": 5,
       "severity_history": [
         {
           "date": "2026-12-21T02:51:28.945Z",
           "commit": "58266c37f4ca38e2394ae5ad658c0b2f2e817ea8",
           "severity": "low"
+        },
+        {
+          "date": "2026-12-23T14:55:49.161Z",
+          "commit": "e15ab106c542f1ce7e7e9e34b6fdd794aa2623ba",
+          "severity": "medium"
+        },
+        {
+          "date": "2026-12-23T17:43:58.533Z",
+          "commit": "86959ce676a8ad9dddef6f1010a9451131db072b",
+          "severity": "low"
+        },
+        {
+          "date": "2026-12-23T20:22:06.088Z",
+          "commit": "9a9526f5f095d5e417afe35a1d4d5ffae361839e",
+          "severity": "medium"
+        },
+        {
+          "date": "2026-12-26T01:23:02.241Z",
+          "commit": "609beee35c76826d123a970d1acdc5fb29cfe1e9",
+          "severity": "low"
         }
       ],
-      "description": "O endpoint de atualização de perfil aceita `own_cpf_mask` (fragmento do CPF) e o Rails o grava sem filtro na linha `Parameters:` do log de toda requisição a /api/v1/users/me, porque a allowlist de filter_parameters não cobre nenhum termo que capture `cpf`.",
-      "recommendation": "Adicionar `:cpf` (ou `:own_cpf_mask` explicitamente) a `Rails.application.config.filter_parameters` em filter_parameter_logging.rb, ao lado dos termos já mascarados.",
-      "impact": 3,
-      "frequency": 3,
-      "reach": 10,
+      "description": "CPF mascarado e valores financeiros (saldo, valor de transação, limite de orçamento) continuam fora da allowlist de filter_parameters e aparecem em texto claro no log de cada requisição em produção.",
+      "recommendation": "Adicionar `:cpf` (ou `:own_cpf_mask`), `:amount`, `:balance`, `:opening_balance`, `:amount_limit`, `:average_price` a Rails.application.config.filter_parameters em filter_parameter_logging.rb.",
+      "impact": 5,
+      "frequency": 10,
+      "reach": 6,
       "effort": 1,
-      "priority_score": 90,
+      "priority_score": 300,
       "adr_candidate": false
     },
     {
       "id": "ARCH-018",
       "category": "architecture",
       "natural_key": "budget-category-card-overshoot-untested",
-      "status": "not_seen_last_run",
+      "status": "open",
       "component": null,
       "adr": null,
       "first_seen": {
@@ -3155,25 +3685,35 @@
         "date": "2026-12-21T04:28:35.039Z"
       },
       "last_seen": {
-        "commit": "53adb0b02a6a5676d497e1d60b3c8bbd9ba5e44d",
+        "commit": "11e5a6e00380d70ea3dc92466f498bdf22e59ed3",
         "branch": "main",
-        "date": "2026-12-21T04:28:35.039Z"
+        "date": "2026-12-26T11:52:10.675Z"
       },
-      "occurrences": 1,
+      "occurrences": 3,
       "severity_history": [
         {
           "date": "2026-12-21T04:28:35.039Z",
           "commit": "53adb0b02a6a5676d497e1d60b3c8bbd9ba5e44d",
           "severity": "critical"
+        },
+        {
+          "date": "2026-12-23T20:22:06.088Z",
+          "commit": "9a9526f5f095d5e417afe35a1d4d5ffae361839e",
+          "severity": "critical"
+        },
+        {
+          "date": "2026-12-26T11:52:10.675Z",
+          "commit": "11e5a6e00380d70ea3dc92466f498bdf22e59ed3",
+          "severity": "critical"
         }
       ],
-      "description": "Cálculo financeiro que decide o selo 'ESTOURADO' do orçamento (status/overshoot) não tem nenhum teste, e ainda duplica formatação de moeda fora do helper testado — violação direta da Regra de Ouro do Agente (cálculo financeiro sem teste).",
-      "recommendation": "Adicionar components/ui/__tests__/BudgetCategoryCard.test.ts cobrindo os três status (ok/warn/alert) nos limiares exatos (pct=80, pct=100) e o cálculo de overshoot; substituir toLocaleString por useFormatters().formatBRL nas quatro ocorrências.",
+      "description": "Cálculo financeiro que decide o selo 'ESTOURADO' do orçamento (status/overshoot) continua sem nenhum teste e ainda duplica formatação de moeda fora do helper testado — violação direta da Regra de Ouro do Agente (cálculo financeiro sem teste). Este mesmo gap já foi catalogado e re-detectado sob natural_keys quase idênticos em pelo menos três auditorias anteriores (budget-category-card-status-thresholds-untested, budget-category-card-status-threshold-untested, budget-category-card-threshold-logic-untested, todas consolidadas como duplicatas desta), e a última vez em que este natural_key foi efetivamente visto foi 2026-12-21 — reabrindo agora.",
+      "recommendation": "Adicionar components/ui/__tests__/BudgetCategoryCard.test.ts cobrindo os três status (ok/warn/alert) nos limiares exatos (pct=80, pct=100) e o cálculo de overshoot; substituir toLocaleString por useFormatters().formatBRL nas três ocorrências restantes.",
       "impact": 8,
-      "frequency": 9,
-      "reach": 8,
-      "effort": 3,
-      "priority_score": 192,
+      "frequency": 8,
+      "reach": 7,
+      "effort": 2,
+      "priority_score": 224,
       "adr_candidate": false
     },
     {
@@ -3250,7 +3790,7 @@
       "id": "ARCH-020",
       "category": "architecture",
       "natural_key": "budget-engine-recurrence-n-plus-one",
-      "status": "not_seen_last_run",
+      "status": "open",
       "component": null,
       "adr": null,
       "first_seen": {
@@ -3259,25 +3799,45 @@
         "date": "2026-12-21T04:28:35.039Z"
       },
       "last_seen": {
-        "commit": "53adb0b02a6a5676d497e1d60b3c8bbd9ba5e44d",
+        "commit": "11e5a6e00380d70ea3dc92466f498bdf22e59ed3",
         "branch": "main",
-        "date": "2026-12-21T04:28:35.039Z"
+        "date": "2026-12-26T11:52:10.675Z"
       },
-      "occurrences": 1,
+      "occurrences": 5,
       "severity_history": [
         {
           "date": "2026-12-21T04:28:35.039Z",
           "commit": "53adb0b02a6a5676d497e1d60b3c8bbd9ba5e44d",
           "severity": "medium"
+        },
+        {
+          "date": "2026-12-23T14:55:49.161Z",
+          "commit": "e15ab106c542f1ce7e7e9e34b6fdd794aa2623ba",
+          "severity": "medium"
+        },
+        {
+          "date": "2026-12-23T20:22:06.088Z",
+          "commit": "9a9526f5f095d5e417afe35a1d4d5ffae361839e",
+          "severity": "medium"
+        },
+        {
+          "date": "2026-12-26T01:23:02.241Z",
+          "commit": "609beee35c76826d123a970d1acdc5fb29cfe1e9",
+          "severity": "medium"
+        },
+        {
+          "date": "2026-12-26T11:52:10.675Z",
+          "commit": "11e5a6e00380d70ea3dc92466f498bdf22e59ed3",
+          "severity": "medium"
         }
       ],
-      "description": "BudgetEngine#summary dispara 6 queries de presença por mês para cada budget via CategoryRecurrenceCalculator, sem lote, enquanto o service irmão (ReimbursementCoverageCalculator) já resolve o mesmo problema com uma query agregada única — o carregamento da página de orçamento escala linearmente com o número de categorias orçadas.",
+      "description": "BudgetEngine#summary dispara múltiplas queries de presença por mês para cada budget via CategoryRecurrenceCalculator, sem lote, enquanto o service irmão ReimbursementCoverageCalculator já resolve o mesmo problema com uma query agregada única — o carregamento da página de orçamento escala linearmente com o número de categorias orçadas.",
       "recommendation": "Fazer CategoryRecurrenceCalculator aceitar um monthly presence map pré-calculado em lote (análogo a monthly_sums de ReimbursementCoverageCalculator) e BudgetEngine montar esse lote uma vez antes do .map em #summary.",
-      "impact": 4,
-      "frequency": 7,
-      "reach": 6,
-      "effort": 4,
-      "priority_score": 42,
+      "impact": 5,
+      "frequency": 5,
+      "reach": 4,
+      "effort": 3,
+      "priority_score": 33.33,
       "adr_candidate": false
     },
     {
@@ -3319,7 +3879,7 @@
       "id": "ARCH-022",
       "category": "architecture",
       "natural_key": "reimbursement-coverage-card-untested",
-      "status": "not_seen_last_run",
+      "status": "open",
       "component": null,
       "adr": null,
       "first_seen": {
@@ -3328,32 +3888,42 @@
         "date": "2026-12-21T04:28:35.039Z"
       },
       "last_seen": {
-        "commit": "53adb0b02a6a5676d497e1d60b3c8bbd9ba5e44d",
+        "commit": "11e5a6e00380d70ea3dc92466f498bdf22e59ed3",
         "branch": "main",
-        "date": "2026-12-21T04:28:35.039Z"
+        "date": "2026-12-26T11:52:10.675Z"
       },
-      "occurrences": 1,
+      "occurrences": 3,
       "severity_history": [
         {
           "date": "2026-12-21T04:28:35.039Z",
           "commit": "53adb0b02a6a5676d497e1d60b3c8bbd9ba5e44d",
           "severity": "low"
+        },
+        {
+          "date": "2026-12-23T20:22:06.088Z",
+          "commit": "9a9526f5f095d5e417afe35a1d4d5ffae361839e",
+          "severity": "medium"
+        },
+        {
+          "date": "2026-12-26T11:52:10.675Z",
+          "commit": "11e5a6e00380d70ea3dc92466f498bdf22e59ed3",
+          "severity": "low"
         }
       ],
       "description": "ReimbursementCoverageCard não tem teste e duplica formatação de moeda fora do helper testado, mas o risco é majoritariamente cosmético (drift de formatação), não um bug de cálculo.",
       "recommendation": "Adicionar teste de montagem básico e trocar o toLocaleString inline por useFormatters().formatBRL.",
-      "impact": 2,
+      "impact": 3,
       "frequency": 3,
       "reach": 3,
-      "effort": 2,
-      "priority_score": 2.7,
+      "effort": 1,
+      "priority_score": 27,
       "adr_candidate": false
     },
     {
       "id": "SEC-009",
       "category": "security",
       "natural_key": "auth-refresh-endpoint-unthrottled",
-      "status": "resolved",
+      "status": "not_seen_last_run",
       "component": null,
       "adr": null,
       "first_seen": {
@@ -3362,11 +3932,11 @@
         "date": "2026-12-21T04:45:18.925Z"
       },
       "last_seen": {
-        "commit": "eb810cf81c18867228004c24e5d7918e4c1380a0",
+        "commit": "219bc074727c53e773019694f1c62e0e215d88b9",
         "branch": "main",
-        "date": "2026-12-23T02:41:59.492Z"
+        "date": "2026-12-26T03:23:22.213Z"
       },
-      "occurrences": 2,
+      "occurrences": 3,
       "severity_history": [
         {
           "date": "2026-12-21T04:45:18.925Z",
@@ -3377,9 +3947,14 @@
           "date": "2026-12-23T02:41:59.492Z",
           "commit": "eb810cf81c18867228004c24e5d7918e4c1380a0",
           "severity": "low"
+        },
+        {
+          "date": "2026-12-26T03:23:22.213Z",
+          "commit": "219bc074727c53e773019694f1c62e0e215d88b9",
+          "severity": "low"
         }
       ],
-      "description": "POST /api/v1/auth/refresh não tem nenhum rate limiting, ao contrário das demais rotas públicas de autenticação.",
+      "description": "POST /api/v1/auth/refresh continua sem nenhum rate limiting, ao contrário das demais rotas públicas de autenticação.",
       "recommendation": "Incluir /api/v1/auth/refresh na lista de paths do throttle \"auth/ip\" em rack_attack.rb.",
       "impact": 3,
       "frequency": 3,
@@ -3393,29 +3968,59 @@
       "id": "SEC-010",
       "category": "security",
       "natural_key": "production-backup-workflow-missing-or-failing",
-      "status": "not_seen_last_run",
+      "status": "open",
       "component": null,
-      "adr": null,
+      "adr": "docs/adrs/proposed/ADR-2026-12-23-009.md",
       "first_seen": {
         "commit": "51a5d067c7aa3169208e31623cd6faa52125e859",
         "branch": "main",
         "date": "2026-12-22T01:45:39.325Z"
       },
       "last_seen": {
-        "commit": "51a5d067c7aa3169208e31623cd6faa52125e859",
+        "commit": "11e5a6e00380d70ea3dc92466f498bdf22e59ed3",
         "branch": "main",
-        "date": "2026-12-22T01:45:39.325Z"
+        "date": "2026-12-26T11:52:10.675Z"
       },
-      "occurrences": 1,
+      "occurrences": 7,
       "severity_history": [
         {
           "date": "2026-12-22T01:45:39.325Z",
           "commit": "51a5d067c7aa3169208e31623cd6faa52125e859",
           "severity": "critical"
+        },
+        {
+          "date": "2026-12-23T14:55:49.161Z",
+          "commit": "e15ab106c542f1ce7e7e9e34b6fdd794aa2623ba",
+          "severity": "critical"
+        },
+        {
+          "date": "2026-12-23T17:43:58.533Z",
+          "commit": "86959ce676a8ad9dddef6f1010a9451131db072b",
+          "severity": "critical"
+        },
+        {
+          "date": "2026-12-23T20:22:06.088Z",
+          "commit": "9a9526f5f095d5e417afe35a1d4d5ffae361839e",
+          "severity": "critical"
+        },
+        {
+          "date": "2026-12-26T01:23:02.241Z",
+          "commit": "609beee35c76826d123a970d1acdc5fb29cfe1e9",
+          "severity": "critical"
+        },
+        {
+          "date": "2026-12-26T03:23:22.213Z",
+          "commit": "219bc074727c53e773019694f1c62e0e215d88b9",
+          "severity": "critical"
+        },
+        {
+          "date": "2026-12-26T11:52:10.675Z",
+          "commit": "11e5a6e00380d70ea3dc92466f498bdf22e59ed3",
+          "severity": "critical"
         }
       ],
-      "description": "O Klipper (Wealth OS de dados financeiros pessoais, single-tenant) não tem hoje nenhuma automação verificável que produza backup de produção: o script cifrado existe e é testado, mas nenhum workflow do repositório o aciona, e a última evidência documentada (ROADMAP.md) é de falha diária contínua por configuração ausente — um pré-requisito de liberação do próprio projeto permanece não cumprido.",
-      "recommendation": "Reativar/criar o workflow agendado que chama scripts/backup/create-encrypted-backup.sh com DATABASE_URL e AGE_RECIPIENT configurados como secret no provedor de CI (nunca em .env versionado); confirmar no primeiro run que o arquivo cifrado é publicado e que uma restauração de teste (conta + lançamento + transferência) bate com o original, conforme o checklist de docs/alpha/01-operacao-segura.md.",
+      "description": "O Klipper (Wealth OS de dados financeiros pessoais, single-tenant) continua sem nenhuma automação verificável de backup de produção: o script cifrado existe e é testado, mas nada no repositório o aciona.",
+      "recommendation": "Criar o workflow agendado (cron) que roda scripts/backup/create-encrypted-backup.sh com DATABASE_URL e AGE_RECIPIENT como secrets do GitHub Actions (nunca em .env versionado), publicando o artefato cifrado; validar no primeiro run com uma restauração de teste (conta + lançamento + transferência) contra o checklist de docs/alpha/01-operacao-segura.md.",
       "impact": 9,
       "frequency": 10,
       "reach": 7,
@@ -3602,7 +4207,7 @@
       "id": "ARCH-026",
       "category": "architecture",
       "natural_key": "budget-category-card-status-threshold-untested",
-      "status": "resolved",
+      "status": "not_seen_last_run",
       "component": null,
       "adr": null,
       "first_seen": {
@@ -3611,25 +4216,30 @@
         "date": "2026-12-22T12:22:53.733Z"
       },
       "last_seen": {
-        "commit": "4776e88b8dd09cd203b55a88df14108db3de2c53",
+        "commit": "609beee35c76826d123a970d1acdc5fb29cfe1e9",
         "branch": "main",
-        "date": "2026-12-22T12:22:53.733Z"
+        "date": "2026-12-26T01:23:02.241Z"
       },
-      "occurrences": 1,
+      "occurrences": 2,
       "severity_history": [
         {
           "date": "2026-12-22T12:22:53.733Z",
           "commit": "4776e88b8dd09cd203b55a88df14108db3de2c53",
           "severity": "critical"
+        },
+        {
+          "date": "2026-12-26T01:23:02.241Z",
+          "commit": "609beee35c76826d123a970d1acdc5fb29cfe1e9",
+          "severity": "critical"
         }
       ],
-      "description": "BudgetCategoryCard calcula sozinho, no cliente, o status de estouro de orçamento e o valor do overshoot a partir de limiares fixos (80%/100%), sem nenhum teste direto ou indireto cobrindo essa lógica — violação direta da regra de ouro do projeto (cálculo financeiro sem teste).",
-      "recommendation": "Criar components/ui/__tests__/BudgetCategoryCard.test.ts cobrindo os três status (pct<80, 80<=pct<=100, pct>100) e o cálculo de overshoot; alternativamente, mockar useBudgets().summary com dados não vazios em orcamento.test.ts para exercitar o componente real via mount da página.",
+      "description": "BudgetCategoryCard calcula sozinho, no cliente, o status de estouro de orçamento (limiares 80%/100%) e o valor de overshoot exibidos ao usuário, sem nenhum teste direto ou indireto — violação direta da Regra de Ouro do Agente (cálculo financeiro sem teste). Este mesmo gap já foi registrado antes sob chaves irmãs (budget-category-card-overshoot-untested, budget-category-card-status-thresholds-untested) algumas marcadas 'resolved' no registry; a inspeção atual do checkout não encontra nenhum teste cobrindo o componente, então o registry está desatualizado nesse ponto.",
+      "recommendation": "Criar BudgetCategoryCard.test.ts cobrindo os limiares 80%/100%, o cálculo de overshoot e o gating de canEditReimbursement por category_type.",
       "impact": 8,
       "frequency": 7,
       "reach": 7,
-      "effort": 2,
-      "priority_score": 196,
+      "effort": 3,
+      "priority_score": 130.67,
       "adr_candidate": false,
       "resolution": "Duplicado de ARCH-018: Limiares de estouro do `BudgetCategoryCard` sem teste."
     },
@@ -3637,7 +4247,7 @@
       "id": "SEC-013",
       "category": "security",
       "natural_key": "rails-allowed-hosts-fail-open-when-unset",
-      "status": "not_seen_last_run",
+      "status": "open",
       "component": null,
       "adr": null,
       "first_seen": {
@@ -3646,32 +4256,62 @@
         "date": "2026-12-22T12:22:53.733Z"
       },
       "last_seen": {
-        "commit": "4776e88b8dd09cd203b55a88df14108db3de2c53",
+        "commit": "11e5a6e00380d70ea3dc92466f498bdf22e59ed3",
         "branch": "main",
-        "date": "2026-12-22T12:22:53.733Z"
+        "date": "2026-12-26T11:52:10.675Z"
       },
-      "occurrences": 1,
+      "occurrences": 7,
       "severity_history": [
         {
           "date": "2026-12-22T12:22:53.733Z",
           "commit": "4776e88b8dd09cd203b55a88df14108db3de2c53",
           "severity": "medium"
+        },
+        {
+          "date": "2026-12-23T14:55:49.161Z",
+          "commit": "e15ab106c542f1ce7e7e9e34b6fdd794aa2623ba",
+          "severity": "medium"
+        },
+        {
+          "date": "2026-12-23T17:43:58.533Z",
+          "commit": "86959ce676a8ad9dddef6f1010a9451131db072b",
+          "severity": "medium"
+        },
+        {
+          "date": "2026-12-23T20:22:06.088Z",
+          "commit": "9a9526f5f095d5e417afe35a1d4d5ffae361839e",
+          "severity": "medium"
+        },
+        {
+          "date": "2026-12-26T01:23:02.241Z",
+          "commit": "609beee35c76826d123a970d1acdc5fb29cfe1e9",
+          "severity": "medium"
+        },
+        {
+          "date": "2026-12-26T03:23:22.213Z",
+          "commit": "219bc074727c53e773019694f1c62e0e215d88b9",
+          "severity": "medium"
+        },
+        {
+          "date": "2026-12-26T11:52:10.675Z",
+          "commit": "11e5a6e00380d70ea3dc92466f498bdf22e59ed3",
+          "severity": "medium"
         }
       ],
-      "description": "A proteção contra DNS rebinding/Host header attack (L7 da auditoria 2026-07-29, aparentemente remediada) depende inteiramente de uma variável de ambiente externa ser configurada manualmente no painel do Render; se `RAILS_ALLOWED_HOSTS` estiver ausente, vazia ou mal preenchida, o Rails volta silenciosamente ao estado totalmente aberto (`config.hosts` vazio = middleware inerte), sem qualquer sinal de alerta na aplicação.",
-      "recommendation": "Fazer o boot falhar explicitamente em produção quando `RAILS_ALLOWED_HOSTS` estiver em branco (`raise` em `config/environments/production.rb` se `Rails.env.production? && ENV[\"RAILS_ALLOWED_HOSTS\"].blank?`), trocando a falha silenciosa por uma falha visível no deploy — ou fixar um allowlist mínimo hardcoded como fallback em vez de array vazio.",
+      "description": "A proteção contra DNS rebinding/Host header attack depende inteiramente de uma env var externa; se ausente, o Rails volta ao estado totalmente aberto sem nenhum aviso.",
+      "recommendation": "Fazer o boot falhar explicitamente em produção quando `RAILS_ALLOWED_HOSTS` estiver em branco (`raise` em production.rb se `Rails.env.production? && ENV[\"RAILS_ALLOWED_HOSTS\"].blank?`), trocando a falha silenciosa por uma falha visível no deploy.",
       "impact": 6,
       "frequency": 2,
       "reach": 3,
       "effort": 1,
-      "priority_score": 21.6,
+      "priority_score": 36,
       "adr_candidate": false
     },
     {
       "id": "ARCH-027",
       "category": "architecture",
       "natural_key": "lint-warnings-vhtml-and-missing-prop-defaults",
-      "status": "not_seen_last_run",
+      "status": "open",
       "component": null,
       "adr": null,
       "first_seen": {
@@ -3680,25 +4320,40 @@
         "date": "2026-12-22T12:22:53.733Z"
       },
       "last_seen": {
-        "commit": "4776e88b8dd09cd203b55a88df14108db3de2c53",
+        "commit": "11e5a6e00380d70ea3dc92466f498bdf22e59ed3",
         "branch": "main",
-        "date": "2026-12-22T12:22:53.733Z"
+        "date": "2026-12-26T11:52:10.675Z"
       },
-      "occurrences": 1,
+      "occurrences": 4,
       "severity_history": [
         {
           "date": "2026-12-22T12:22:53.733Z",
           "commit": "4776e88b8dd09cd203b55a88df14108db3de2c53",
           "severity": "low"
+        },
+        {
+          "date": "2026-12-23T20:22:06.088Z",
+          "commit": "9a9526f5f095d5e417afe35a1d4d5ffae361839e",
+          "severity": "low"
+        },
+        {
+          "date": "2026-12-26T03:23:22.213Z",
+          "commit": "219bc074727c53e773019694f1c62e0e215d88b9",
+          "severity": "low"
+        },
+        {
+          "date": "2026-12-26T11:52:10.675Z",
+          "commit": "11e5a6e00380d70ea3dc92466f498bdf22e59ed3",
+          "severity": "low"
         }
       ],
-      "description": "O lint do frontend está limpo de erros, mas acumula 8 warnings de higiene (v-html sem sanitização declarada e props sem valor padrão) sem solução.",
+      "description": "O lint do frontend está limpo de erros, mas acumula os mesmos 8 warnings de higiene (v-html sem sanitização declarada e props sem valor padrão) da auditoria anterior, sem solução.",
       "recommendation": "Rodar `npm run lint -- --fix` para as correções automáticas de atributos, e revisar os dois v-html em MobileNav.vue para confirmar que item.icon vem só de configuração estática do app (nunca de dado de usuário) e documentar isso, ou trocar por um componente de ícone sem v-html.",
       "impact": 2,
-      "frequency": 3,
-      "reach": 3,
+      "frequency": 2,
+      "reach": 2,
       "effort": 1,
-      "priority_score": 18,
+      "priority_score": 8,
       "adr_candidate": false
     },
     {
@@ -3740,7 +4395,7 @@
       "id": "ARCH-028",
       "category": "architecture",
       "natural_key": "auth-global-middleware-untested",
-      "status": "not_seen_last_run",
+      "status": "open",
       "component": null,
       "adr": null,
       "first_seen": {
@@ -3749,31 +4404,105 @@
         "date": "2026-12-23T02:41:59.492Z"
       },
       "last_seen": {
-        "commit": "eb810cf81c18867228004c24e5d7918e4c1380a0",
+        "commit": "11e5a6e00380d70ea3dc92466f498bdf22e59ed3",
         "branch": "main",
-        "date": "2026-12-23T02:41:59.492Z"
+        "date": "2026-12-26T11:52:10.675Z"
       },
-      "occurrences": 1,
+      "occurrences": 5,
       "severity_history": [
         {
           "date": "2026-12-23T02:41:59.492Z",
           "commit": "eb810cf81c18867228004c24e5d7918e4c1380a0",
           "severity": "high"
+        },
+        {
+          "date": "2026-12-23T20:22:06.088Z",
+          "commit": "9a9526f5f095d5e417afe35a1d4d5ffae361839e",
+          "severity": "high"
+        },
+        {
+          "date": "2026-12-26T01:23:02.241Z",
+          "commit": "609beee35c76826d123a970d1acdc5fb29cfe1e9",
+          "severity": "high"
+        },
+        {
+          "date": "2026-12-26T03:23:22.213Z",
+          "commit": "219bc074727c53e773019694f1c62e0e215d88b9",
+          "severity": "high"
+        },
+        {
+          "date": "2026-12-26T11:52:10.675Z",
+          "commit": "11e5a6e00380d70ea3dc92466f498bdf22e59ed3",
+          "severity": "high"
         }
       ],
-      "description": "O middleware global de autenticação da SPA — que decide se uma rota é pública, dispara o refresh de token e redireciona para /login ou /dashboard — não tem nenhum teste direto; a suíte atual só o atravessa incidentalmente, e com o refresh forçado a falhar de propósito, nunca afirmando seu comportamento real. apps/klipper-web/plugins/auth.ts (hidratação de sessão no boot) tem a mesma lacuna, em menor grau.",
+      "description": "O middleware global de autenticação da SPA — que decide se uma rota é pública, dispara o refresh de token e redireciona para /login ou /dashboard — não tem nenhum teste direto; a suíte atual só o atravessa incidentalmente. Sem mudança desde a última auditoria.",
       "recommendation": "Adicionar middleware/__tests__/auth.global.test.ts cobrindo: rota pública sem token não dispara refresh; rota protegida sem token tenta refresh e, em sucesso, segue a navegação; em falha, chama navigateTo('/login'); usuário com token acessando /login é redirecionado para /dashboard.",
-      "impact": 8,
-      "frequency": 9,
-      "reach": 10,
-      "effort": 2,
-      "priority_score": 360,
+      "impact": 7,
+      "frequency": 6,
+      "reach": 8,
+      "effort": 3,
+      "priority_score": 112,
       "adr_candidate": false
     },
     {
       "id": "ARCH-029",
       "category": "architecture",
       "natural_key": "csp-nonce-middleware-untested",
+      "status": "open",
+      "component": null,
+      "adr": null,
+      "first_seen": {
+        "commit": "eb810cf81c18867228004c24e5d7918e4c1380a0",
+        "branch": "main",
+        "date": "2026-12-23T02:41:59.492Z"
+      },
+      "last_seen": {
+        "commit": "11e5a6e00380d70ea3dc92466f498bdf22e59ed3",
+        "branch": "main",
+        "date": "2026-12-26T11:52:10.675Z"
+      },
+      "occurrences": 5,
+      "severity_history": [
+        {
+          "date": "2026-12-23T02:41:59.492Z",
+          "commit": "eb810cf81c18867228004c24e5d7918e4c1380a0",
+          "severity": "medium"
+        },
+        {
+          "date": "2026-12-23T20:22:06.088Z",
+          "commit": "9a9526f5f095d5e417afe35a1d4d5ffae361839e",
+          "severity": "medium"
+        },
+        {
+          "date": "2026-12-26T01:23:02.241Z",
+          "commit": "609beee35c76826d123a970d1acdc5fb29cfe1e9",
+          "severity": "medium"
+        },
+        {
+          "date": "2026-12-26T03:23:22.213Z",
+          "commit": "219bc074727c53e773019694f1c62e0e215d88b9",
+          "severity": "medium"
+        },
+        {
+          "date": "2026-12-26T11:52:10.675Z",
+          "commit": "11e5a6e00380d70ea3dc92466f498bdf22e59ed3",
+          "severity": "medium"
+        }
+      ],
+      "description": "A geração da política de Content-Security-Policy e a injeção de nonce via regex no HTML renderizado não têm nenhuma cobertura de teste; uma regressão no regex de injeção ou na lógica de connect-src por ambiente passaria despercebida até produção.",
+      "recommendation": "Adicionar testes unitários para csp.ts (connect-src correto para apiBase same-origin vs. cross-origin, isDev vs. produção) e para csp-nonce.ts (o regex injeta nonce em <script> inline sem src e não injeta em <script type=\"application/json\">), chamando os handlers diretamente com um event mock.",
+      "impact": 6,
+      "frequency": 3,
+      "reach": 7,
+      "effort": 3,
+      "priority_score": 42,
+      "adr_candidate": false
+    },
+    {
+      "id": "SEC-015",
+      "category": "security",
+      "natural_key": "sensitive-account-actions-unthrottled",
       "status": "not_seen_last_run",
       "component": null,
       "adr": null,
@@ -3783,59 +4512,30 @@
         "date": "2026-12-23T02:41:59.492Z"
       },
       "last_seen": {
-        "commit": "eb810cf81c18867228004c24e5d7918e4c1380a0",
+        "commit": "219bc074727c53e773019694f1c62e0e215d88b9",
         "branch": "main",
-        "date": "2026-12-23T02:41:59.492Z"
+        "date": "2026-12-26T03:23:22.213Z"
       },
-      "occurrences": 1,
+      "occurrences": 2,
       "severity_history": [
         {
           "date": "2026-12-23T02:41:59.492Z",
           "commit": "eb810cf81c18867228004c24e5d7918e4c1380a0",
           "severity": "medium"
-        }
-      ],
-      "description": "A geração da política de Content-Security-Policy e a injeção de nonce via regex no HTML renderizado não têm nenhuma cobertura de teste; uma regressão no regex de injeção ou na lógica de connect-src por ambiente passaria despercebida até produção.",
-      "recommendation": "Adicionar testes unitários para csp.ts (connect-src correto para apiBase same-origin vs. cross-origin, isDev vs. produção) e para csp-nonce.ts (o regex injeta nonce em <script> inline sem src e não injeta em <script type=\"application/json\">), chamando os handlers diretamente com um event mock.",
-      "impact": 5,
-      "frequency": 5,
-      "reach": 10,
-      "effort": 3,
-      "priority_score": 83.33,
-      "adr_candidate": false
-    },
-    {
-      "id": "SEC-015",
-      "category": "security",
-      "natural_key": "sensitive-account-actions-unthrottled",
-      "status": "resolved",
-      "component": null,
-      "adr": null,
-      "first_seen": {
-        "commit": "eb810cf81c18867228004c24e5d7918e4c1380a0",
-        "branch": "main",
-        "date": "2026-12-23T02:41:59.492Z"
-      },
-      "last_seen": {
-        "commit": "eb810cf81c18867228004c24e5d7918e4c1380a0",
-        "branch": "main",
-        "date": "2026-12-23T02:41:59.492Z"
-      },
-      "occurrences": 1,
-      "severity_history": [
+        },
         {
-          "date": "2026-12-23T02:41:59.492Z",
-          "commit": "eb810cf81c18867228004c24e5d7918e4c1380a0",
+          "date": "2026-12-26T03:23:22.213Z",
+          "commit": "219bc074727c53e773019694f1c62e0e215d88b9",
           "severity": "medium"
         }
       ],
-      "description": "Trocar e-mail, trocar senha e excluir a conta exigem apenas current_password sem qualquer limite de tentativas, ao contrário de sign_in/sign_up/password_resets.",
-      "recommendation": "Adicionar regra(s) de throttle em rack_attack.rb para POST /api/v1/users/password, PATCH /api/v1/users/me e DELETE /api/v1/users/me, chaveada por user_id (extraído do JWT decodificado) já que são rotas autenticadas.",
+      "description": "Trocar e-mail, trocar senha e excluir a conta continuam exigindo apenas current_password, sem qualquer limite de tentativas — quem obtém um access token roubado pode tentar adivinhar a senha atual sem restrição.",
+      "recommendation": "Adicionar throttle no Rack::Attack chaveado por user_id (extraído do JWT decodificado) para as ações password, update e destroy de UsersController.",
       "impact": 6,
-      "frequency": 4,
-      "reach": 6,
+      "frequency": 3,
+      "reach": 5,
       "effort": 2,
-      "priority_score": 72,
+      "priority_score": 45,
       "adr_candidate": false,
       "resolution": "Duplicado de SEC-005: Rotas de autenticação sem limite de tentativas: refresh, uso do token de redefinição e `current_password`."
     },
@@ -3843,7 +4543,7 @@
       "id": "ARCH-030",
       "category": "architecture",
       "natural_key": "orphaned-composables-charttokens-countup",
-      "status": "not_seen_last_run",
+      "status": "open",
       "component": null,
       "adr": null,
       "first_seen": {
@@ -3852,32 +4552,52 @@
         "date": "2026-12-23T02:41:59.492Z"
       },
       "last_seen": {
-        "commit": "eb810cf81c18867228004c24e5d7918e4c1380a0",
+        "commit": "11e5a6e00380d70ea3dc92466f498bdf22e59ed3",
         "branch": "main",
-        "date": "2026-12-23T02:41:59.492Z"
+        "date": "2026-12-26T11:52:10.675Z"
       },
-      "occurrences": 1,
+      "occurrences": 5,
       "severity_history": [
         {
           "date": "2026-12-23T02:41:59.492Z",
           "commit": "eb810cf81c18867228004c24e5d7918e4c1380a0",
           "severity": "low"
+        },
+        {
+          "date": "2026-12-23T20:22:06.088Z",
+          "commit": "9a9526f5f095d5e417afe35a1d4d5ffae361839e",
+          "severity": "low"
+        },
+        {
+          "date": "2026-12-26T01:23:02.241Z",
+          "commit": "609beee35c76826d123a970d1acdc5fb29cfe1e9",
+          "severity": "low"
+        },
+        {
+          "date": "2026-12-26T03:23:22.213Z",
+          "commit": "219bc074727c53e773019694f1c62e0e215d88b9",
+          "severity": "low"
+        },
+        {
+          "date": "2026-12-26T11:52:10.675Z",
+          "commit": "11e5a6e00380d70ea3dc92466f498bdf22e59ed3",
+          "severity": "low"
         }
       ],
       "description": "useCountUp e useChartTokens são composables completos, com lógica própria não trivial, que não são chamados em nenhum lugar do app — código morto sem nenhum consumidor.",
-      "recommendation": "Remover os dois composables se não há plano de uso imediato, ou, se o plano existir (ex: migrar gráficos para React islands, como o comentário de useChartTokens.ts sugere), registrar essa intenção no próprio arquivo ou no ROADMAP para não ficar indistinguível de código morto esquecido.",
+      "recommendation": "Remover os dois composables se não há plano de uso imediato, ou, se o plano existir, registrar essa intenção no próprio arquivo ou no ROADMAP para não ficar indistinguível de código morto esquecido.",
       "impact": 2,
-      "frequency": 2,
+      "frequency": 1,
       "reach": 2,
       "effort": 1,
-      "priority_score": 8,
+      "priority_score": 4,
       "adr_candidate": false
     },
     {
       "id": "ARCH-031",
       "category": "architecture",
       "natural_key": "deprecated-unprocessable-entity-status-symbol",
-      "status": "not_seen_last_run",
+      "status": "open",
       "component": null,
       "adr": null,
       "first_seen": {
@@ -3886,25 +4606,50 @@
         "date": "2026-12-23T12:53:22.410Z"
       },
       "last_seen": {
-        "commit": "683d9286779d99c5f2deaabc31f920d2013e098d",
+        "commit": "11e5a6e00380d70ea3dc92466f498bdf22e59ed3",
         "branch": "main",
-        "date": "2026-12-23T12:53:22.410Z"
+        "date": "2026-12-26T11:52:10.675Z"
       },
-      "occurrences": 1,
+      "occurrences": 6,
       "severity_history": [
         {
           "date": "2026-12-23T12:53:22.410Z",
           "commit": "683d9286779d99c5f2deaabc31f920d2013e098d",
           "severity": "low"
+        },
+        {
+          "date": "2026-12-23T14:55:49.161Z",
+          "commit": "e15ab106c542f1ce7e7e9e34b6fdd794aa2623ba",
+          "severity": "low"
+        },
+        {
+          "date": "2026-12-23T20:22:06.088Z",
+          "commit": "9a9526f5f095d5e417afe35a1d4d5ffae361839e",
+          "severity": "low"
+        },
+        {
+          "date": "2026-12-26T01:23:02.241Z",
+          "commit": "609beee35c76826d123a970d1acdc5fb29cfe1e9",
+          "severity": "medium"
+        },
+        {
+          "date": "2026-12-26T03:23:22.213Z",
+          "commit": "219bc074727c53e773019694f1c62e0e215d88b9",
+          "severity": "medium"
+        },
+        {
+          "date": "2026-12-26T11:52:10.675Z",
+          "commit": "11e5a6e00380d70ea3dc92466f498bdf22e59ed3",
+          "severity": "low"
         }
       ],
-      "description": "Todas as respostas de erro 422 da API usam o símbolo de status `:unprocessable_entity`, que o próprio Rack já marca como deprecated em favor de `:unprocessable_content` — uma futura atualização de Rack/Rails quebra silenciosamente o status code de todas essas respostas se não for migrado antes.",
-      "recommendation": "Substituir `:unprocessable_entity` por `:unprocessable_content` em todos os controllers de apps/klipper-api/app/controllers/api/v1/ e nos specs correspondentes; confirmar que a suíte roda sem o warning de deprecação do Rack.",
+      "description": "Todas as respostas de erro 422 da API usam o símbolo de status :unprocessable_entity, que o próprio Rack já marca como deprecated em favor de :unprocessable_content — uma futura atualização de Rack/Rails quebra silenciosamente o status code dessas respostas se não for migrado antes.",
+      "recommendation": "Substituir :unprocessable_entity por :unprocessable_content em todos os controllers de apps/klipper-api/app/controllers/api/v1/ e nos specs correspondentes; confirmar que a suíte roda sem o warning de deprecação do Rack.",
       "impact": 3,
-      "frequency": 6,
+      "frequency": 2,
       "reach": 6,
       "effort": 2,
-      "priority_score": 54,
+      "priority_score": 18,
       "adr_candidate": false
     },
     {
@@ -3946,7 +4691,7 @@
       "id": "ARCH-033",
       "category": "architecture",
       "natural_key": "budget-category-card-threshold-logic-untested",
-      "status": "resolved",
+      "status": "not_seen_last_run",
       "component": null,
       "adr": null,
       "first_seen": {
@@ -3955,25 +4700,30 @@
         "date": "2026-12-23T14:24:09.212Z"
       },
       "last_seen": {
-        "commit": "b659a5a2a57ead52960d263c3443489438f8a9f8",
+        "commit": "219bc074727c53e773019694f1c62e0e215d88b9",
         "branch": "main",
-        "date": "2026-12-23T14:24:09.212Z"
+        "date": "2026-12-26T03:23:22.213Z"
       },
-      "occurrences": 1,
+      "occurrences": 2,
       "severity_history": [
         {
           "date": "2026-12-23T14:24:09.212Z",
           "commit": "b659a5a2a57ead52960d263c3443489438f8a9f8",
           "severity": "medium"
+        },
+        {
+          "date": "2026-12-26T03:23:22.213Z",
+          "commit": "219bc074727c53e773019694f1c62e0e215d88b9",
+          "severity": "critical"
         }
       ],
-      "description": "BudgetCategoryCard concentra a lógica que decide se uma categoria aparece como 'ok'/'warn'/'alert' (o sinal visual de estouro de orçamento ao usuário) e o cálculo de overshoot, mas nenhum teste exercita diretamente os limites 80%/100% nem o gating de canEditReimbursement por category_type — a única cobertura indireta (orcamento.test.ts) nunca chega perto do limiar de alerta nem faz asserção sobre ele.",
+      "description": "BudgetCategoryCard calcula, sem nenhum teste direto ou indireto que cubra os limiares, o status (ok/warn/alert) e o overshoot em R$ exibidos ao usuário como sinal de estouro de orçamento — violação direta da Regra de Ouro do projeto (cálculo financeiro sem teste). Esse mesmo defeito já foi catalogado pelo menos quatro vezes em auditorias anteriores (ARCH-018, ARCH-025, ARCH-026, ARCH-033 no registry) e cada vez foi marcado 'resolved' apenas porque um ID de finding foi deduplicado no outro, não porque o teste foi escrito — o código de hoje confirma que a lacuna nunca foi fechada.",
       "recommendation": "Adicionar components/ui/__tests__/BudgetCategoryCard.test.ts cobrindo pct em 79/80/100/101 (classe/tag esperada em cada limiar), overshoot quando spent>limit, e canEditReimbursement true/false conforme category_type.",
-      "impact": 5,
-      "frequency": 4,
-      "reach": 5,
+      "impact": 8,
+      "frequency": 7,
+      "reach": 7,
       "effort": 2,
-      "priority_score": 50,
+      "priority_score": 196,
       "adr_candidate": false,
       "resolution": "Duplicado de ARCH-018: Limiares de estouro do `BudgetCategoryCard` sem teste."
     },
@@ -3990,25 +4740,220 @@
         "date": "2026-12-23T14:24:09.212Z"
       },
       "last_seen": {
-        "commit": "b659a5a2a57ead52960d263c3443489438f8a9f8",
+        "commit": "11e5a6e00380d70ea3dc92466f498bdf22e59ed3",
         "branch": "main",
-        "date": "2026-12-23T14:24:09.212Z"
+        "date": "2026-12-26T11:52:10.675Z"
       },
-      "occurrences": 1,
+      "occurrences": 6,
       "severity_history": [
         {
           "date": "2026-12-23T14:24:09.212Z",
           "commit": "b659a5a2a57ead52960d263c3443489438f8a9f8",
           "severity": "low"
+        },
+        {
+          "date": "2026-12-23T14:55:49.161Z",
+          "commit": "e15ab106c542f1ce7e7e9e34b6fdd794aa2623ba",
+          "severity": "low"
+        },
+        {
+          "date": "2026-12-23T20:22:06.088Z",
+          "commit": "9a9526f5f095d5e417afe35a1d4d5ffae361839e",
+          "severity": "low"
+        },
+        {
+          "date": "2026-12-26T01:23:02.241Z",
+          "commit": "609beee35c76826d123a970d1acdc5fb29cfe1e9",
+          "severity": "low"
+        },
+        {
+          "date": "2026-12-26T03:23:22.213Z",
+          "commit": "219bc074727c53e773019694f1c62e0e215d88b9",
+          "severity": "low"
+        },
+        {
+          "date": "2026-12-26T11:52:10.675Z",
+          "commit": "11e5a6e00380d70ea3dc92466f498bdf22e59ed3",
+          "severity": "low"
         }
       ],
       "description": "BankIcon não tem nenhum teste cobrindo a função de slug matching, e a chave 'bb ' no SLUG_MAP deixa passar silenciosamente o caso de instituição digitada exatamente como 'BB' (sem texto depois), que cai no fallback de inicial em vez do ícone do Banco do Brasil — impacto puramente cosmético (fallback ainda funciona), mas sem teste que capture esse comportamento.",
       "recommendation": "Adicionar components/ui/__tests__/BankIcon.test.ts cobrindo institution='BB', 'Banco do Brasil' e um texto que não bate em nenhuma chave; trocar a chave 'bb ' por uma correspondência de palavra inteira (ex: regex \\bbb\\b) para cobrir 'BB' isolado.",
+      "impact": 1,
+      "frequency": 1,
+      "reach": 2,
+      "effort": 1,
+      "priority_score": 2,
+      "adr_candidate": false
+    },
+    {
+      "id": "SEC-016",
+      "category": "security",
+      "natural_key": "audit-agent-job-has-unscoped-write-token",
+      "status": "not_seen_last_run",
+      "component": null,
+      "adr": null,
+      "first_seen": {
+        "commit": "e15ab106c542f1ce7e7e9e34b6fdd794aa2623ba",
+        "branch": "main",
+        "date": "2026-12-23T14:55:49.161Z"
+      },
+      "last_seen": {
+        "commit": "e15ab106c542f1ce7e7e9e34b6fdd794aa2623ba",
+        "branch": "main",
+        "date": "2026-12-23T14:55:49.161Z"
+      },
+      "occurrences": 1,
+      "severity_history": [
+        {
+          "date": "2026-12-23T14:55:49.161Z",
+          "commit": "e15ab106c542f1ce7e7e9e34b6fdd794aa2623ba",
+          "severity": "medium"
+        }
+      ],
+      "description": "O job que executa os agentes de auditoria (incluindo este) roda com Bash irrestrito e um token GitHub com `contents: write`/`pull-requests: write` herdado do workflow inteiro, embora o contrato dos agentes (_shared-contract.md) só exija ler o repositório e escrever um arquivo local em $OUTPUT_PATH — qualquer comando Bash executado nesse job pode usar esse token para git push, criar branches ou comentar em PRs, excedendo o que a tarefa precisa.",
+      "recommendation": "Adicionar `permissions: contents: read` (sem pull-requests: write) no job `run-agents`, restringindo a escrita real ao job `aggregate` (que já roda isolado); usar `persist-credentials: false` nos checkouts de jobs que não precisam fazer push.",
+      "impact": 7,
+      "frequency": 10,
+      "reach": 5,
+      "effort": 2,
+      "priority_score": 175,
+      "adr_candidate": false
+    },
+    {
+      "id": "ARCH-035",
+      "category": "architecture",
+      "natural_key": "uselancamentoform-hidden-fetch-coupling",
+      "status": "not_seen_last_run",
+      "component": null,
+      "adr": null,
+      "first_seen": {
+        "commit": "e15ab106c542f1ce7e7e9e34b6fdd794aa2623ba",
+        "branch": "main",
+        "date": "2026-12-23T14:55:49.161Z"
+      },
+      "last_seen": {
+        "commit": "e15ab106c542f1ce7e7e9e34b6fdd794aa2623ba",
+        "branch": "main",
+        "date": "2026-12-23T14:55:49.161Z"
+      },
+      "occurrences": 1,
+      "severity_history": [
+        {
+          "date": "2026-12-23T14:55:49.161Z",
+          "commit": "e15ab106c542f1ce7e7e9e34b6fdd794aa2623ba",
+          "severity": "medium"
+        }
+      ],
+      "description": "useLancamentoForm acopla implicitamente três composables de dados e seus fetches via onMounted, escondendo do chamador que invocar o composable do formulário sempre dispara três requisições de rede.",
+      "recommendation": "Receber accounts/categories/members já carregados como parâmetros (ou refs) em useLancamentoForm em vez de chamar os composables de fetch internamente, deixando o disparo das requisições explícito no componente que monta o modal.",
+      "impact": 3,
+      "frequency": 5,
+      "reach": 6,
+      "effort": 3,
+      "priority_score": 30,
+      "adr_candidate": false
+    },
+    {
+      "id": "ARCH-036",
+      "category": "architecture",
+      "natural_key": "page-components-inline-business-logic",
+      "status": "not_seen_last_run",
+      "component": null,
+      "adr": null,
+      "first_seen": {
+        "commit": "e15ab106c542f1ce7e7e9e34b6fdd794aa2623ba",
+        "branch": "main",
+        "date": "2026-12-23T14:55:49.161Z"
+      },
+      "last_seen": {
+        "commit": "e15ab106c542f1ce7e7e9e34b6fdd794aa2623ba",
+        "branch": "main",
+        "date": "2026-12-23T14:55:49.161Z"
+      },
+      "occurrences": 1,
+      "severity_history": [
+        {
+          "date": "2026-12-23T14:55:49.161Z",
+          "commit": "e15ab106c542f1ce7e7e9e34b6fdd794aa2623ba",
+          "severity": "medium"
+        }
+      ],
+      "description": "importar.vue concentra lógica de formatação e parsing que deveria estar em useImport (ou um composable dedicado), tornando essa lógica testável só via teste de página inteira.",
+      "recommendation": "Mover formatBytes, formatRowAmount, ownTransferLabel e warningLocation para useImport.ts (ou um novo composable useImportFormatting), deixando importar.vue só com orquestração de upload/preview/confirm.",
+      "impact": 4,
+      "frequency": 4,
+      "reach": 5,
+      "effort": 4,
+      "priority_score": 12,
+      "adr_candidate": false
+    },
+    {
+      "id": "ARCH-037",
+      "category": "architecture",
+      "natural_key": "imports-controller-error-boilerplate-duplicated",
+      "status": "not_seen_last_run",
+      "component": null,
+      "adr": null,
+      "first_seen": {
+        "commit": "e15ab106c542f1ce7e7e9e34b6fdd794aa2623ba",
+        "branch": "main",
+        "date": "2026-12-23T14:55:49.161Z"
+      },
+      "last_seen": {
+        "commit": "e15ab106c542f1ce7e7e9e34b6fdd794aa2623ba",
+        "branch": "main",
+        "date": "2026-12-23T14:55:49.161Z"
+      },
+      "occurrences": 1,
+      "severity_history": [
+        {
+          "date": "2026-12-23T14:55:49.161Z",
+          "commit": "e15ab106c542f1ce7e7e9e34b6fdd794aa2623ba",
+          "severity": "low"
+        }
+      ],
+      "description": "ImportsController repete o mesmo boilerplate de validação de parâmetros e registro de auditoria em quatro actions em vez de centralizá-lo em um before_action ou método privado.",
+      "recommendation": "Extrair as checagens repetidas (arquivo presente, conta de destino) para before_actions e o par record_import_audit/render para um método privado único reutilizado pelas quatro actions.",
       "impact": 2,
       "frequency": 3,
       "reach": 3,
       "effort": 2,
       "priority_score": 9,
+      "adr_candidate": false
+    },
+    {
+      "id": "ARCH-038",
+      "category": "architecture",
+      "natural_key": "csv-import-service-mixed-responsibilities",
+      "status": "not_seen_last_run",
+      "component": null,
+      "adr": null,
+      "first_seen": {
+        "commit": "9a9526f5f095d5e417afe35a1d4d5ffae361839e",
+        "branch": "main",
+        "date": "2026-12-23T20:22:06.088Z"
+      },
+      "last_seen": {
+        "commit": "9a9526f5f095d5e417afe35a1d4d5ffae361839e",
+        "branch": "main",
+        "date": "2026-12-23T20:22:06.088Z"
+      },
+      "occurrences": 1,
+      "severity_history": [
+        {
+          "date": "2026-12-23T20:22:06.088Z",
+          "commit": "9a9526f5f095d5e417afe35a1d4d5ffae361839e",
+          "severity": "medium"
+        }
+      ],
+      "description": "CsvImportService concentra detecção de formato, mapeamento de colunas, parsing, geração de preview e persistência numa única classe — maior acúmulo de responsabilidades distintas do backend.",
+      "recommendation": "Separar a detecção/mapeamento de colunas e o parsing de linha em colaboradores próprios (ex: CsvDialectDetector, CsvRowParser), mantendo CsvImportService como orquestrador fino.",
+      "impact": 3,
+      "frequency": 3,
+      "reach": 3,
+      "effort": 4,
+      "priority_score": 6.75,
       "adr_candidate": false
     }
   ]
