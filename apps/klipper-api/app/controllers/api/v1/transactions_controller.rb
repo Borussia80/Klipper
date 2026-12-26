@@ -16,8 +16,7 @@ module Api
         txns = txns.where(kind: params[:kind]) if params[:kind]
         txns = txns.where(status: params[:status]) if params[:status]
         txns = txns.where(category_id: params[:category_id]) if params[:category_id]
-        # % e _ do termo viram texto; o ActiveRecord escapa o valor.
-        txns = txns.where("transactions.description ILIKE ?", "%#{Transaction.sanitize_sql_like(@search_term)}%") if @search_term.present?
+        txns = txns.where(description_matches(@search_term)) if @search_term.present?
         return unless valid_cursor?
 
         render json: paginate_by_cursor(txns.order(occurred_on: :desc, id: :desc))
@@ -34,6 +33,15 @@ module Api
         render_error("Busca inválida", status: :bad_request)
       end
       private :load_search_term
+
+      # % e _ do termo viram texto. O valor vai como bind, e não embutido no SQL,
+      # para que o filtro de logs o oculte (SEC-007).
+      def description_matches(term)
+        pattern = "%#{Transaction.sanitize_sql_like(term)}%"
+        bind = ActiveRecord::Relation::QueryAttribute.new("description", pattern, Transaction.type_for_attribute(:description))
+        Transaction.arel_table[:description].matches(Arel::Nodes::BindParam.new(bind))
+      end
+      private :description_matches
 
       def valid_cursor?
         return true unless params[:cursor].present?

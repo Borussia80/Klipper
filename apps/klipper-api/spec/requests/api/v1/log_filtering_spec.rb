@@ -113,7 +113,7 @@ RSpec.describe "Filtragem de dados pessoais e financeiros no log", type: :reques
     end
 
     expect(response).to have_http_status(:internal_server_error)
-    expect(log).to include("ActiveRecord::NotNullViolation")
+    expect(log).to include("ActiveRecord::NotNullViolation", "app/controllers/api/v1/password_resets_controller.rb")
     expect(log).not_to include(value)
   end
 
@@ -121,7 +121,7 @@ RSpec.describe "Filtragem de dados pessoais e financeiros no log", type: :reques
     user = create(:user)
     account = create(:account, user: user)
     category = create(:category, user: user)
-    term = "BUSCA_FICTICIA_DO_USUARIO"
+    term = "BuscaFicticiaDoUsuario" # sem "_": o escape do LIKE esconderia o vazamento
     matched = create(:transaction, user: user, account: account, category: category, description: term)
     create(:transaction, user: user, account: account, category: category, description: "Outro lançamento")
     headers = auth_headers_for(user).merge("X-Search" => URI.encode_uri_component(term))
@@ -155,6 +155,38 @@ RSpec.describe "Filtragem de dados pessoais e financeiros no log", type: :reques
     expect(message.body.encoded).to include(token)
     expect(log).to include("Delivered mail")
     expect(log).not_to include(user.email, token)
+  end
+
+  it "registra a falha de entrega sem a resposta do SMTP, que pode trazer o destinatário" do
+    user = create(:user, email: "destino-ficticio@example.com")
+    mail = UserMailer.password_reset(user, "TOKEN_FICTICIO_DO_EMAIL")
+    allow_any_instance_of(Mail::TestMailer).to receive(:deliver!)
+      .and_raise(Net::SMTPFatalError, "550 5.1.1 <#{user.email}> recusado")
+
+    log = capture_log(level: :debug) { expect { mail.deliver_now }.to raise_error(Net::SMTPFatalError) }
+
+    expect(log).to include("Failed delivery of mail", "Net::SMTPFatalError")
+    expect(log).not_to include(user.email, "TOKEN_FICTICIO_DO_EMAIL")
+  end
+
+  it "registra o envio desativado como ignorado, não como entregue" do
+    mail = UserMailer.password_reset(create(:user, email: "destino-ficticio@example.com"), "TOKEN_FICTICIO_DO_EMAIL")
+    mail.perform_deliveries = false
+
+    log = capture_log(level: :debug) { mail.deliver_now }
+
+    expect(log).to include("Skipped delivery of mail")
+    expect(log).not_to match(/Delivered mail|destino-ficticio|TOKEN_FICTICIO/)
+  end
+
+  it "preserva só a data do saldo, em qualquer caixa, e oculta nomes parecidos" do
+    filter = ActiveSupport::ParameterFilter.new(Rails.application.config.filter_parameters)
+
+    filtered = filter.filter("saldo_atualizado_em" => "2026-06-15", "SALDO_ATUALIZADO_EM" => "2026-06-15",
+      "saldo_atualizado_em_centavos" => "98765", "Saldo_Fatura_Atual" => "98765",
+      "prefixo_saldo_atualizado_em" => "98765", "prefixo\nsaldo" => "98765")
+
+    expect(filtered.values).to eq([ "2026-06-15", "2026-06-15", *[ "[FILTERED]" ] * 4 ])
   end
 
   it "filtra toda coluna decimal, para que um campo novo não escape" do

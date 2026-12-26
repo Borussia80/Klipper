@@ -62,4 +62,28 @@ RSpec.describe RecordNetWorthSnapshotsJob, type: :job do
     expect(Rails.logger).to have_received(:error)
       .with(a_string_including("ActiveRecord::NotNullViolation", "app/services/net_worth_snapshot_service.rb:25"))
   end
+
+  it "registra a primeira linha disponível quando o erro só tem linhas de biblioteca" do
+    create(:user)
+    error = ActiveRecord::NotNullViolation.new("valor fictício")
+    error.set_backtrace([ "/gems/activerecord/lib/adapter.rb:100", "/gems/activerecord/lib/base.rb:5" ])
+    allow(NetWorthSnapshotService).to receive(:call).and_raise(error)
+    allow(Rails.logger).to receive(:error)
+
+    described_class.perform_now
+
+    expect(Rails.logger).to have_received(:error).with(end_with("ActiveRecord::NotNullViolation em /gems/activerecord/lib/adapter.rb:100"))
+  end
+
+  it "registra só a classe quando o erro não tem backtrace" do
+    create(:user)
+    error = ActiveRecord::NotNullViolation.new("valor fictício")
+    error.set_backtrace([])
+    allow(NetWorthSnapshotService).to receive(:call).and_raise(error)
+    allow(Rails.logger).to receive(:error)
+
+    described_class.perform_now
+
+    expect(Rails.logger).to have_received(:error).with(end_with("ActiveRecord::NotNullViolation"))
+  end
 end

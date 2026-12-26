@@ -59,8 +59,9 @@ Uma demanda por PR, conforme [processo](CLAUDE-process.md). Antes de implementar
 
 O filtro age pelo nome do parâmetro. Não cobre:
 
-- **Mensagens de exceção não tratada:** o Rails grava a mensagem original. Um erro do PostgreSQL pode trazer valores da linha, e um JSON malformado, um trecho do corpo.
-- **SQL em `debug`:** textos embutidos na consulta, como o termo da busca, e o corpo de um JSON malformado. A produção usa `info` por padrão, sem SQL; em 23/12, uma busca por transações SQL em 7 dias de log do Render não achou nenhuma. **Não usar `RAILS_LOG_LEVEL=debug` em produção.**
+- **Mensagens de exceção em jobs:** o Active Job grava a mensagem original se um job falhar por inteiro. Nas requisições, o log traz só a classe e a origem do erro.
+- **SQL em `debug`:** só valores enviados como bind são filtrados; texto embutido na consulta aparece. A busca de transações usa bind. Com `prepared_statements=false` na `DATABASE_URL`, o Rails embute todos os valores no texto e nenhum é filtrado. **Não usar `RAILS_LOG_LEVEL=debug` em produção.**
+- **Atualização do Rails:** corpo malformado, exceções e e-mail dependem de métodos internos substituídos em `log_privacy.rb`. Os testes acusam uma mudança.
 - **Tarefas `rake` manuais:** imprimem valores no terminal de quem as executa, de propósito.
 - **Fora do Rails:** logs do Neon, da Vercel e da Cloudflare, e o que o Render já gravou antes da correção, até expirar a retenção.
 
