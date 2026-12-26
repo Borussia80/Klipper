@@ -14,6 +14,15 @@ RSpec.describe "Filtragem de dados pessoais e financeiros no log", type: :reques
     Rails.logger.stop_broadcasting_to(capture)
   end
 
+  def use_production_exception_responses
+    allow(Rails.application).to receive(:env_config).and_wrap_original do |original|
+      original.call.merge(
+        "action_dispatch.show_exceptions" => :all,
+        "action_dispatch.show_detailed_exceptions" => false
+      )
+    end
+  end
+
   sensitive = /FICTICIO|98765/
 
   {
@@ -82,6 +91,7 @@ RSpec.describe "Filtragem de dados pessoais e financeiros no log", type: :reques
   it "registra a falha de parsing sem incluir o corpo inválido" do
     description = "DESCRICAO_FICTICIA_JSON"
     headers = auth_headers_for(create(:user)).merge("CONTENT_TYPE" => "application/json")
+    use_production_exception_responses
     log = capture_log(level: :debug) do
       post "/api/v1/transactions", params: %({"description":"#{description}",), headers: headers
     end
@@ -96,12 +106,7 @@ RSpec.describe "Filtragem de dados pessoais e financeiros no log", type: :reques
     email = "falha-ficticia@example.com"
     allow(User).to receive(:find_by).with(email: email)
       .and_raise(ActiveRecord::NotNullViolation, "DETAIL: Failing row contains (#{value})")
-    allow(Rails.application).to receive(:env_config).and_wrap_original do |original|
-      original.call.merge(
-        "action_dispatch.show_exceptions" => :all,
-        "action_dispatch.show_detailed_exceptions" => false
-      )
-    end
+    use_production_exception_responses
 
     log = capture_log do
       post "/api/v1/password_resets", params: { email: email }, as: :json
