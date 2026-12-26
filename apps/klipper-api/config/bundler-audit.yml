@@ -2,4 +2,7 @@
 # CVEs that are not relevant to the application can be enumerated on the ignore list below.
 
 ignore:
-  - CVE-THAT-DOES-NOT-APPLY
+  # pdf-reader até a 2.17.0: CPU sem limite em PDF com formulários aninhados. Sem versão corrigida em
+  # 26/12/2026. Mitigado: PdfImportService interrompe a leitura e a extração em 30 s, e só usuário
+  # autenticado envia PDF. Remover esta exceção assim que sair a versão com a correção.
+  - CVE-2026-159134
