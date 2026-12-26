@@ -79,6 +79,75 @@ RSpec.describe "Filtragem de dados pessoais e financeiros no log", type: :reques
       "regular", "previsto", "debit", "2026-01-02")
   end
 
+  it "registra a falha de parsing sem incluir o corpo inválido" do
+    description = "DESCRICAO_FICTICIA_JSON"
+    log = capture_log(level: :debug) do
+      post "/api/v1/transactions", params: %({"description":"#{description}",),
+        headers: { "CONTENT_TYPE" => "application/json" },
+        env: { "action_dispatch.show_exceptions" => :all, "action_dispatch.show_detailed_exceptions" => false }
+    end
+
+    expect(response).to have_http_status(:bad_request)
+    expect(log).to include("Error occurred while parsing request parameters")
+    expect(log).not_to include(description)
+  end
+
+  it "registra a classe de erro inesperado sem registrar valores da mensagem do banco" do
+    value = "VALOR_FICTICIO_DO_BANCO"
+    allow(User).to receive(:find_by_token_for)
+      .and_raise(ActiveRecord::NotNullViolation, "DETAIL: Failing row contains (#{value})")
+
+    log = capture_log do
+      patch "/api/v1/password_resets/token-ficticio",
+        params: { password: "senha-sintetica", password_confirmation: "senha-sintetica" }, as: :json,
+        env: { "action_dispatch.show_exceptions" => :all, "action_dispatch.show_detailed_exceptions" => false }
+    end
+
+    expect(response).to have_http_status(:internal_server_error)
+    expect(log).to include("ActiveRecord::NotNullViolation")
+    expect(log).not_to include(value)
+  end
+
+  it "permite buscar transações sem registrar o termo da busca" do
+    user = create(:user)
+    account = create(:account, user: user)
+    category = create(:category, user: user)
+    term = "BUSCA_FICTICIA_DO_USUARIO"
+    matched = create(:transaction, user: user, account: account, category: category, description: term)
+    create(:transaction, user: user, account: account, category: category, description: "Outro lançamento")
+    headers = auth_headers_for(user).merge("X-Search" => URI.encode_uri_component(term))
+
+    log = capture_log(level: :debug) { get "/api/v1/transactions", headers: headers }
+
+    expect(response).to have_http_status(:ok)
+    expect(json_response.map { |transaction| transaction[:id] }).to eq([ matched.id ])
+    expect(log).to include("TransactionsController#index", "Completed 200")
+    expect(log).not_to include(term)
+  end
+
+  it "preserva o horário de atualização do saldo e oculta o valor no SQL" do
+    account = create(:account)
+    log = capture_log(level: :debug) do
+      account.update_columns(saldo_fatura_atual: 98765.43, saldo_atualizado_em: Time.utc(2026, 6, 15, 10, 30))
+    end
+
+    expect(log).to include('UPDATE "accounts"', "2026-06-15")
+    expect(log).not_to include("98765")
+  end
+
+  it "entrega a redefinição sem gravar o destinatário nem o link do e-mail em debug" do
+    user = create(:user, email: "destino-ficticio@example.com")
+    token = "TOKEN_FICTICIO_DO_EMAIL"
+    message = nil
+
+    log = capture_log(level: :debug) { message = UserMailer.password_reset(user, token).deliver_now }
+
+    expect(message.to).to eq([ user.email ])
+    expect(message.body.encoded).to include(token)
+    expect(log).to include("Delivered mail")
+    expect(log).not_to include(user.email, token)
+  end
+
   it "filtra toda coluna decimal, para que um campo novo não escape" do
     connection = ActiveRecord::Base.connection
     columns = connection.tables.flat_map { |table| connection.columns(table) }.select { |c| c.type == :decimal }.map(&:name).uniq
