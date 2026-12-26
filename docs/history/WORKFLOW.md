@@ -46,7 +46,9 @@ Investigado em 22/12/2026, só com leitura e sem consultar dados ou credenciais.
 | Origem | Usado pela stack anterior (`supabase-js`, FastAPI, Streamlit); documentação removida em `e7f1c3f`, de 15/09/2026. |
 | Check | Vem do aplicativo Supabase no GitHub, não da CI. Passou até `e006252` e falhou em `513f1e7` por conexão recusada ao banco do Supabase. A causa da recusa não foi determinada. |
 
-**Não verificado:** o host em `DATABASE_URL` no Render, cuja leitura não foi feita, e se o projeto Supabase ainda guarda dados. Não desativar a integração nem excluir dados antes dessas confirmações e de autorização. A decisão está nas etapas 2 e 4 do roadmap. Nada foi alterado.
+**Não verificado em 22/12:** o host em `DATABASE_URL` no Render, cuja leitura não foi feita, e se o projeto Supabase ainda guarda dados. Não desativar a integração nem excluir dados antes dessas confirmações e de autorização. A decisão está nas etapas 2 e 4 do roadmap. Nada foi alterado.
+
+**Atualização de 26/12/2026: provedor confirmado, Neon.** No deploy do #300, o `klipper-production` estava parado havia 13 horas e ligou às 01:15:45 UTC; o Puma iniciou às 01:15:52, em modo `production`. A versão do esquema no Neon é a da `main`, e não há Postgres no Render. A conclusão vem dessas evidências: o valor de `DATABASE_URL` não foi lido. Continua sem verificação se o projeto Supabase guarda dados.
 
 ## Relatórios e acervo de pesquisa
 

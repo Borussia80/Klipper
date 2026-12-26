@@ -6,8 +6,8 @@
 ## IDENTIDADE
 
 **Klipper** — Wealth Operating System pessoal de Roberto Milet.
-Stack: **SPA/PWA Nuxt 3.21.11 (Vercel) + API Rails 8 (Render) + PostgreSQL (Neon, a confirmar na configuração de produção)**
-O código não usa Supabase. Não desativar nem apagar nada dele sem confirmar o provedor e sem autorização.
+Stack: **SPA/PWA Nuxt 3.21.11 (Vercel) + API Rails 8 (Render) + PostgreSQL (Neon)**
+O código não usa Supabase; o projeto antigo é legado. Não desativar nem apagar nada dele sem autorização.
 Prod: PWA em Vercel · Repo: https://github.com/Borussia80/Klipper
 Local: `/home/rmilet/Base/01-Projetos/11.01-Klipper`
 
