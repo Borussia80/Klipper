@@ -94,6 +94,15 @@ RSpec.describe "Transactions API", type: :request do
       expect(json_response).to eq([])
     end
 
+    it "trata a barra invertida da busca como texto" do
+      com_barra = create(:transaction, user: user, account: account, category: category, description: "Loja A\\B")
+      create(:transaction, user: user, account: account, category: category, description: "Loja AB")
+
+      get "/api/v1/transactions", headers: search_headers("A\\B")
+
+      expect(json_response.map { |transaction| transaction[:id] }).to eq([ com_barra.id ])
+    end
+
     it "ignora busca vazia" do
       get "/api/v1/transactions", headers: search_headers(" ")
 
