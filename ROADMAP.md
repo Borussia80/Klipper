@@ -1,6 +1,6 @@
 # Klipper — Roadmap
 
-**Referência:** 23/12/2026 · `main` [`9a9526f`](https://github.com/Borussia80/Klipper/commit/9a9526f5f095d5e417afe35a1d4d5ffae361839e).
+**Referência:** 26/12/2026 · `main` [`219bc07`](https://github.com/Borussia80/Klipper/commit/219bc074727c53e773019694f1c62e0e215d88b9).
 
 Este é o **único roadmap operacional** do monorepo. [README](README.md) apresenta o projeto; [histórico do workflow](docs/history/WORKFLOW.md) cataloga os planos substituídos, auditorias, registros de achados e PRs. Specs, ADRs e protocolos continuam normativos em seus respectivos escopos.
 
@@ -51,7 +51,7 @@ Uma demanda por PR, conforme [processo](CLAUDE-process.md). Antes de implementar
 | Itens baixos | Tempo de resposta e token na URL da redefinição de senha (o token vai no caminho, que o filtro do Rails não cobre, e aparece no log); cabeçalhos da SPA; SEC-013. |
 | Privacidade da busca | [Aceite operacional pendente](#privacidade-da-busca--acompanhamento-após-273) do #273. |
 | Isolamento entre usuários | Verificar por recurso, com duas contas fictícias. Inclui ARCH-016 (transferências). |
-| Projeto Supabase, provavelmente legado | Confirmar primeiro o provedor do banco na configuração de produção (ver etapa 4). Depois, verificar se o projeto guarda dados pessoais ou financeiros. Nenhuma exclusão de dados ou integração sem autorização. |
+| Projeto Supabase legado | Provedor confirmado em 26/12: a produção usa o Neon ([evidências](docs/history/WORKFLOW.md#supabase-preview)). Falta desvincular a integração do GitHub no painel do Supabase e verificar se o projeto guarda dados pessoais ou financeiros. Até lá, tratar como se guardasse. Nenhuma exclusão sem autorização. |
 | Nuxt 3 sem suporte | [Fim da vida em 31/07/2026](https://nuxt.com/docs/3.x/community/roadmap): não recebe mais correção de segurança. Destino definido no [ADR 010](docs/adrs/ADR-2026-12-23-010.md). Até a etapa 5, falha sem correção para a 3.x tem precedência sobre a sequência. |
 | Dependências abertas | #295, #249, #244: avaliar por segurança. O #295 substituiu o #250, fechado pelo Dependabot após o #294, e traz 7 atualizações da API, entre elas `pg`, `puma` e `jwt`. A comparar com o #250 e avaliar; nenhuma foi descartada. As ligadas ao Nuxt (#242, #214, #212, #210) aguardam a etapa 4. |
 
@@ -63,7 +63,8 @@ O filtro age pelo nome do parâmetro. Não cobre:
 - **SQL em `debug`:** só valores enviados como bind são filtrados; texto embutido na consulta aparece. A busca de transações usa bind. Com `prepared_statements=false` na `DATABASE_URL`, o Rails embute todos os valores no texto e nenhum é filtrado. **Não usar `RAILS_LOG_LEVEL=debug` em produção.**
 - **Atualização do Rails:** corpo malformado, exceções e e-mail dependem de métodos internos substituídos em `log_privacy.rb`. Os testes acusam uma mudança.
 - **Tarefas `rake` manuais:** imprimem valores no terminal de quem as executa, de propósito.
-- **Fora do Rails:** logs do Neon, da Vercel e da Cloudflare, e o que o Render já gravou antes da correção, até expirar a retenção.
+- **Neon:** guarda 30 dias de logs, segundo a [documentação](https://neon.com/docs/introduction/monitor-logs) (recurso em beta; pode mudar). Em 26/12, o banco de produção não gravava consultas nem parâmetros, e os erros saíam sem o `DETAIL`, que traz os valores da linha. A frase principal de um erro ainda pode citar um valor. Não confundir com as 6 horas de histórico para restauração.
+- **Fora do Rails:** logs da Vercel e da Cloudflare, e o que o Render já gravou antes da correção, até expirar a retenção.
 
 ### Etapa 4 — decisão de frontend e infraestrutura
 
@@ -94,7 +95,7 @@ São duas decisões independentes. O resultado é um ADR com recomendação, cus
 
 **Achados catalogados para a revisão:**
 
-- **Supabase Preview:** há forte indicação de que a produção usa Neon e de que esta integração é legada, mas falta confirmar o provedor na configuração de produção (`DATABASE_URL` no Render). O check falhou em `513f1e7` por conexão recusada; não é job da CI. Evidências no [histórico](docs/history/WORKFLOW.md#supabase-preview). Não desativar antes dessa confirmação e de autorização.
+- **Supabase Preview:** integração legada; a produção usa o Neon. O check falhou em `513f1e7` por conexão recusada e em `609beee` por tempo esgotado; não é job da CI. Evidências no [histórico](docs/history/WORKFLOW.md#supabase-preview). Desvincular é ação de Roberto no painel do Supabase, sem excluir o projeto (ver etapa 2).
 - **Versão do PostgreSQL:** produção no 18, CI e ambientes locais no 16. Avaliar alinhamento.
 - **Agentes de auditoria:** os prompts em `.github/claude-prompts/agents/` ainda citam o `backup-db.yml` removido.
 
