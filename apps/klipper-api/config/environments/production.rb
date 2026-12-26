@@ -49,8 +49,8 @@ Rails.application.configure do
   # Replace the default in-process memory cache store with a durable alternative.
   config.cache_store = :solid_cache_store
 
-  # SolidQueue is unused today (no Job subclasses, no .perform_later calls anywhere) —
-  # deferred until a real background job exists; :async needs no extra database role.
+  # Only the password reset e-mail is enqueued today. :async needs no extra database role,
+  # but keeps jobs in memory: a restart loses the pending ones and the person must ask again.
   config.active_job.queue_adapter = :async
 
   # Enable locale fallbacks for I18n (makes lookups for any locale fall back to

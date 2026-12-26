@@ -24,8 +24,9 @@
         {{ error }}
       </div>
 
-      <div v-if="!token" style="font-size:13px;color:var(--t3)">
-        Link inválido. <NuxtLink to="/esqueci-senha" style="color:var(--blt);text-decoration:none">Solicite um novo</NuxtLink>.
+      <div v-if="!token || token === rejectedToken" style="font-size:13px;color:var(--t3)">
+        <template v-if="!token">Link inválido. </template>
+        <NuxtLink to="/esqueci-senha" style="color:var(--blt);text-decoration:none">Solicitar um novo link</NuxtLink>
       </div>
 
       <div v-else style="margin-top:16px">
@@ -79,7 +80,10 @@ const error = ref<string | null>(null)
 
 const { confirmPasswordReset, logout } = useAuth()
 const route = useRoute()
-const token = computed(() => (route.query.token as string) || '')
+// O token vem no fragmento (#token=), que o navegador não envia ao servidor.
+// O ?token= fica só para a transição (critério de remoção no ROADMAP).
+const token = computed(() => new URLSearchParams(route.hash.slice(1)).get('token') || (route.query.token as string) || '')
+const rejectedToken = ref<string | null>(null)
 
 const passwordField = ref('')
 const passwordConfirmationField = ref('')
@@ -98,8 +102,9 @@ async function handleSubmit() {
     // the login route cannot redirect the person back into a stale session.
     await logout()
   } catch (e: unknown) {
-    const msg = (e as { data?: { error?: string; errors?: string[] } })?.data
-    error.value = msg?.error || msg?.errors?.join(', ') || 'Link inválido ou expirado.'
+    const { statusCode, data } = e as { statusCode?: number; data?: { error?: string; errors?: string[] } }
+    if (statusCode === 422 && data?.error) rejectedToken.value = token.value
+    error.value = (statusCode === 422 && (data?.error || data?.errors?.join(', '))) || 'Não foi possível redefinir a senha. Tente novamente.'
   } finally {
     isLoading.value = false
   }

@@ -62,13 +62,7 @@
 
       <!-- Footer link -->
       <div style="margin-top:28px;font-size:12px;color:var(--t3)">
-        <button
-          type="button"
-          style="background:none;border:none;padding:0;color:var(--blt);text-decoration:none;cursor:pointer;font-size:inherit"
-          @click="returnToLogin"
-        >
-          Voltar para o login
-        </button>
+        <NuxtLink to="/login" style="color:var(--blt);text-decoration:none">Voltar para o login</NuxtLink>
       </div>
 
     </div>
@@ -82,12 +76,8 @@ const isLoading = ref(false)
 const error = ref<string | null>(null)
 const sent = ref(false)
 
-const { requestPasswordReset, logout } = useAuth()
+const { requestPasswordReset } = useAuth()
 const emailField = ref('')
-
-async function returnToLogin() {
-  await logout()
-}
 
 async function handleSubmit() {
   if (!emailField.value) return

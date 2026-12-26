@@ -7,6 +7,8 @@ Rails.application.routes.draw do
       post "auth/refresh",    to: "auth#refresh"
 
       post  "password_resets",        to: "password_resets#create"
+      patch "password_resets",        to: "password_resets#update"
+      # Token no caminho aparece no log: rota só para a transição (critério de remoção no ROADMAP).
       patch "password_resets/:token", to: "password_resets#update"
 
       resources :accounts,      only: %i[index show create update destroy] do

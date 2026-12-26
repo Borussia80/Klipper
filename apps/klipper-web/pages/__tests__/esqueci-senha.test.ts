@@ -40,12 +40,13 @@ describe('esqueci-senha.vue', () => {
     expect(wrapper.text()).toContain('Não foi possível processar o pedido.')
   })
 
-  it('ends any current session before returning to login', async () => {
-    logout.mockResolvedValueOnce(undefined)
+  it('returns to login without ending the current session', async () => {
     const wrapper = await mountSuspended(EsqueciSenha)
 
-    await wrapper.get('button:not(.btn-p)').trigger('click')
+    const link = wrapper.get('a[href="/login"]')
+    expect(link.text()).toBe('Voltar para o login')
+    await link.trigger('click')
 
-    expect(logout).toHaveBeenCalledOnce()
+    expect(logout).not.toHaveBeenCalled()
   })
 })
