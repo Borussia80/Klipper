@@ -181,6 +181,36 @@ RSpec.describe PdfImportService do
       expect(result.error).to match(/páginas|limite|500/i)
     end
 
+    # CVE-2026-159134: cada formulário desenha o seguinte duas vezes, e o custo dobra por nível.
+    it "interrompe a extração de texto de um PDF com formulários aninhados" do
+      stub_const("#{described_class}::PDF_READ_TIMEOUT", 0.2)
+
+      result = described_class.new(user).preview(StringIO.new(nested_forms_pdf(levels: 16)))
+
+      expect(result.error).to eq("Tempo limite de leitura do PDF excedido")
+    end
+
+    def nested_forms_pdf(levels:)
+      forms = (1..levels).map do |level|
+        body, resources = level == levels ? [ "", "" ] : [ "/F Do /F Do", "/XObject << /F #{level + 4} 0 R >>" ]
+        "<< /Type /XObject /Subtype /Form /BBox [0 0 9 9] /Resources << #{resources} >> /Length #{body.bytesize} >>\nstream\n#{body}\nendstream"
+      end
+      objects = [
+        "<< /Type /Catalog /Pages 2 0 R >>",
+        "<< /Type /Pages /Kids [3 0 R] /Count 1 >>",
+        "<< /Type /Page /Parent 2 0 R /MediaBox [0 0 9 9] /Contents #{levels + 4} 0 R /Resources << /XObject << /F 4 0 R >> >> >>",
+        *forms,
+        "<< /Length 5 >>\nstream\n/F Do\nendstream"
+      ]
+      pdf = +"%PDF-1.4\n"
+      offsets = objects.each_with_index.map do |object, index|
+        pdf.bytesize.tap { pdf << "#{index + 1} 0 obj\n#{object}\nendobj\n" }
+      end
+      xref = pdf.bytesize
+      pdf << "xref\n0 #{objects.size + 1}\n0000000000 65535 f \n" << offsets.map { |offset| format("%010d 00000 n \n", offset) }.join
+      pdf << "trailer\n<< /Size #{objects.size + 1} /Root 1 0 R >>\nstartxref\n#{xref}\n%%EOF\n"
+    end
+
     it "SEC-21: aplica timeout na leitura do PDF e retorna erro claro" do
       allow(PDF::Reader).to receive(:new).and_raise(Timeout::Error, "execution expired")
 

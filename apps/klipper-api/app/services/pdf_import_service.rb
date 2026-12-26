@@ -26,17 +26,18 @@ class PdfImportService
 
   def preview(file_io)
     io = file_io.is_a?(IO) || file_io.is_a?(StringIO) || file_io.is_a?(Tempfile) ? file_io : file_io.path
-    pages = Timeout.timeout(PDF_READ_TIMEOUT) { PDF::Reader.new(io).pages }
+    # O limite cobre também a extração do texto, que um PDF malicioso pode prolongar (CVE-2026-159134).
+    adapter_class, result = Timeout.timeout(PDF_READ_TIMEOUT) do
+      pages = PDF::Reader.new(io).pages
+      return PreviewResult.new(rows: [], warnings: [],
+                               error: "PDF excede limite de #{MAX_PDF_PAGES} páginas") if pages.size > MAX_PDF_PAGES
 
-    return PreviewResult.new(rows: [], warnings: [],
-                             error: "PDF excede limite de #{MAX_PDF_PAGES} páginas") if pages.size > MAX_PDF_PAGES
+      detected = PdfAdapters::Registry.detect(pages.map(&:text).join("\n"))
+      return PreviewResult.new(rows: [], warnings: [], error: "Layout de PDF não reconhecido") unless detected
 
-    full_text = pages[0, MAX_PDF_PAGES].map(&:text).join("\n")
+      [ detected, detected.new(pages).parse ]
+    end
 
-    adapter_class = PdfAdapters::Registry.detect(full_text)
-    return PreviewResult.new(rows: [], warnings: [], error: "Layout de PDF não reconhecido") unless adapter_class
-
-    result = adapter_class.new(pages).parse
     PreviewResult.new(
       adapter: adapter_class.adapter_key,
       rows: BankImport::PreviewSerializer.new(@user, account_id: @account_id, source: adapter_class.adapter_key).serialize(result.rows),
