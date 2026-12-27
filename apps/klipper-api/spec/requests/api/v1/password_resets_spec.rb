@@ -13,7 +13,7 @@ RSpec.describe "Api::V1::PasswordResets", type: :request do
       expect(response).to have_http_status(:ok)
       mail = ActionMailer::Base.deliveries.last
       expect(mail.to).to eq([ user.email ])
-      expect(mail.body.encoded).to match(%r{/redefinir-senha\?token=})
+      expect(mail.body.encoded).to match(%r{/redefinir-senha#token=\S+})
     end
 
     it "returns the same generic message and sends no e-mail for an unknown address" do
@@ -48,6 +48,17 @@ RSpec.describe "Api::V1::PasswordResets", type: :request do
       user.increment!(:token_version)
 
       expect { perform_enqueued_jobs }.to change { ActionMailer::Base.deliveries.count }.by(1)
+    end
+
+    it "drops a pending e-mail when the account is deleted before the delivery" do
+      post "/api/v1/password_resets", params: { email: user.email }
+      user.destroy!
+
+      log = capture_log do
+        expect { perform_enqueued_jobs }.not_to change { ActionMailer::Base.deliveries.count }
+      end
+      expect(log).to include("Discarded PasswordResetEmailJob")
+      expect(log).not_to include(user.email)
     end
 
     it "answers existing and unknown addresses alike when the delivery fails, logging only the error class" do

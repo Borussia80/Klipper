@@ -57,6 +57,19 @@ describe('useAuth', () => {
     })
   })
 
+  describe('confirmPasswordReset', () => {
+    it('sends the reset token in the body, never in the URL', async () => {
+      mockApiFetch.mockResolvedValue(undefined)
+
+      await useAuth().confirmPasswordReset('token-ficticio', 'senha1234', 'senha1234')
+
+      expect(mockApiFetch).toHaveBeenCalledWith('/api/v1/password_resets', {
+        method: 'PATCH',
+        body: { token: 'token-ficticio', password: 'senha1234', password_confirmation: 'senha1234' },
+      })
+    })
+  })
+
   describe('signUp', () => {
     it('creates the account without storing a session or navigating', async () => {
       mockApiFetch.mockResolvedValue({

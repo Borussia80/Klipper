@@ -2,6 +2,7 @@
 # O token nasce aqui: como argumento do job, apareceria no log.
 class PasswordResetEmailJob < ApplicationJob
   self.log_arguments = false
+  discard_on ActiveJob::DeserializationError # a conta foi removida depois do pedido
 
   def perform(user, password_salt)
     return unless user.password_salt == password_salt # a senha mudou depois do pedido
