@@ -61,9 +61,9 @@ export function useAuth() {
   }
 
   async function confirmPasswordReset(resetToken: string, password: string, passwordConfirmation: string) {
-    await apiFetch(`/api/v1/password_resets/${resetToken}`, {
+    await apiFetch('/api/v1/password_resets', {
       method: 'PATCH',
-      body: { password, password_confirmation: passwordConfirmation },
+      body: { token: resetToken, password, password_confirmation: passwordConfirmation },
     })
   }
 

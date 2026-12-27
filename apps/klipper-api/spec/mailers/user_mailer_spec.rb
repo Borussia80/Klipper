@@ -16,7 +16,7 @@ RSpec.describe UserMailer, type: :mailer do
 
       mail = described_class.password_reset(user, "reset-token")
 
-      expect(mail.body.encoded).to include("http://localhost:3000/redefinir-senha?token=reset-token")
+      expect(mail.body.encoded).to include("http://localhost:3000/redefinir-senha#token=reset-token")
     end
 
     it "uses the first configured CORS origin" do
@@ -24,7 +24,7 @@ RSpec.describe UserMailer, type: :mailer do
 
       mail = described_class.password_reset(user, "reset-token")
 
-      expect(mail.body.encoded).to include("https://a.example/redefinir-senha?token=reset-token")
+      expect(mail.body.encoded).to include("https://a.example/redefinir-senha#token=reset-token")
       expect(mail.body.encoded).not_to include("https://b.example/redefinir-senha")
     end
   end
