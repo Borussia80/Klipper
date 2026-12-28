@@ -26,7 +26,7 @@ class PdfImportService
 
   def preview(file_io)
     io = file_io.is_a?(IO) || file_io.is_a?(StringIO) || file_io.is_a?(Tempfile) ? file_io : file_io.path
-    # O limite cobre também a extração do texto, que um PDF malicioso pode prolongar (CVE-2026-159134).
+    # O limite cobre também a extração do texto: o pdf-reader só limita os formulários por página (CVE-2026-159134).
     adapter_class, result = Timeout.timeout(PDF_READ_TIMEOUT) do
       pages = PDF::Reader.new(io).pages
       return PreviewResult.new(rows: [], warnings: [],
