@@ -2,7 +2,12 @@ module Api
   module V1
     class UsersController < BaseController
       include ActionController::Cookies
+      include AttemptLimits
       before_action :authenticate_request!
+      # As três ações conferem a senha atual e dividem o mesmo limite. Vem depois
+      # da autenticação, para contar por usuário.
+      rate_limit to: 5, within: 15.minutes, by: -> { @current_user.id }, with: :too_many_attempts,
+        only: %i[update password destroy], if: -> { action_name != "update" || changing_email? }
       after_action :log_export_audit_event, only: :export
 
       def me
