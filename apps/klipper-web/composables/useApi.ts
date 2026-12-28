@@ -47,6 +47,11 @@ export function useApi() {
     retryDelay: ({ options }) => 500 * 2 ** (2 - Number(options.retry ?? 0)),
     onRequest({ options }) {
       if (token.value) {
+        // Sem isto, o que foi digitado por uma pessoa seria gravado na conta da outra.
+        if (!isTabOwner(token.value)) {
+          navigateTo('/dashboard', { external: true })
+          throw new Error('O token desta aba passou a ser de outro usuário')
+        }
         options.headers.set('Authorization', `Bearer ${token.value}`)
       }
     },

@@ -279,6 +279,25 @@ describe('useApi', () => {
     })
   })
 
+  // Duas abas do mesmo navegador dividem os cookies: se outra pessoa entrou na
+  // outra aba, repetir aqui gravaria na conta dela o que foi digitado por outra.
+  it('não envia a chamada com o token de outro usuário', () => {
+    const tokenOf = (id: number) => `x.${btoa(JSON.stringify({ user_id: id }))}.x`
+    useApi()
+    const send = () => {
+      const options = { headers: new Headers() }
+      capturedConfig.onRequest!({ options })
+      return options.headers.get('Authorization')
+    }
+
+    mockToken.value = tokenOf(1)
+    expect(send()).toBe(`Bearer ${tokenOf(1)}`)
+
+    mockToken.value = tokenOf(2)
+    expect(send).toThrow('outro usuário')
+    expect(mockNavigateTo).toHaveBeenCalledWith('/dashboard', { external: true })
+  })
+
   // O ofetch entrega `Headers`: espalhá-lo como objeto perde todos os
   // cabeçalhos da chamada, sem erro.
   it('acrescenta o token sem descartar os cabeçalhos da chamada', () => {
