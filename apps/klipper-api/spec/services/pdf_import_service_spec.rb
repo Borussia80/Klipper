@@ -17,13 +17,13 @@ RSpec.describe PdfImportService do
       )
     end
 
-    def pdf_with(content)
+    def pdf_with(content, encoding: "/WinAnsiEncoding")
       objects = [
         "<</Type/Catalog/Pages 2 0 R>>",
         "<</Type/Pages/Kids[3 0 R]/Count 1>>",
         "<</Type/Page/Parent 2 0 R/MediaBox[0 0 595 842]/Contents 4 0 R/Resources<</Font<</F1 5 0 R>>>>>>",
         "<</Length #{content.bytesize}>>\nstream\n#{content}\nendstream",
-        "<</Type/Font/Subtype/Type1/BaseFont/Helvetica/Encoding/WinAnsiEncoding>>"
+        "<</Type/Font/Subtype/Type1/BaseFont/Helvetica/Encoding#{encoding}>>"
       ]
       pdf = +"%PDF-1.4\n"
       offsets = objects.each.with_index(1).map do |object, number|
@@ -133,6 +133,19 @@ RSpec.describe PdfImportService do
       end
     end
 
+    it "mantém a descrição quando o PDF alarga os espaços e os grava com um código próprio" do
+      # Fontes embutidas podem gravar o espaço com código diferente de 32; Tw é o espaçamento entre palavras
+      encoding = "<</Type/Encoding/BaseEncoding/WinAnsiEncoding/Differences[1/space]>>"
+      rows = [ [ 760, "ag\\352ncia:0001conta:12345-6" ], [ 740, "02/12/2025", "PIX TRANSF FULANO TESTE", "-220,60" ] ]
+      content = rows.map do |y, *cells|
+        cells.zip([ 30, 100, 400 ]).map { |text, x| "BT /F1 8 Tf -0.8 Tc 1.5 Tw #{x} #{y} Td (#{text.tr(" ", "\u0001")}) Tj ET" }
+      end.join("\n")
+
+      result = service.preview(StringIO.new(pdf_with(content, encoding:)))
+
+      expect(result.rows.map { |row| row[:description] }).to eq([ "PIX TRANSF FULANO TESTE" ])
+    end
+
     it "retorna erro sem levantar exceção quando o parsing do adapter encontra uma data inválida" do
       fake_page = Struct.new(:text).new("texto qualquer")
       fake_reader = instance_double(PDF::Reader, pages: [ fake_page ])
@@ -182,10 +195,11 @@ RSpec.describe PdfImportService do
     end
 
     # CVE-2026-159134: cada formulário desenha o seguinte duas vezes, e o custo dobra por nível.
+    # 15 níveis ficam abaixo do limite por página do pdf-reader, então só o tempo limite interrompe.
     it "interrompe a extração de texto de um PDF com formulários aninhados" do
       stub_const("#{described_class}::PDF_READ_TIMEOUT", 0.2)
 
-      result = described_class.new(user).preview(StringIO.new(nested_forms_pdf(levels: 16)))
+      result = described_class.new(user).preview(StringIO.new(nested_forms_pdf(levels: 15)))
 
       expect(result.error).to eq("Tempo limite de leitura do PDF excedido")
     end

@@ -110,7 +110,7 @@ São duas decisões independentes. O resultado é um ADR com recomendação, cus
 
 Desktop, mobile real, teclado, acessibilidade, lançamento/contas/painel/exportação, além dos itens de "Homologação" nas tabelas abaixo. O isolamento é comprovado na etapa 2 e repetido aqui na jornada completa. A restauração em banco isolado precisa estar comprovada antes da operação definitiva.
 
-**Homologação pendente do `pdf-reader` 2.17.0:** o #278 foi validado só com PDFs sintéticos. Quando houver acesso aos extratos reais, rodar as specs com PDF real (12 puladas na CI) e reimportar um extrato já importado de cada banco, inclusive Santander, que não tem spec com PDF real; esperado: nenhum lançamento novo. Pode ser antecipada quando os arquivos estiverem acessíveis. Até lá, evitar reimportar extratos antigos.
+**Homologação pendente do `pdf-reader` 2.18.0:** o #278 (2.17.0) e a atualização para a 2.18.0 foram validados só com PDFs sintéticos. Quando houver acesso aos extratos reais, rodar as specs com PDF real (12 puladas na CI) e reimportar um extrato já importado de cada banco, inclusive Santander, que não tem spec com PDF real; esperado: nenhum lançamento novo. Pode ser antecipada quando os arquivos estiverem acessíveis. Até lá, evitar reimportar extratos antigos.
 
 **Ambiente dessa homologação:** local, privado e isolado, com banco descartável. PDFs, descrições, valores e dados pessoais não entram em logs, relatórios, commits nem CI; o resultado registra só contagens e aprovado ou reprovado. As fixtures reais seguem fora do Git, conforme as [instruções](apps/klipper-api/spec/fixtures/pdf/README.md).
 
@@ -144,7 +144,7 @@ Desktop, mobile real, teclado, acessibilidade, lançamento/contas/painel/exporta
 
 **Segurança das dependências:** a CI de `main` ficou vermelha por avisos novos em `pdf-reader` (2.16.0) e `domutils` (3.2.2). Corrigida no [#278](https://github.com/Borussia80/Klipper/pull/278), com CI da `main` e deployments confirmados. O `overrides` de `domutils` nos dois frontends é temporário: remover quando a árvore do Nuxt resolver `domutils` 4.1.0 ou superior sem ele, com auditoria e build verdes.
 
-**Initializer do `pdf-reader` temporário** (`apps/klipper-api/config/initializers/pdf_reader.rb`): remover quando a homologação com PDFs reais mostrar as mesmas descrições sem ele, ou quando a identidade dos lançamentos já importados e o reconhecimento dos layouts do Itaú deixarem de depender dos espaços. Reavaliar a cada atualização da gem, porque ele usa um método interno.
+**Initializer do `pdf-reader` temporário** (`apps/klipper-api/config/initializers/pdf_reader.rb`): remover quando a homologação com PDFs reais mostrar as mesmas descrições sem ele, ou quando a identidade dos lançamentos já importados e o reconhecimento dos layouts deixarem de depender dos espaços. Reavaliar a cada atualização da gem, porque ele usa métodos internos. Na 2.18.0, que corrige a CVE-2026-159134 e encerra a exceção na auditoria, passou a manter também a regra anterior de espaçamento entre palavras.
 
 A atualização de dependências [#260](https://github.com/Borussia80/Klipper/pull/260) substituiu #209 (`ipx` 4.1.0); não é um dos 30 itens. Evidência informada para #271: 602 testes Vitest, RSpec e CI obrigatória verdes; deploy frontend Vercel e backend Render. A CI de aplicação não valida automaticamente a geração dos relatórios de auditoria.
 
