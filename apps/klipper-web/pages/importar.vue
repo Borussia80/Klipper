@@ -13,6 +13,7 @@
         <div style="background:var(--sf);border:1px solid var(--bd2);border-radius:8px;padding:12px 14px;margin-bottom:16px">
           <div style="font-size:11px;font-weight:600;color:var(--t3);text-transform:uppercase;letter-spacing:.06em;margin-bottom:2px">Layout detectado</div>
           <div style="font-size:13px;color:var(--t1)">{{ importSourceLabel(preview.adapter) }}</div>
+          <div style="font-size:12px;color:var(--t2);margin-top:6px">Conta de destino: {{ accountName(selectedAccountId!) }}</div>
         </div>
 
         <div v-if="preview.warnings.length" role="alert" style="background:var(--ald);border:1px solid var(--alert);border-radius:8px;padding:10px 14px;font-size:12px;color:var(--alert);margin-bottom:16px">
@@ -131,7 +132,7 @@
             Conta de destino
           </label>
           <div v-if="accounts.length" class="sel-wrap">
-            <select id="import-account" v-model="selectedAccountId" class="fi fi-sel" aria-label="Conta para creditar as transações">
+            <select id="import-account" v-model="selectedAccountId" class="fi fi-sel" :disabled="isLoading" aria-label="Conta para creditar as transações">
               <option :value="undefined" disabled>Selecione a conta</option>
               <option v-for="acc in accounts" :key="acc.id" :value="acc.id">{{ acc.name }}</option>
             </select>

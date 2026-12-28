@@ -13,6 +13,7 @@ import Importar from '../importar.vue'
 const mockOpen = vi.fn()
 const mockAccounts = ref<{ id: number; name: string }[]>([])
 const mockPreview = ref<unknown>(null)
+const mockIsLoading = ref(false)
 const mockConfirmImport = vi.fn()
 const mockFetchImports = vi.fn()
 const mockPreviewFile = vi.fn()
@@ -38,7 +39,7 @@ mockNuxtImport('useModal', () => () => ({
 mockNuxtImport('useImport', () => () => ({
   result: ref(null),
   preview: mockPreview,
-  isLoading: ref(false),
+  isLoading: mockIsLoading,
   error: ref(null),
   fetchImports: mockFetchImports,
   previewFile: mockPreviewFile,
@@ -54,6 +55,7 @@ describe('importar.vue — conta de destino obrigatória', () => {
     vi.clearAllMocks()
     mockAccounts.value = []
     mockPreview.value = null
+    mockIsLoading.value = false
     mockFetchImports.mockResolvedValue([])
   })
 
@@ -149,6 +151,40 @@ describe('importar.vue — conta de destino obrigatória', () => {
     expect(mockConfirmImport).toHaveBeenCalledWith([
       expect.objectContaining({ token: 'csv-token', kind: 'transfer' }),
     ], 7)
+  })
+
+  // D5: trocar a conta durante a análise gravava os lançamentos na conta trocada.
+  it.each([
+    ['CSV', 'extrato.csv', 'text/csv', mockPreviewCsvFile],
+    ['PDF', 'extrato.pdf', 'application/pdf', mockPreviewFile],
+  ])('%s: confirma na conta analisada, mesmo com tentativa de troca durante a análise', async (_format, name, type, previewMock) => {
+    mockAccounts.value = [{ id: 7, name: 'Conta A' }, { id: 8, name: 'Conta B' }]
+    let finishPreview!: () => void
+    previewMock.mockImplementationOnce(async () => {
+      mockIsLoading.value = true
+      await new Promise<void>((resolve) => { finishPreview = resolve })
+      mockPreview.value = {
+        adapter: 'csv',
+        warnings: [],
+        rows: [{ occurred_on: '2026-12-11', description: 'Mercado fictício', amount: '-150.00', installment_number: null, installment_total: null, page: 2, metadata: {}, token: 'token-ficticio', own_transfer: null }],
+      }
+      mockIsLoading.value = false
+    })
+    wrapper = await mountSuspended(Importar)
+    const vm = wrapper.vm as unknown as { selectedFile: File | null }
+    vm.selectedFile = new File(['conteúdo fictício'], name, { type })
+    await wrapper.find('#import-account').setValue('7')
+    const clickButton = (label: string) => wrapper!.findAll('button').find((button) => button.text().includes(label))!.trigger('click')
+
+    await clickButton('Analisar arquivo')
+    expect(previewMock).toHaveBeenCalledWith(expect.any(File), 7)
+    await wrapper.find('#import-account').setValue('8')
+    finishPreview()
+    await flushPromises()
+
+    expect.soft(wrapper.text()).toContain('Conta de destino: Conta A')
+    await clickButton('Confirmar importação')
+    expect(mockConfirmImport).toHaveBeenCalledWith([expect.objectContaining({ token: 'token-ficticio' })], 7)
   })
 
   // UX-10: o histórico vem do log de auditoria que cada importação já grava.
