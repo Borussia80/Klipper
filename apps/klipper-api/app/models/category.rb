@@ -72,9 +72,11 @@ class Category < ApplicationRecord
     return unless reimbursed_by_category_id.present?
 
     errors.add(:reimbursed_by_category_id, "só pode ser definido em categorias de despesa") unless category_type == "expense"
-    return unless reimbursed_by_category
-
-    errors.add(:reimbursed_by_category, "deve ser uma categoria de receita") unless reimbursed_by_category.category_type == "income"
-    errors.add(:reimbursed_by_category, "deve pertencer ao mesmo usuário") unless reimbursed_by_category.user_id == user_id
+    # Inexistente e alheia respondem igual, para não revelar quais ids existem.
+    if reimbursed_by_category.nil? || reimbursed_by_category.user_id != user_id
+      errors.add(:reimbursed_by_category, "deve pertencer ao mesmo usuário")
+    elsif reimbursed_by_category.category_type != "income"
+      errors.add(:reimbursed_by_category, "deve ser uma categoria de receita")
+    end
   end
 end
