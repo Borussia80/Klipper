@@ -2,6 +2,9 @@ module Api
   module V1
     class AuthController < ActionController::API
       include ActionController::Cookies
+      include AttemptLimits
+      rate_limit to: 30, within: 1.minute, by: :refresh_identity, with: :too_many_attempts, only: :refresh
+
       # Comparação de senha em tempo constante mesmo quando o e-mail não existe,
       # pra não vazar (via latência) se um e-mail está cadastrado ou não.
       FAKE_PASSWORD_DIGEST = BCrypt::Password.create(SecureRandom.hex(32)).freeze
@@ -31,13 +34,8 @@ module Api
       end
 
       def refresh
-        decoded = JwtService.decode(cookies[:klipper_refresh])
-        unless decoded && decoded[:token_type] == "refresh"
-          return render json: { error: "Refresh token inválido" }, status: :unauthorized
-        end
-
-        user = User.find_by(id: decoded[:user_id])
-        unless user && decoded[:token_version].to_i == user.token_version
+        user = refresh_user
+        unless user
           return render json: { error: "Refresh token inválido" }, status: :unauthorized
         end
 
@@ -46,6 +44,16 @@ module Api
       end
 
       private
+
+      def refresh_user
+        return @refresh_user if defined?(@refresh_user)
+
+        decoded = JwtService.decode(cookies[:klipper_refresh])
+        user = User.find_by(id: decoded[:user_id]) if decoded && decoded[:token_type] == "refresh"
+        @refresh_user = user if user && decoded[:token_version].to_i == user.token_version
+      end
+
+      def refresh_identity = refresh_user&.id || request.remote_ip
 
       def sign_up_params
         params.permit(:email, :password, :password_confirmation, :name)
