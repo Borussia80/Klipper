@@ -3,6 +3,9 @@ module Api
     class AuthController < ActionController::API
       include ActionController::Cookies
       include AttemptLimits
+      limit_auth_attempts_by_ip only: %i[sign_in sign_up]
+      rate_limit to: 5, within: 1.minute, by: -> { params[:email].to_s.downcase }, with: :too_many_attempts,
+        name: "email", only: :sign_in
       rate_limit to: 30, within: 1.minute, by: :refresh_identity, with: :too_many_attempts, only: :refresh
 
       # Comparação de senha em tempo constante mesmo quando o e-mail não existe,

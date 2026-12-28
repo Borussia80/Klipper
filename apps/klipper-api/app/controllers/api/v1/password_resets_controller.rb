@@ -2,6 +2,7 @@ module Api
   module V1
     class PasswordResetsController < ActionController::API
       include AttemptLimits
+      limit_auth_attempts_by_ip only: :create
       rate_limit to: 20, within: 1.minute, by: :reset_identity, with: :too_many_attempts, only: :update
 
       def create
