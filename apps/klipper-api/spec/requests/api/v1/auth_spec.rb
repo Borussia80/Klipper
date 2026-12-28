@@ -121,8 +121,8 @@ RSpec.describe "Auth endpoints", type: :request do
 
   describe "SEC-08: throttle de força bruta" do
     # Congela o tempo durante cada exemplo: sem isso, as requisições sequenciais
-    # podem cruzar a fronteira de minuto do throttle (Rack::Attack janela de
-    # 1.minute) e o contador zera no meio do teste, tornando-o flaky.
+    # podem passar da janela de 1 minuto e o contador zera no meio do teste,
+    # tornando-o flaky.
     around do |example|
       travel_to(Time.current) { example.run }
     end

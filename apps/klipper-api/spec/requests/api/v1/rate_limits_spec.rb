@@ -1,6 +1,6 @@
 require "rails_helper"
 
-# SEC-005. sign_in, sign_up e o pedido de redefinição são do Rack::Attack (auth_spec.rb).
+# SEC-005 e SEC-08.
 RSpec.describe "Limite de tentativas", type: :request do
   let(:user) { create(:user, password: "secret123", password_confirmation: "secret123") }
   let(:other) { create(:user, password: "secret123", password_confirmation: "secret123") }
@@ -8,6 +8,49 @@ RSpec.describe "Limite de tentativas", type: :request do
   def expect_limited
     expect(response).to have_http_status(:too_many_requests)
     expect(json_response[:error]).to eq("Muitas tentativas. Tente novamente mais tarde.")
+  end
+
+  describe "login, cadastro e pedido de redefinição" do
+    before { freeze_time }
+
+    let(:wrong) { { email: user.email, password: "errada" } }
+
+    it "conta por e-mail em qualquer formato de envio e recusa até a senha certa" do
+      post "/api/v1/auth/sign_in", params: wrong, as: :json
+      post "/api/v1/auth/sign_in", params: wrong
+      post "/api/v1/auth/sign_in?#{wrong.to_query}"
+      post "/api/v1/auth/sign_in.json", params: wrong.merge(email: user.email.upcase), as: :json
+      post "/api/v1/auth/sign_in/", params: wrong, as: :json
+      expect(response).to have_http_status(:unauthorized)
+
+      post "/api/v1/auth/sign_in.json", params: { email: user.email, password: "secret123" }, as: :json
+      expect_limited
+      post "/api/v1/auth/sign_in", params: { email: other.email, password: "secret123" }, as: :json
+      expect(response).to have_http_status(:ok)
+    end
+
+    it "conta por e-mail mesmo quando o IP muda" do
+      5.times { |i| post "/api/v1/auth/sign_in", params: wrong, env: { "REMOTE_ADDR" => "203.0.113.#{i + 1}" } }
+
+      post "/api/v1/auth/sign_in", params: wrong, env: { "REMOTE_ADDR" => "203.0.113.99" }
+      expect_limited
+    end
+
+    it "soma as três rotas no limite por IP, também com .json" do
+      7.times { |i| post "/api/v1/auth/sign_in.json", params: { email: "a#{i}@example.com", password: "x" } }
+      7.times { post "/api/v1/auth/sign_up.json", params: { email: "invalido" } }
+      6.times { post "/api/v1/password_resets.json", params: { email: "ninguem@example.com" } }
+      expect(response).to have_http_status(:ok)
+
+      post "/api/v1/auth/sign_in", params: { email: other.email, password: "secret123" }
+      expect_limited
+      post "/api/v1/auth/sign_up", params: { email: "novo@example.com", password: "secret123" }
+      expect_limited
+      post "/api/v1/password_resets", params: { email: user.email }
+      expect_limited
+      post "/api/v1/auth/sign_in", params: { email: other.email, password: "secret123" }, env: { "REMOTE_ADDR" => "203.0.113.50" }
+      expect(response).to have_http_status(:ok)
+    end
   end
 
   describe "senha atual (troca de senha, troca de e-mail e exclusão da conta)" do
