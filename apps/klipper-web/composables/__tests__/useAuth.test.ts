@@ -29,7 +29,7 @@ describe('useAuth', () => {
   })
 
   describe('login', () => {
-    it('stores the token and user, then navigates to /dashboard', async () => {
+    it('stores the token and user, then reloads the app at /dashboard', async () => {
       mockApiFetch.mockResolvedValue({
         token: 'jwt-token',
         user: { id: 1, email: 'user@example.com', name: 'User' },
@@ -44,7 +44,7 @@ describe('useAuth', () => {
       })
       expect(mockToken.value).toBe('jwt-token')
       expect(user.value).toEqual({ id: 1, email: 'user@example.com', name: 'User' })
-      expect(mockNavigateTo).toHaveBeenCalledWith('/dashboard')
+      expect(mockNavigateTo).toHaveBeenCalledWith('/dashboard', { external: true })
     })
 
     it('propagates errors without touching state', async () => {
@@ -111,7 +111,7 @@ describe('useAuth', () => {
       expect(await singleFlight('accounts', fresh)).toBe('conta do novo usuário')
     })
 
-    it('calls the backend logout endpoint, clears token and user, then navigates to /login', async () => {
+    it('calls the backend logout endpoint, clears token and user, then reloads the app at /login', async () => {
       mockApiFetch.mockResolvedValue({ message: 'Sessão encerrada' })
       mockToken.value = 'jwt-token'
       const { logout, user } = useAuth()
@@ -122,7 +122,7 @@ describe('useAuth', () => {
       expect(mockApiFetch).toHaveBeenCalledWith('/api/v1/users/logout', { method: 'POST' })
       expect(mockToken.value).toBeNull()
       expect(user.value).toBeNull()
-      expect(mockNavigateTo).toHaveBeenCalledWith('/login')
+      expect(mockNavigateTo).toHaveBeenCalledWith('/login', { external: true })
     })
 
     it('clears local session even when the backend call fails', async () => {
@@ -135,7 +135,7 @@ describe('useAuth', () => {
 
       expect(mockToken.value).toBeNull()
       expect(user.value).toBeNull()
-      expect(mockNavigateTo).toHaveBeenCalledWith('/login')
+      expect(mockNavigateTo).toHaveBeenCalledWith('/login', { external: true })
     })
   })
 

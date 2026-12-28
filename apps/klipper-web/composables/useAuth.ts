@@ -26,7 +26,9 @@ export function useAuth() {
     })
     token.value = data.token
     user.value = data.user
-    await navigateTo('/dashboard')
+    // Recarrega a página ao entrar e ao sair: os dados ficam na memória da aba, e
+    // quem entrasse depois veria os de quem saiu ou teve a sessão expirada.
+    await navigateTo('/dashboard', { external: true })
   }
 
   async function signUp(email: string, password: string, name?: string) {
@@ -45,7 +47,7 @@ export function useAuth() {
     token.value = null
     user.value = null
     forgetInFlight()
-    await navigateTo('/login')
+    await navigateTo('/login', { external: true })
   }
 
   async function fetchCurrentUser() {

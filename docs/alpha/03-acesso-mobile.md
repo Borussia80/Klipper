@@ -61,8 +61,8 @@ ou desatualizada.
 
 ## Limitação conhecida
 
-Com o proxy, a API vê o IP de saída da Vercel, não o do aparelho. O limite do
-Rack::Attack por IP (20 tentativas de login/cadastro por minuto) passa a ser
+Com o proxy, a API vê o IP de saída da Vercel, não o do aparelho. O limite
+por IP (20 tentativas de login/cadastro por minuto) passa a ser
 compartilhado entre todos os usuários. Para uso pessoal não é um problema. O
 limite por e-mail continua valendo. Antes de abrir para mais participantes,
 reavaliar isso.
