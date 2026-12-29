@@ -1,0 +1,246 @@
+{
+  "schema_version": "1.0.0",
+  "meta": {
+    "date": "2026-12-28T04:33:38.907Z",
+    "trigger": "workflow_run",
+    "depth": "fast",
+    "branch": "main",
+    "commit": "920c99173b56f4103426790a1a13c4c15a44a806",
+    "missing_agents": [
+      "architecture"
+    ]
+  },
+  "overall_score": 42,
+  "sections": [
+    {
+      "agent": "finance",
+      "name": "Domínio financeiro",
+      "score": 6,
+      "risk": "high"
+    },
+    {
+      "agent": "security",
+      "name": "Segurança",
+      "score": 78,
+      "risk": "medium"
+    }
+  ],
+  "findings": [
+    {
+      "natural_key": "production-backup-workflow-missing-or-failing",
+      "category": "security",
+      "severity": "critical",
+      "model_confidence": "high",
+      "finding_confidence": "high",
+      "evidence": ".github/workflows/ contém apenas agent-full-report.yml, agent-pr-review.yml e ci.yml — nenhum workflow invoca scripts/backup/create-encrypted-backup.sh; ROADMAP.md:46 confirma 'main sem backup automático desde 08/12, workflow descontinuado no #245'.",
+      "description": "O Klipper continua sem nenhuma automação verificável que produza backup cifrado de produção: o script existe e é testado, mas não é acionado por nenhum workflow do repositório, então uma perda de dados em produção hoje dependeria só da retenção de ~6h do Neon.",
+      "recommendation": "Reativar/criar o workflow agendado que chama scripts/backup/create-encrypted-backup.sh com DATABASE_URL e AGE_RECIPIENT como secret de CI, e confirmar no primeiro run uma restauração de teste (conta + lançamento + transferência) batendo com o original, conforme docs/alpha/01-operacao-segura.md.",
+      "impact": 9,
+      "frequency": 10,
+      "reach": 7,
+      "effort": 3,
+      "adr_candidate": true,
+      "agent": "security",
+      "priority_score": 210,
+      "id": "SEC-010",
+      "adr": "docs/adrs/proposed/ADR-2026-12-23-009.md"
+    },
+    {
+      "natural_key": "rails-allowed-hosts-fail-open-when-unset",
+      "category": "security",
+      "severity": "medium",
+      "model_confidence": "high",
+      "finding_confidence": "high",
+      "evidence": "apps/klipper-api/lib/allowed_hosts.rb: `AllowedHosts.from_env` devolve `[]` quando a variável está vazia; apps/klipper-api/config/environments/production.rb:69 atribui esse array direto a `config.hosts` sem nenhuma validação de boot que impeça produção subir com a lista vazia.",
+      "description": "A proteção contra DNS rebinding/Host header attack depende inteiramente de `RAILS_ALLOWED_HOSTS` estar configurada manualmente no Render; se a variável estiver ausente ou mal preenchida, `config.hosts` fica vazio e o middleware `ActionDispatch::HostAuthorization` passa a aceitar qualquer Host, sem nenhum alerta na aplicação.",
+      "recommendation": "Fazer o boot falhar explicitamente em produção quando `RAILS_ALLOWED_HOSTS` estiver em branco (`raise` em production.rb se `Rails.env.production? && ENV[\"RAILS_ALLOWED_HOSTS\"].blank?`), trocando a falha silenciosa por uma falha visível no deploy.",
+      "impact": 6,
+      "frequency": 2,
+      "reach": 3,
+      "effort": 1,
+      "adr_candidate": false,
+      "agent": "security",
+      "priority_score": 36,
+      "id": "SEC-013",
+      "adr": null
+    },
+    {
+      "natural_key": "natureza-split-pct-zero-vs-nil-on-nonpositive-total",
+      "category": "finance",
+      "severity": "critical",
+      "model_confidence": "high",
+      "finding_confidence": "high",
+      "evidence": "apps/klipper-api/app/services/natureza_split_calculator.rb:53 — `pct: total.positive? ? (amount / total * 100).round(1) : 0.0`; apps/klipper-api/spec/services/natureza_split_calculator_spec.rb:81-87 trava explicitamente o 0.0 para total não-positivo, mas nenhum spec cobre o caso em que uma natureza tem `amount` real positivo enquanto outra natureza (ex: estorno grande) derruba `total` a zero/negativo no mesmo mês.",
+      "description": "NaturezaSplitCalculator#by_natureza devolve 0.0% para TODAS as naturezas sempre que o total do mês não é positivo, inclusive para naturezas com gasto real, porque o guard é sobre `total` (agregado) e não sobre o numerador de cada fatia — o gráfico de composição do dashboard pode mostrar 0% numa categoria com gasto de fato.",
+      "recommendation": "Usar nil (não 0.0) quando `total` não é positivo, na mesma convenção já adotada por PortfolioService#allocation e ReimbursementCoverageCalculator#call, e ajustar useDashboardKpis.mapNaturezaSplitToBars para tratar ausência de base como estado distinto de 0%; adicionar teste com uma natureza de gasto real e outra de estorno que derruba o total do mês a negativo.",
+      "impact": 6,
+      "frequency": 3,
+      "reach": 5,
+      "effort": 3,
+      "adr_candidate": false,
+      "agent": "finance",
+      "priority_score": 30,
+      "id": "FIN-011",
+      "adr": null
+    },
+    {
+      "natural_key": "btg-extrato-debit-sign-assumption-untested",
+      "category": "finance",
+      "severity": "critical",
+      "model_confidence": "high",
+      "finding_confidence": "high",
+      "evidence": "apps/klipper-api/app/services/pdf_adapters/btg_extrato_adapter.rb:15-19 — comentário do próprio código admite: 'Confirmado apenas contra 1 relatório real com 5 lançamentos, todos RENDIMENTOS (crédito). Sem exemplo real de débito [...] assume-se que a coluna Movimentação R$ já usa o sinal correto'; apps/klipper-api/spec/services/pdf_adapters/btg_extrato_adapter_spec.rb não tem nenhum caso com linha de débito (todos os exemplos, inclusive o fixture real em `with_pdf_fixture('btg_extrato.pdf')`, são RENDIMENTOS).",
+      "description": "BtgExtratoAdapter propaga o sinal de débito do extrato de conta-investimento BTG sob suposição não verificada contra nenhum dado real, e nenhum spec trava esse sinal — qualquer import de extrato BTG com um débito real corre o risco de ficar com o sinal invertido sem nenhum teste detectando a regressão.",
+      "recommendation": "Obter um extrato BTG real com ao menos um débito e travar o sinal esperado em spec; até lá, manter o risco aceito documentado no código/CI e não usar o output desse adapter sem revisão manual em relatórios de patrimônio.",
+      "impact": 7,
+      "frequency": 3,
+      "reach": 4,
+      "effort": 3,
+      "adr_candidate": false,
+      "agent": "finance",
+      "priority_score": 28,
+      "id": "FIN-005",
+      "adr": null
+    },
+    {
+      "natural_key": "imports-endpoints-unthrottled",
+      "category": "security",
+      "severity": "low",
+      "model_confidence": "medium",
+      "finding_confidence": "high",
+      "evidence": "apps/klipper-api/app/controllers/api/v1/imports_controller.rb não declara `rate_limit` em nenhuma ação (create/preview/csv_preview/confirm), diferente de auth_controller.rb, password_resets_controller.rb e users_controller.rb; BaseController#authenticate_request! também não aplica nenhum throttle global.",
+      "description": "As quatro ações de ImportsController (upload de CSV/PDF e confirmação de importação), que disparam parsing de arquivo e leitura de PDF com timeout de 30s, não têm limite de taxa por usuário, diferente de todas as outras ações sensíveis do controller de auth/senha.",
+      "recommendation": "Adicionar `rate_limit to: N, within: 1.minute, by: -> { @current_user.id }, with: :too_many_attempts` às ações de ImportsController, seguindo o padrão já usado em UsersController. O risco já é parcialmente mitigado por BankImport::FileGuard::MAX_BYTES (10MB) e PdfImportService::MAX_PDF_PAGES (500) com timeout de 30s, por isso a severidade é baixa.",
+      "impact": 3,
+      "frequency": 2,
+      "reach": 3,
+      "effort": 1,
+      "adr_candidate": false,
+      "agent": "security",
+      "priority_score": 18,
+      "id": "SEC-018",
+      "adr": null
+    },
+    {
+      "natural_key": "budget-engine-missing-negative-spent-boundary-test",
+      "category": "finance",
+      "severity": "medium",
+      "model_confidence": "high",
+      "finding_confidence": "high",
+      "evidence": "apps/klipper-api/app/services/budget_engine.rb:71-74 — `spent_in` calcula `expense_entries.sum(:amount) - refund_entries.sum(:amount)`, que pode ficar negativo se o estorno do mês superar a despesa da mesma categoria; nenhum spec em apps/klipper-api/spec/services/budget_engine_spec.rb ou budget_engine_hierarchy_spec.rb cobre esse caso, só o caminho de despesa pura.",
+      "description": "spent, remaining e pct_used de BudgetEngine#summary continuam sem teste de borda para gasto líquido negativo (estorno maior que despesa na mesma categoria no mês) — o comportamento resultante (remaining > amount_limit, pct_used negativo) nunca foi fixado em spec.",
+      "recommendation": "Adicionar teste de borda explícito fixando o comportamento esperado de spent/remaining/pct_used quando os estornos do período superam as despesas da mesma categoria.",
+      "impact": 4,
+      "frequency": 2,
+      "reach": 4,
+      "effort": 2,
+      "adr_candidate": false,
+      "agent": "finance",
+      "priority_score": 16,
+      "id": "FIN-012",
+      "adr": null
+    },
+    {
+      "natural_key": "net-worth-snapshot-at-param-accepted-but-not-applied-to-balances",
+      "category": "finance",
+      "severity": "medium",
+      "model_confidence": "high",
+      "finding_confidence": "high",
+      "evidence": "apps/klipper-api/app/services/net_worth_snapshot_service.rb:13-26 — `.compute(user)` não aceita `at:` e sempre lê `user.accounts.active.filter_map(&:current_balance)`/`user.investments` (saldos/posições de hoje); `.call(user, at: Date.current)` só usa `@at` para escolher a chave `year:`/`month:` do snapshot (linha 34), nunca para filtrar os dados somados.",
+      "description": "A assinatura de `NetWorthSnapshotService.call` aceita `at:` prometendo 'patrimônio na data informada', mas nenhum caminho do código filtra saldos ou posições por essa data — uma chamada futura com `at:` no passado sobrescreveria silenciosamente um snapshot histórico com saldos de hoje.",
+      "recommendation": "Implementar o ADR-2026-11-19-008 já proposto: remover o parâmetro `at:` de `NetWorthSnapshotService.call`/`#initialize` e do `at` opcional de `RecordNetWorthSnapshotsJob#perform` até que `.compute` aceite e aplique de fato uma data para filtrar saldos e posições históricas.",
+      "impact": 6,
+      "frequency": 1,
+      "reach": 3,
+      "effort": 3,
+      "adr_candidate": true,
+      "agent": "finance",
+      "priority_score": 6,
+      "id": "FIN-013",
+      "adr": "docs/adrs/proposed/ADR-2026-11-19-008.md"
+    },
+    {
+      "natural_key": "budget-engine-pct-used-zero-vs-nil-inconsistency",
+      "category": "finance",
+      "severity": "medium",
+      "model_confidence": "high",
+      "finding_confidence": "high",
+      "evidence": "apps/klipper-api/app/services/budget_engine.rb:16 — `pct = budget.amount_limit.positive? ? (spent / budget.amount_limit * 100).round(1) : 0.0`, enquanto PortfolioService#allocation (portfolio_service.rb:22) e ReimbursementCoverageCalculator#call (reimbursement_coverage_calculator.rb:57) já usam `nil` como contrato para 'razão sem base válida'.",
+      "description": "BudgetEngine#summary diverge da convenção nil já estabelecida em outros dois calculators financeiros para razão sem base válida, mostrando '0% usado' em vez de sinalizar ausência de limite quando `amount_limit` não é positivo (ex.: dado legado com `amount_limit <= 0`).",
+      "recommendation": "Alinhar BudgetEngine#summary à convenção nil já usada por PortfolioService e ReimbursementCoverageCalculator, e ajustar orcamento.vue/UiBudgetCategoryCard para tratar pct_used nulo como estado distinto de 0%.",
+      "impact": 3,
+      "frequency": 1,
+      "reach": 3,
+      "effort": 2,
+      "adr_candidate": false,
+      "agent": "finance",
+      "priority_score": 4.5,
+      "id": "FIN-010",
+      "adr": null
+    },
+    {
+      "natural_key": "spa-access-token-cookie-js-readable",
+      "category": "security",
+      "severity": "low",
+      "model_confidence": "high",
+      "finding_confidence": "high",
+      "evidence": "apps/klipper-web/composables/useApi.ts guarda o access token em cookie sem httpOnly (lido em JS para montar o header Authorization); docs/adrs/proposed/ADR-2026-09-17-003.md segue com `status: proposed`, não aceito nem rejeitado.",
+      "description": "O ADR que deveria formalizar a exposição residual do access token a JavaScript (aceitar o risco com mitigação via CSP, ou migrar para cookie HttpOnly) continua em status 'proposed', sem decisão. Nenhum sink de XSS explorável foi encontrado nesta auditoria — os dois `v-html` em apps/klipper-web/components/layout/MobileNav.vue:23,35 recebem apenas SVGs estáticos hardcoded no próprio componente.",
+      "recommendation": "Decidir explicitamente o ADR-2026-09-17-003 — aceitar o risco residual (a mitigação via CSP com nonce em apps/klipper-web/server/middleware/csp.ts já está implementada) ou migrar o access token para cookie HttpOnly com defesa CSRF.",
+      "impact": 4,
+      "frequency": 1,
+      "reach": 2,
+      "effort": 4,
+      "adr_candidate": true,
+      "agent": "security",
+      "priority_score": 2,
+      "id": "SEC-006",
+      "adr": "docs/adrs/proposed/ADR-2026-09-17-003.md"
+    }
+  ],
+  "possible_regressions": [
+    {
+      "id": "SEC-010",
+      "natural_key": "production-backup-workflow-missing-or-failing",
+      "category": "security",
+      "previous_severity": "high",
+      "current_severity": "critical",
+      "evidence": ".github/workflows/ contém apenas agent-full-report.yml, agent-pr-review.yml e ci.yml — nenhum workflow invoca scripts/backup/create-encrypted-backup.sh; ROADMAP.md:46 confirma 'main sem backup automático desde 08/12, workflow descontinuado no #245'."
+    },
+    {
+      "id": "FIN-011",
+      "natural_key": "natureza-split-pct-zero-vs-nil-on-nonpositive-total",
+      "category": "finance",
+      "previous_severity": "medium",
+      "current_severity": "critical",
+      "evidence": "apps/klipper-api/app/services/natureza_split_calculator.rb:53 — `pct: total.positive? ? (amount / total * 100).round(1) : 0.0`; apps/klipper-api/spec/services/natureza_split_calculator_spec.rb:81-87 trava explicitamente o 0.0 para total não-positivo, mas nenhum spec cobre o caso em que uma natureza tem `amount` real positivo enquanto outra natureza (ex: estorno grande) derruba `total` a zero/negativo no mesmo mês."
+    },
+    {
+      "id": "FIN-005",
+      "natural_key": "btg-extrato-debit-sign-assumption-untested",
+      "category": "finance",
+      "previous_severity": "medium",
+      "current_severity": "critical",
+      "evidence": "apps/klipper-api/app/services/pdf_adapters/btg_extrato_adapter.rb:15-19 — comentário do próprio código admite: 'Confirmado apenas contra 1 relatório real com 5 lançamentos, todos RENDIMENTOS (crédito). Sem exemplo real de débito [...] assume-se que a coluna Movimentação R$ já usa o sinal correto'; apps/klipper-api/spec/services/pdf_adapters/btg_extrato_adapter_spec.rb não tem nenhum caso com linha de débito (todos os exemplos, inclusive o fixture real em `with_pdf_fixture('btg_extrato.pdf')`, são RENDIMENTOS)."
+    }
+  ],
+  "trend": {
+    "overall_score": 0,
+    "sections": [
+      {
+        "agent": "finance",
+        "delta": 0
+      },
+      {
+        "agent": "security",
+        "delta": 22
+      }
+    ],
+    "baseline": {
+      "commit": "5ed497aee8e0b682755a99f4718bcc8ba65e0015",
+      "branch": "main",
+      "date": "2026-12-28T03:49:54.214Z",
+      "note": null
+    }
+  }
+}
