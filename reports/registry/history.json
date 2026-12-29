@@ -435,6 +435,240 @@
         "finance": 61,
         "security": 8
       }
+    },
+    {
+      "date": "2026-12-23T14:55:49.161Z",
+      "trigger": "workflow_run",
+      "commit": "e15ab106c542f1ce7e7e9e34b6fdd794aa2623ba",
+      "branch": "main",
+      "depth": "fast",
+      "baseline": {
+        "branch": "main",
+        "commit": "b659a5a2a57ead52960d263c3443489438f8a9f8"
+      },
+      "overall_score": 41.67,
+      "section_scores": {
+        "architecture": 61,
+        "finance": 6,
+        "security": 58
+      }
+    },
+    {
+      "date": "2026-12-23T17:43:58.533Z",
+      "trigger": "workflow_run",
+      "commit": "86959ce676a8ad9dddef6f1010a9451131db072b",
+      "branch": "main",
+      "depth": "fast",
+      "baseline": {
+        "branch": "main",
+        "commit": "e15ab106c542f1ce7e7e9e34b6fdd794aa2623ba"
+      },
+      "overall_score": 52,
+      "section_scores": {
+        "finance": 62,
+        "security": 42
+      }
+    },
+    {
+      "date": "2026-12-23T20:22:06.088Z",
+      "trigger": "workflow_run",
+      "commit": "9a9526f5f095d5e417afe35a1d4d5ffae361839e",
+      "branch": "main",
+      "depth": "fast",
+      "baseline": {
+        "branch": "main",
+        "commit": "86959ce676a8ad9dddef6f1010a9451131db072b"
+      },
+      "overall_score": 55,
+      "section_scores": {
+        "architecture": 45,
+        "finance": 60,
+        "security": 60
+      }
+    },
+    {
+      "date": "2026-12-26T01:23:02.241Z",
+      "trigger": "workflow_run",
+      "commit": "609beee35c76826d123a970d1acdc5fb29cfe1e9",
+      "branch": "main",
+      "depth": "fast",
+      "baseline": {
+        "branch": "main",
+        "commit": "9a9526f5f095d5e417afe35a1d4d5ffae361839e"
+      },
+      "overall_score": 41,
+      "section_scores": {
+        "architecture": 58,
+        "finance": 7,
+        "security": 58
+      }
+    },
+    {
+      "date": "2026-12-26T03:23:22.213Z",
+      "trigger": "workflow_run",
+      "commit": "219bc074727c53e773019694f1c62e0e215d88b9",
+      "branch": "main",
+      "depth": "fast",
+      "baseline": {
+        "branch": "main",
+        "commit": "609beee35c76826d123a970d1acdc5fb29cfe1e9"
+      },
+      "overall_score": 41.33,
+      "section_scores": {
+        "architecture": 59,
+        "finance": 7,
+        "security": 58
+      }
+    },
+    {
+      "date": "2026-12-26T03:33:57.758Z",
+      "trigger": "workflow_run",
+      "commit": "13e29b360df5061e2bacfba9efb3899e56f4925f",
+      "branch": "main",
+      "depth": "fast",
+      "baseline": {
+        "branch": "main",
+        "commit": "219bc074727c53e773019694f1c62e0e215d88b9"
+      },
+      "overall_score": 7,
+      "section_scores": {
+        "finance": 6,
+        "security": 8
+      }
+    },
+    {
+      "date": "2026-12-26T11:52:10.675Z",
+      "trigger": "workflow_run",
+      "commit": "11e5a6e00380d70ea3dc92466f498bdf22e59ed3",
+      "branch": "main",
+      "depth": "fast",
+      "baseline": {
+        "branch": "main",
+        "commit": "13e29b360df5061e2bacfba9efb3899e56f4925f"
+      },
+      "overall_score": 27.33,
+      "section_scores": {
+        "architecture": 71,
+        "finance": 6,
+        "security": 5
+      }
+    },
+    {
+      "date": "2026-12-27T00:54:48.612Z",
+      "trigger": "workflow_run",
+      "commit": "0f450951463acc681ed15a2c9f339cc97615293e",
+      "branch": "main",
+      "depth": "fast",
+      "baseline": {
+        "branch": "main",
+        "commit": "11e5a6e00380d70ea3dc92466f498bdf22e59ed3"
+      },
+      "overall_score": 33.5,
+      "section_scores": {
+        "finance": 61,
+        "security": 6
+      }
+    },
+    {
+      "date": "2026-12-28T02:06:34.846Z",
+      "trigger": "workflow_run",
+      "commit": "21a4e83d610c169198af8a620d8a268e2882ed14",
+      "branch": "main",
+      "depth": "fast",
+      "baseline": {
+        "branch": "main",
+        "commit": "0f450951463acc681ed15a2c9f339cc97615293e"
+      },
+      "overall_score": 46.33,
+      "section_scores": {
+        "architecture": 52,
+        "finance": 62,
+        "security": 25
+      }
+    },
+    {
+      "date": "2026-12-28T02:38:57.325Z",
+      "trigger": "workflow_run",
+      "commit": "670e34ad5a273e869ac2916ca9c773cbb9b72f51",
+      "branch": "main",
+      "depth": "fast",
+      "baseline": {
+        "branch": "main",
+        "commit": "21a4e83d610c169198af8a620d8a268e2882ed14"
+      },
+      "overall_score": 25.67,
+      "section_scores": {
+        "architecture": 65,
+        "finance": 6,
+        "security": 6
+      }
+    },
+    {
+      "date": "2026-12-28T03:49:54.214Z",
+      "trigger": "workflow_run",
+      "commit": "5ed497aee8e0b682755a99f4718bcc8ba65e0015",
+      "branch": "main",
+      "depth": "fast",
+      "baseline": {
+        "branch": "main",
+        "commit": "670e34ad5a273e869ac2916ca9c773cbb9b72f51"
+      },
+      "overall_score": 42,
+      "section_scores": {
+        "architecture": 64,
+        "finance": 6,
+        "security": 56
+      }
+    },
+    {
+      "date": "2026-12-28T04:33:38.907Z",
+      "trigger": "workflow_run",
+      "commit": "920c99173b56f4103426790a1a13c4c15a44a806",
+      "branch": "main",
+      "depth": "fast",
+      "baseline": {
+        "branch": "main",
+        "commit": "5ed497aee8e0b682755a99f4718bcc8ba65e0015"
+      },
+      "overall_score": 42,
+      "section_scores": {
+        "finance": 6,
+        "security": 78
+      }
+    },
+    {
+      "date": "2026-12-28T10:27:49.073Z",
+      "trigger": "workflow_run",
+      "commit": "3bb45e31323bbc5a6b28c2ffbb116ff0486e7e26",
+      "branch": "main",
+      "depth": "fast",
+      "baseline": {
+        "branch": "main",
+        "commit": "920c99173b56f4103426790a1a13c4c15a44a806"
+      },
+      "overall_score": 46.33,
+      "section_scores": {
+        "architecture": 62,
+        "finance": 7,
+        "security": 70
+      }
+    },
+    {
+      "date": "2026-12-29T11:44:19.525Z",
+      "trigger": "workflow_run",
+      "commit": "79146f52c5acf712bf5fa5e8f2e69f9fdfb5d102",
+      "branch": "main",
+      "depth": "fast",
+      "baseline": {
+        "branch": "main",
+        "commit": "3bb45e31323bbc5a6b28c2ffbb116ff0486e7e26"
+      },
+      "overall_score": 66.33,
+      "section_scores": {
+        "architecture": 62,
+        "finance": 55,
+        "security": 82
+      }
     }
   ]
 }

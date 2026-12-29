@@ -1,0 +1,200 @@
+{
+  "schema_version": "1.0.0",
+  "meta": {
+    "date": "2026-12-26T03:33:57.758Z",
+    "trigger": "workflow_run",
+    "depth": "fast",
+    "branch": "main",
+    "commit": "13e29b360df5061e2bacfba9efb3899e56f4925f",
+    "missing_agents": [
+      "architecture"
+    ]
+  },
+  "overall_score": 7,
+  "sections": [
+    {
+      "agent": "finance",
+      "name": "Domínio financeiro",
+      "score": 6,
+      "risk": "high"
+    },
+    {
+      "agent": "security",
+      "name": "Segurança",
+      "score": 8,
+      "risk": "low"
+    }
+  ],
+  "findings": [
+    {
+      "natural_key": "natureza-split-pct-zero-vs-nil-on-nonpositive-total",
+      "category": "finance",
+      "severity": "critical",
+      "model_confidence": "high",
+      "finding_confidence": "high",
+      "evidence": "apps/klipper-api/app/services/natureza_split_calculator.rb:53 — 'pct: total.positive? ? (amount / total * 100).round(1) : 0.0'; apps/klipper-api/spec/services/natureza_split_calculator_spec.rb:81-87 trava explicitamente 0.0 para todas as naturezas quando o total do mês não é positivo.",
+      "description": "NaturezaSplitCalculator usa 0.0 em vez de nil quando o total do mês não é positivo, fazendo o gráfico 'Fixo × Cartão × Variável' do dashboard exibir 0% para TODAS as naturezas — inclusive uma com gasto real no mês — sempre que outra natureza (ex.: um estorno grande) derruba o total do mês a zero ou negativo.",
+      "recommendation": "Usar nil (em vez de 0.0) quando total não é positivo, igual à convenção já adotada em PortfolioService#allocation e ReimbursementCoverageCalculator#call, e ajustar mapNaturezaSplitToBars (apps/klipper-web/composables/useDashboardKpis.ts) para tratar ausência de base como estado distinto de 0%.",
+      "impact": 6,
+      "frequency": 3,
+      "reach": 5,
+      "effort": 3,
+      "adr_candidate": false,
+      "agent": "finance",
+      "priority_score": 30,
+      "id": "FIN-011",
+      "adr": null
+    },
+    {
+      "natural_key": "btg-extrato-debit-sign-assumption-untested",
+      "category": "finance",
+      "severity": "critical",
+      "model_confidence": "high",
+      "finding_confidence": "high",
+      "evidence": "apps/klipper-api/app/services/pdf_adapters/btg_extrato_adapter.rb:15-19 — comentário confirma que o adapter 'assume-se que a coluna \"Movimentação R$\" já usa o sinal correto na origem', 'confirmado apenas contra 1 relatório real com 5 lançamentos, todos \"RENDIMENTOS\" (crédito)'. Sem débito real de exemplo e sem spec que trave o sinal de um débito.",
+      "description": "BtgExtratoAdapter continua propagando o sinal de débito do extrato de conta-investimento BTG sob uma suposição nunca verificada contra um lançamento real de débito, sem nenhum teste travando esse sinal.",
+      "recommendation": "Obter um extrato BTG real com ao menos um débito e travar o sinal esperado em spec; até lá, manter explícito no código/CI que esse adapter é risco aceito e não usar seu output sem revisão manual em relatórios de patrimônio.",
+      "impact": 7,
+      "frequency": 3,
+      "reach": 4,
+      "effort": 3,
+      "adr_candidate": false,
+      "agent": "finance",
+      "priority_score": 28,
+      "id": "FIN-005",
+      "adr": null
+    },
+    {
+      "natural_key": "web-apps-outdated-dev-transient-deps",
+      "category": "security",
+      "severity": "low",
+      "model_confidence": "high",
+      "finding_confidence": "high",
+      "evidence": "apps/klipper-web: `npm audit --json` reporta 38 vulnerabilidades (1 low, 37 moderate, 0 high/critical) em dependências transitivas — nuxt/@nuxt/nitro-server/@nuxt/vite-builder/@nuxt/schema (GHSA-vjh5-4x84-xrqp, GHSA-f3x9-2chm-73c8, GHSA-96x6-fvhx-49hg, GHSA-648h-gw55-m2g7, entre outras), glob, minimatch, archiver, css-what, node-forge, semver, terser, seroval, @vue/test-utils/js-beautify — todas moderate/low. O gate de CI só bloqueia high/critical, então o estado fica verde sem a dívida ser corrigida.",
+      "description": "Ambos os frontends (já catalogado como SEC-003) seguem com um volume crescente de CVEs moderate/low em devDependencies e na própria cadeia do Nuxt, sem que o CI force a correção.",
+      "recommendation": "Rodar `npm audit fix`/atualizar nuxt, @vite-pwa/nuxt e @vue/test-utils (major bumps necessários) em apps/klipper-web; revisitar se o apetite de risco justifica baixar audit-level para moderate no CI agora que a lista cresceu de ~15 para 38 itens desde a abertura de SEC-003.",
+      "impact": 2,
+      "frequency": 3,
+      "reach": 3,
+      "effort": 1,
+      "adr_candidate": false,
+      "agent": "security",
+      "priority_score": 18,
+      "id": "SEC-003",
+      "adr": null
+    },
+    {
+      "natural_key": "budget-engine-missing-negative-spent-boundary-test",
+      "category": "finance",
+      "severity": "medium",
+      "model_confidence": "high",
+      "finding_confidence": "high",
+      "evidence": "apps/klipper-api/app/services/budget_engine.rb:71-74 (spent_in: expense_entries.sum - refund_entries.sum, pode ficar negativo) sem contrapartida em apps/klipper-api/spec/services/budget_engine_spec.rb, que não tem nenhum exemplo com refund_entries > expense_entries no mesmo período.",
+      "description": "spent, remaining e pct_used de BudgetEngine#summary continuam sem teste de borda para gasto líquido negativo (estorno maior que despesa na mesma categoria no mês).",
+      "recommendation": "Adicionar teste de borda explícito fixando o comportamento esperado de spent/remaining/pct_used quando refund_entries supera expense_entries no período.",
+      "impact": 4,
+      "frequency": 2,
+      "reach": 4,
+      "effort": 2,
+      "adr_candidate": false,
+      "agent": "finance",
+      "priority_score": 16,
+      "id": "FIN-012",
+      "adr": null
+    },
+    {
+      "natural_key": "password-reset-redemption-endpoint-unthrottled",
+      "category": "security",
+      "severity": "low",
+      "model_confidence": "high",
+      "finding_confidence": "high",
+      "evidence": "config/initializers/rack_attack.rb:4-6 só casa `req.path` contra as strings literais `/api/v1/auth/sign_in`, `/api/v1/auth/sign_up` e `/api/v1/password_resets` para POST; config/routes.rb:9 define o endpoint de resgate como `patch \"password_resets/:token\", to: \"password_resets#update\"` — path distinto e método PATCH, portanto fora de qualquer regra `throttle` do arquivo.",
+      "description": "PasswordResetsController#update (resgate do token de redefinição de senha) continua sem nenhum throttle próprio, permitindo tentativas ilimitadas de redefinição por minuto a partir de um único IP.",
+      "recommendation": "Adicionar uma regra `throttle` em rack_attack.rb para `req.path.start_with?(\"/api/v1/password_resets/\") && req.patch?`, no mesmo limite (20/min por IP) já aplicado à criação do pedido de reset.",
+      "impact": 2,
+      "frequency": 2,
+      "reach": 3,
+      "effort": 1,
+      "adr_candidate": false,
+      "agent": "security",
+      "priority_score": 12,
+      "id": "SEC-005",
+      "adr": null
+    },
+    {
+      "natural_key": "net-worth-snapshot-at-param-accepted-but-not-applied-to-balances",
+      "category": "finance",
+      "severity": "medium",
+      "model_confidence": "high",
+      "finding_confidence": "high",
+      "evidence": "apps/klipper-api/app/services/net_worth_snapshot_service.rb:13-22 — .compute(user) sempre usa accounts.active.filter_map(&:current_balance) e investments.sum(...) sem filtrar por data; .call(user, at:) (linhas 24-31) só usa @at para a chave year/month do snapshot. Único chamador com at: não-default é apps/klipper-api/app/jobs/record_net_worth_snapshots_job.rb:4-6, hoje só invocado com o default Date.current.",
+      "description": "A assinatura de NetWorthSnapshotService.call promete 'patrimônio em at', mas a implementação sempre calcula com saldos/posições de hoje, então uma chamada futura com data passada sobrescreveria silenciosamente um snapshot histórico com dados atuais.",
+      "recommendation": "Implementar o ADR-2026-11-19-008 já proposto: remover o parâmetro at: de NetWorthSnapshotService.call/#initialize e do at opcional de RecordNetWorthSnapshotsJob#perform até que .compute aceite e aplique de fato uma data para filtrar saldos e posições históricas.",
+      "impact": 6,
+      "frequency": 1,
+      "reach": 3,
+      "effort": 3,
+      "adr_candidate": true,
+      "agent": "finance",
+      "priority_score": 6,
+      "id": "FIN-013",
+      "adr": "docs/adrs/proposed/ADR-2026-11-19-008.md"
+    },
+    {
+      "natural_key": "budget-engine-pct-used-zero-vs-nil-inconsistency",
+      "category": "finance",
+      "severity": "medium",
+      "model_confidence": "high",
+      "finding_confidence": "high",
+      "evidence": "apps/klipper-api/app/services/budget_engine.rb:16 — 'pct = budget.amount_limit.positive? ? (spent / budget.amount_limit * 100).round(1) : 0.0'; apps/klipper-api/spec/services/budget_engine_spec.rb:59-63 trava esse 0.0 como comportamento esperado.",
+      "description": "BudgetEngine#summary diverge da convenção nil já estabelecida em PortfolioService e ReimbursementCoverageCalculator para proporção sem base válida, mostrando '0% usado' em vez de sinalizar ausência de limite quando amount_limit não é positivo.",
+      "recommendation": "Alinhar BudgetEngine#summary à convenção nil já usada por PortfolioService e ReimbursementCoverageCalculator, e ajustar orcamento.vue/UiBudgetCategoryCard para tratar pct_used nulo como estado distinto de 0%.",
+      "impact": 3,
+      "frequency": 1,
+      "reach": 3,
+      "effort": 2,
+      "adr_candidate": false,
+      "agent": "finance",
+      "priority_score": 4.5,
+      "id": "FIN-010",
+      "adr": null
+    }
+  ],
+  "possible_regressions": [
+    {
+      "id": "FIN-011",
+      "natural_key": "natureza-split-pct-zero-vs-nil-on-nonpositive-total",
+      "category": "finance",
+      "previous_severity": "high",
+      "current_severity": "critical",
+      "evidence": "apps/klipper-api/app/services/natureza_split_calculator.rb:53 — 'pct: total.positive? ? (amount / total * 100).round(1) : 0.0'; apps/klipper-api/spec/services/natureza_split_calculator_spec.rb:81-87 trava explicitamente 0.0 para todas as naturezas quando o total do mês não é positivo."
+    },
+    {
+      "id": "FIN-005",
+      "natural_key": "btg-extrato-debit-sign-assumption-untested",
+      "category": "finance",
+      "previous_severity": "medium",
+      "current_severity": "critical",
+      "evidence": "apps/klipper-api/app/services/pdf_adapters/btg_extrato_adapter.rb:15-19 — comentário confirma que o adapter 'assume-se que a coluna \"Movimentação R$\" já usa o sinal correto na origem', 'confirmado apenas contra 1 relatório real com 5 lançamentos, todos \"RENDIMENTOS\" (crédito)'. Sem débito real de exemplo e sem spec que trave o sinal de um débito."
+    }
+  ],
+  "trend": {
+    "overall_score": -34.33,
+    "sections": [
+      {
+        "agent": "finance",
+        "delta": -1
+      },
+      {
+        "agent": "security",
+        "delta": -50
+      }
+    ],
+    "baseline": {
+      "commit": "219bc074727c53e773019694f1c62e0e215d88b9",
+      "branch": "main",
+      "date": "2026-12-26T03:23:22.213Z",
+      "note": null
+    }
+  }
+}
