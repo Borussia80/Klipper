@@ -9,6 +9,8 @@ export default defineNuxtConfig({
   // SPA autenticada: o Nitro continua servindo o app e os plugins de CSP,
   // mas o Vue não é renderizado no servidor.
   ssr: false,
+  // O que aparece até o app montar; sem isto, a tela fica vazia.
+  spaLoadingTemplate: 'app/spa-loading-template.html',
 
   runtimeConfig: {
     public: {

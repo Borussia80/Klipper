@@ -142,6 +142,15 @@ async function handleSubmit() {
   }
 }
 
+// Só fala em senha ou em dado recusado quando a API respondeu isso. Sem resposta
+// ou com erro do servidor, a pessoa não errou nada.
+function errorMessage(e: unknown, refused: string) {
+  const { statusCode, data } = e as { statusCode?: number; data?: { error?: string; errors?: string[] } }
+  const reason = data?.errors?.join(', ') || data?.error
+  if ((statusCode ?? 0) >= 500 || (!statusCode && !reason)) return 'O servidor não respondeu. Tente de novo.'
+  return reason || refused
+}
+
 async function handleEmailLogin() {
   if (!emailField.value || !passwordField.value) return
   isLoading.value = true
@@ -150,8 +159,7 @@ async function handleEmailLogin() {
   try {
     await login(emailField.value, passwordField.value)
   } catch (e: unknown) {
-    const msg = (e as { data?: { error?: string } })?.data?.error
-    error.value = msg || 'E-mail ou senha incorretos.'
+    error.value = errorMessage(e, 'E-mail ou senha incorretos.')
   } finally {
     isLoading.value = false
   }
@@ -174,8 +182,7 @@ async function handleSignUp() {
     passwordConfirmationField.value = ''
     success.value = 'Conta criada. Entre com seu e-mail e senha para continuar.'
   } catch (e: unknown) {
-    const msgs = (e as { data?: { errors?: string[]; error?: string } })?.data
-    error.value = msgs?.errors?.join(', ') || msgs?.error || 'Não foi possível criar a conta.'
+    error.value = errorMessage(e, 'Não foi possível criar a conta.')
   } finally {
     isLoading.value = false
   }

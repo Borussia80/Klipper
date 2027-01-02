@@ -15,14 +15,40 @@ interface SignUpResponse {
   user: User
 }
 
+// Recuperação da sessão em andamento. Fica no módulo porque quem inicia é a
+// proteção de páginas e quem cancela é a tela de login.
+let restoring: AbortController | null = null
+
 export function useAuth() {
   const { apiFetch, token } = useApi()
   const user = useState<User | null>('auth.user', () => null)
 
+  // Troca o refresh HttpOnly por um token novo. Lança erro se a sessão for
+  // recusada ou se o servidor não responder.
+  async function restoreSession() {
+    const controller = new AbortController()
+    restoring = controller
+    // O ofetch ignora `timeout` quando recebe `signal`.
+    const timer = setTimeout(() => controller.abort(), WAKE_TIMEOUT)
+    try {
+      const data = await apiFetch<{ token: string }>('/api/v1/auth/refresh', {
+        method: 'POST',
+        signal: controller.signal,
+      })
+      token.value = data.token
+    } finally {
+      clearTimeout(timer)
+    }
+  }
+
   async function login(email: string, password: string) {
+    // As duas respostas gravam o cookie de sessão: a renovação de quem usava o
+    // aparelho, chegando depois, trocaria a sessão de quem está entrando.
+    restoring?.abort()
     const data = await apiFetch<AuthResponse>('/api/v1/auth/sign_in', {
       method: 'POST',
       body: { email, password },
+      timeout: WAKE_TIMEOUT,
     })
     token.value = data.token
     user.value = data.user
@@ -35,6 +61,7 @@ export function useAuth() {
     return apiFetch<SignUpResponse>('/api/v1/auth/sign_up', {
       method: 'POST',
       body: { email, password, name },
+      timeout: WAKE_TIMEOUT,
     })
   }
 
@@ -73,6 +100,7 @@ export function useAuth() {
 
   return {
     user,
+    restoreSession,
     login,
     signUp,
     logout,
