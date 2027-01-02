@@ -41,6 +41,7 @@ describe('useAuth', () => {
       expect(mockApiFetch).toHaveBeenCalledWith('/api/v1/auth/sign_in', {
         method: 'POST',
         body: { email: 'user@example.com', password: 'senha1234' },
+        timeout: 75_000,
       })
       expect(mockToken.value).toBe('jwt-token')
       expect(user.value).toEqual({ id: 1, email: 'user@example.com', name: 'User' })
@@ -54,6 +55,49 @@ describe('useAuth', () => {
       await expect(login('user@example.com', 'wrong')).rejects.toBeTruthy()
       expect(user.value).toBeNull()
       expect(mockNavigateTo).not.toHaveBeenCalled()
+    })
+  })
+
+  describe('restoreSession', () => {
+    it('guarda o token renovado', async () => {
+      mockApiFetch.mockResolvedValue({ token: 'jwt-renovado' })
+
+      await useAuth().restoreSession()
+
+      expect(mockToken.value).toBe('jwt-renovado')
+    })
+
+    it('desiste depois de 75 segundos sem resposta', async () => {
+      vi.useFakeTimers()
+      mockApiFetch.mockReturnValue(new Promise(() => {}))
+      void useAuth().restoreSession()
+      const { signal } = mockApiFetch.mock.calls[0]![1] as { signal: AbortSignal }
+
+      await vi.advanceTimersByTimeAsync(74_000)
+      expect(signal.aborted).toBe(false)
+      await vi.advanceTimersByTimeAsync(1_000)
+      expect(signal.aborted).toBe(true)
+      vi.useRealTimers()
+    })
+
+    // As duas respostas gravam o cookie de sessão: a renovação de quem usava o
+    // aparelho, chegando depois, trocaria a sessão de quem acabou de entrar.
+    it('é cancelada quando alguém entra com e-mail e senha', async () => {
+      vi.useFakeTimers()
+      mockApiFetch.mockReturnValueOnce(new Promise(() => {}))
+      const { restoreSession, login } = useAuth()
+      void restoreSession()
+      const { signal } = mockApiFetch.mock.calls[0]![1] as { signal: AbortSignal }
+      expect(signal.aborted).toBe(false)
+
+      mockApiFetch.mockImplementationOnce(async () => {
+        expect(signal.aborted).toBe(true)
+        return { token: 'jwt-token', user: { id: 2, email: 'outra@example.com', name: null } }
+      })
+      await login('outra@example.com', 'senha1234')
+
+      expect(mockToken.value).toBe('jwt-token')
+      vi.useRealTimers()
     })
   })
 
@@ -82,6 +126,7 @@ describe('useAuth', () => {
       expect(mockApiFetch).toHaveBeenCalledWith('/api/v1/auth/sign_up', {
         method: 'POST',
         body: { email: 'new@example.com', password: 'senha1234', name: 'Novo' },
+        timeout: 75_000,
       })
       expect(response).toEqual({ user: { id: 2, email: 'new@example.com', name: 'Novo' } })
       expect(mockToken.value).toBeNull()

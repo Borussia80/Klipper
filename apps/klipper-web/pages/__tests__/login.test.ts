@@ -49,7 +49,11 @@ describe('login.vue', () => {
 
   it.each([
     [{ data: { error: 'Muitas tentativas. Tente novamente mais tarde.' } }, 'Muitas tentativas. Tente novamente mais tarde.'],
-    [new Error('sem resposta'), 'E-mail ou senha incorretos.'],
+    [{ statusCode: 401, data: { error: 'E-mail ou senha inválidos' } }, 'E-mail ou senha inválidos'],
+    [{ statusCode: 401 }, 'E-mail ou senha incorretos.'],
+    [new Error('sem resposta'), 'O servidor não respondeu. Tente de novo.'],
+    [{ statusCode: 500, data: { error: 'Internal Server Error' } }, 'O servidor não respondeu. Tente de novo.'],
+    [{ statusCode: 502, data: { error: { code: '502', message: 'bad gateway' } } }, 'O servidor não respondeu. Tente de novo.'],
   ])('mostra o erro e libera o botão para tentar de novo', async (failure, message) => {
     login.mockRejectedValue(failure)
     const page = await mountSuspended(Login)
@@ -98,6 +102,18 @@ describe('login.vue', () => {
     expect(page.get('button.btn-p').text()).toBe('Entrar')
     expect((page.get('input[aria-label="Senha"]').element as HTMLInputElement).value).toBe('')
     expect(login).not.toHaveBeenCalled()
+  })
+
+  it('no cadastro, também separa servidor fora do ar de dado recusado', async () => {
+    signUp.mockRejectedValue(new Error('sem resposta'))
+    const page = await mountSuspended(Login)
+    await openSignUp(page)
+    await fill(page, 'E-mail', 'bia@example.com')
+    await fill(page, 'Senha', 'senha-ficticia')
+    await fill(page, 'Confirmar senha', 'senha-ficticia')
+    await submit(page)
+
+    expect(page.get('[role="alert"]').text()).toBe('O servidor não respondeu. Tente de novo.')
   })
 
   it('mostra os erros de validação do cadastro', async () => {

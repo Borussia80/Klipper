@@ -7,6 +7,12 @@
 /** Abaixo disso a espera é normal e avisar só assusta à toa. */
 const WAKE_NOTICE_DELAY = 1_000
 
+/**
+ * Prazo de quem precisa da resposta mesmo com a API dormindo: ela leva cerca de
+ * um minuto para voltar, e o proxy da Vercel espera até 120 segundos.
+ */
+export const WAKE_TIMEOUT = 75_000
+
 export function useServerWaking() {
   // Contagem, não booleano: o dashboard dispara várias chamadas juntas e a
   // primeira a terminar apagaria o aviso com as outras ainda esperando.
