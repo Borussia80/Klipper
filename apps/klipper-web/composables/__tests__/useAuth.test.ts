@@ -83,6 +83,7 @@ describe('useAuth', () => {
     // As duas respostas gravam o cookie de sessão: a renovação de quem usava o
     // aparelho, chegando depois, trocaria a sessão de quem acabou de entrar.
     it('é cancelada quando alguém entra com e-mail e senha', async () => {
+      vi.useFakeTimers()
       mockApiFetch.mockReturnValueOnce(new Promise(() => {}))
       const { restoreSession, login } = useAuth()
       void restoreSession()
@@ -96,6 +97,7 @@ describe('useAuth', () => {
       await login('outra@example.com', 'senha1234')
 
       expect(mockToken.value).toBe('jwt-token')
+      vi.useRealTimers()
     })
   })
 
